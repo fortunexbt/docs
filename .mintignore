@@ -9,3 +9,7 @@ drafts/
 # Hosting build
 scripts/
 vercel.json
+
+# Agent instructions, not site pages
+AGENTS.md
+CLAUDE.md
