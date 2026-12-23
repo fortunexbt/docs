@@ -57,7 +57,7 @@ async function wake(page: Page) {
 }
 if (folder) mkdirSync(folder, { recursive: true })
 const photo = async (page: Page, name: string, fullPage = false) => {
-  if (folder) await page.screenshot({ path: `${folder}/${name}-${engine}-${size}.jpg`, type: 'jpeg', quality: 80, fullPage })
+  if (folder) await page.screenshot({ path: `${folder}/${name}-${engine}-${size}.jpg`, type: 'jpeg', quality: fullPage ? 62 : 90, fullPage, scale: fullPage ? 'css' : 'device' })
 }
 
 try {
@@ -77,7 +77,7 @@ try {
       const id = (await el.getAttribute('data-claim'))!
       const grips = el.locator('.grab')
       for (let i = 0; i < (await grips.count()); i++) {
-        const slot = Object.keys(kept[id]!.truth)[i]!
+        const slot = (await grips.nth(i).getAttribute('data-slot'))!
         const truth = kept[id]!.truth[slot]!
         await grips.nth(i).focus()
         for (const [key, at] of [

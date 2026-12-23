@@ -435,9 +435,7 @@ pre code {
   font-weight: 700;
 }
 .shiki [style*="function"] {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  font-weight: 700;
 }
 
 table {
@@ -1255,7 +1253,14 @@ footer {
   .bar {
     padding: 6px var(--gutter);
     padding-top: max(6px, env(safe-area-inset-top));
-    gap: 18px;
+    gap: 16px;
+  }
+  .bar a,
+  .bar button {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
   }
   main {
     padding: 0 var(--gutter);

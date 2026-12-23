@@ -52,7 +52,7 @@ claim({
   assume: { wait: stop.wait },
   work: ({ wait }) => strangers(wait),
   print: { wrong: (r) => percent(r) },
-  say: 'On the little machine below, a process number looked up {wait} ago now belongs to a stranger [wrong] of the time, <more often than one time in four>.',
+  say: 'On this little machine, a process number looked up {wait} ago now belongs to a stranger [wrong] of the time, <more often than one time in four>.',
   holds: (r) => r > 0.25,
   instead: () => 'one time in four or less often',
 })

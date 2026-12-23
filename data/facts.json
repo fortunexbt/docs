@@ -21,7 +21,7 @@
       "repo": "mutx-dev/mutx-dev",
       "licence": "Apache-2.0",
       "commit": {
-        "sha": "ae8a21e3ac81fb9c0317e75a2a9cdacd357cb8c0",
+        "sha": "af671b5cf01db3c62d706cf962a364c6572a8557",
         "date": "2026-12-23"
       },
       "release": {
@@ -74,7 +74,7 @@
       ],
       "results": [
         {
-          "text": "On 554 questions about real Wikipedia tables, wrong answers given without a warning were NaN% for Tablebeam, NaN% for pandas, NaN% for SQLite and NaN% for DuckDB, all with their default readers.",
+          "text": "On 554 questions about real Wikipedia tables, wrong answers given without a warning were 0.4% for Tablebeam, 13.7% for pandas, 17.2% for SQLite and 11.7% for DuckDB, all with their default readers.",
           "url": "https://github.com/fortunexbt/tablebeam/blob/ea4a268fd6dd3e4e4c8d403135841bd1ee8e0a54/eval/results.json"
         }
       ]

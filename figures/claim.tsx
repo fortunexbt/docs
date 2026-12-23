@@ -110,7 +110,7 @@ export function Sentence({ id, big = false }: { id: string; big?: boolean }) {
   return (
     <div class={`claim ${big ? 'big' : ''} ${ok ? '' : 'broken'}`}>
       <p aria-live="polite">
-        {parts(c, a, r).map((part, i) => {
+        {parts(c, a, r).map((part, i, all) => {
           if (part.kind === 'assumption') {
             const p = c.assume[part.slot!]!
             return (
@@ -118,6 +118,7 @@ export function Sentence({ id, big = false }: { id: string; big?: boolean }) {
                 key={i}
                 role="slider"
                 tabIndex={0}
+                data-slot={part.slot}
                 class={`grab ${slot === part.slot ? 'on' : ''}`}
                 {...(slider(p) as object)}
                 {...scrub(p)}
@@ -128,12 +129,14 @@ export function Sentence({ id, big = false }: { id: string; big?: boolean }) {
               </span>
             )
           }
-          const text = part.kind === 'computed' ? <span class="computed">{part.text}</span> : part.text
+          // A crossed-out ending gives its full stop to the correction that follows it.
+          const last = !ok && i === all.length - 1 && !part.claimed
+          const text = part.kind === 'computed' ? <span class="computed">{part.text}</span> : last ? part.text.replace(/\.$/, '') : part.text
           return part.claimed && !ok ? <s key={i}>{text}</s> : <span key={i}>{text}</span>
         })}
         {!ok && <em> {c.instead(r, a)}.</em>}
       </p>
-      <Ruler c={c} slot={slot} />
+      <Ruler key={slot} c={c} slot={slot} />
       <div class="after">
         {moved && (
           <>

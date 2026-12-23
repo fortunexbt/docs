@@ -84,5 +84,6 @@ if (import.meta.main) {
     out[p.slug] = facts
     console.log(p.slug, facts.commit?.date ?? 'no public repository', facts.release?.tag ?? '', live.map((l) => (l.ok ? 'up' : 'DOWN')).join(' '))
   }
+  for (const p of Object.values(out)) for (const r of p.results) if (/NaN|undefined/.test(r.text)) throw new Error(`A result file changed shape: ${r.text}`)
   writeFileSync(new URL('../data/facts.json', import.meta.url), `${JSON.stringify({ read: new Date().toISOString().slice(0, 10), projects: out }, null, 2)}\n`)
 }

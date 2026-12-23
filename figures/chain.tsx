@@ -126,7 +126,7 @@ export function Avalanche({ narrow }: Shape) {
         ))}
         <path class="line" d={`M${cx0} ${cy1}V${cy0}H${cx1}`} />
         <path class="thin dash" d={`M${cx0} ${n(y(128))}H${cx1}`} />
-        <T x={cx1} y={y(128) - 8} at="end" cls="s">
+        <T x={cx1} y={y(128) + 34} at="end" cls="s">
           half of the 256 bits
         </T>
         <path class="heavy" d={path(curve)} />

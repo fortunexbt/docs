@@ -54,5 +54,13 @@ jobs:
         if: always()
         with:
           name: ${{ matrix.engine }}-${{ matrix.size }}
-          path: pictures
+          path: |
+            pictures
+            !pictures/*-full-*
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.engine }}-${{ matrix.size }}-full
+          path: pictures/*-full-*
           retention-days: 7

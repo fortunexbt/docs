@@ -18,7 +18,7 @@
     }
   },
   "stop.stranger": {
-    "says": "On the little machine below, a process number looked up 300 ms ago now belongs to a stranger 55% of the time, more often than one time in four.",
+    "says": "On this little machine, a process number looked up 300 ms ago now belongs to a stranger 55% of the time, more often than one time in four.",
     "tolerance": {
       "wait": "True from 220 ms up."
     },

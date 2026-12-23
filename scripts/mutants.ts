@@ -143,6 +143,7 @@ const tally = (ms: Mutant[], engine: string) => ({
   words: ms.filter((m) => m.words).length,
   claims: ms.filter((m) => m.claims).length,
   tests: ms.filter((m) => m.tests).length,
+  neither: ms.filter((m) => !m.claims && !m.tests).length,
 })
 all.sort((a, b) => (a.engine < b.engine ? -1 : a.engine > b.engine ? 1 : a.line - b.line || (a.what < b.what ? -1 : 1)))
 const result = {

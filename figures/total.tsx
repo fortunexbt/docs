@@ -144,14 +144,9 @@ export function Luck({ narrow }: Shape) {
         {lines.map((rows, k) => (
           <g key={rows}>
             <path class={k ? 'line' : 'heavy'} d={path(Array.from({ length: 59 }, (_, i) => [x(i + 2), y(byLuck(rows, i + 2))] as const))} />
-            {(!narrow || k < 2) && (
-              <T
-                x={narrow ? x(60) : x(60) + 8}
-                y={y(byLuck(rows, 60)) + (narrow ? -8 : 4) - (k === 1 && !narrow ? 4 : 0) + (k === 3 ? 7 : 0)}
-                at={narrow ? 'end' : 'start'}
-                cls="s"
-              >
-                {rows} rows
+            {(narrow ? k < 2 : k < 3) && (
+              <T x={narrow ? x(60) : x(60) + 8} y={y(byLuck(rows, 60)) + (narrow ? -8 : 4) - (k === 1 && !narrow ? 4 : 0)} at={narrow ? 'end' : 'start'} cls="s">
+                {!narrow && k === 2 ? '10 and 16 rows' : `${rows} rows`}
               </T>
             )}
           </g>
