@@ -58,7 +58,7 @@ export function Journal({ narrow }: Shape) {
                 {e.seq}
               </T>
               <T x={bx + 26} y={by + 21} cls="s">
-                {narrow ? e.text.replace(/, to.*| t,.*/, '') : e.text}
+                {narrow ? e.text.replace(/,.*/, '') : e.text}
               </T>
               <T x={bx + 12} y={by + 44} cls="b">
                 {e.amount.toLocaleString('en-GB')}

@@ -26,12 +26,13 @@ export function Papers({ narrow }: Shape) {
   const y = (k: number) => 48 + k * high
   const h = y(3) + 48
   const ruler = scale(5, 200, narrow ? 24 : 110, narrow ? 334 : 730)
-  // The numbered slips go in whichever of three lanes has the most room, so that every number can be read.
+  // The numbered slips go in whichever lane has the most room, so that every number can be read.
+  const [step, tall, wide] = narrow ? [17, 15, 24] : [20, 18, 28]
   const lanes = new Map<number, number>()
-  const ends = [-99, -99, -99]
+  const ends = Array<number>(narrow ? 5 : 3).fill(-99)
   for (const i of papers.flatMap((p, i) => (p.author === 'disputed' ? [i] : [])).sort((a, b) => lean[a]! - lean[b]!)) {
     const at = x(lean[i]!)
-    const free = ends.findIndex((e) => at - e > 31)
+    const free = ends.findIndex((e) => at - e > wide + 2)
     const lane = free < 0 ? ends.indexOf(Math.min(...ends)) : free
     ends[lane] = at
     lanes.set(i, lane)
@@ -59,16 +60,16 @@ export function Papers({ narrow }: Shape) {
                 <g key={p.no} class="slip" style={`transform:translate(${n(x(lean[i]!))}px,${y(k) + 14 + (i % 3) * 10}px)`}>
                   <rect class={wrong ? 'f3' : 'f1'} x={-5} y={0} width={10} height={24} />
                   {wrong && (
-                    <T x={0} y={-6} at="middle" cls="s b">
+                    <T x={lean[i]! < 0 ? 5 : -5} y={-6} at={lean[i]! < 0 ? 'end' : 'start'} cls="s b">
                       No. {p.no}
                     </T>
                   )}
                 </g>
               )
             return (
-              <g key={p.no} class="slip" style={`transform:translate(${n(x(lean[i]!))}px,${y(k) + 2 + lanes.get(i)! * 20}px)`}>
-                <rect class={lean[i]! < 0 ? 'f0' : 'f3'} x={-14} y={0} width={28} height={18} />
-                <T x={0} y={13.5} at="middle" cls={lean[i]! < 0 ? 's' : 's rev b'}>
+              <g key={p.no} class="slip" style={`transform:translate(${n(x(lean[i]!))}px,${y(k) + 2 + lanes.get(i)! * step}px)`}>
+                <rect class={lean[i]! < 0 ? 'f0' : 'f3'} x={-wide / 2} y={0} width={wide} height={tall} />
+                <T x={0} y={tall - 4} at="middle" cls={lean[i]! < 0 ? 's' : 's rev b'}>
                   {p.no}
                 </T>
               </g>
