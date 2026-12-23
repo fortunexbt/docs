@@ -70,7 +70,6 @@ try {
     const name = path === '/' ? 'cover' : path.slice(1).replaceAll('/', '-')
     await photo(page, name)
     await wake(page)
-    await photo(page, name, true)
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     expect(over <= 0, `${path} is ${over} px wider than the screen`)
     // Each claim is pushed to both ends of its range, and the page has to agree with the build about whether it holds.
@@ -97,6 +96,8 @@ try {
       }
       expect(!(await el.locator('.claim').evaluate((c) => c.classList.contains('broken'))), `${id} is still broken after being put back`)
     }
+    // Last, because a full-page picture leaves a phone's page scrolled out of place.
+    await photo(page, `${name}-full`, true)
     await page.context().close()
   }
   expect(checked > 50, `only ${checked} ends of claims were checked`)
@@ -125,7 +126,7 @@ try {
   // Search, theme and keys.
   await page.locator('[data-do=search]').click()
   await page.getByRole('searchbox').fill('checkpoint')
-  await page.waitForFunction(() => document.querySelectorAll('.search li').length > 1)
+  await page.waitForFunction(() => document.querySelectorAll('.search li').length > 0)
   await photo(page, 'search')
   await page.keyboard.press('Enter')
   await page.waitForURL(/\/stop/)

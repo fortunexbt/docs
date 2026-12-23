@@ -164,13 +164,13 @@ function cover(assets: Assets): Page {
   const contents = partNames
     .map((name, i) => {
       const mine = chapters.filter((c) => c.part === i + 1)
-      return `<section class="band p${i + 1}" aria-labelledby="part-${i + 1}"><h2 id="part-${i + 1}">${name}</h2><ol>${mine
+      return `<section class="band p${i + 1}" aria-labelledby="part-${i + 1}"><h2 id="part-${i + 1}">${name}</h2><ol class="of${mine.length}">${mine
         .map((c) => `<li><h3><a href="/${c.slug}">${mark(c.no)}${esc(c.title)}</a></h3>${c.slug === 'queue' ? claimHtml('queue.uneven') : claimHtml(c.meta.claim!)}</li>`)
         .join('')}</ol></section>`
     })
     .join('')
   const main = `<section class="cover"><h1 class="sr">Field Manual</h1>${claimHtml('queue.busy', true)}${figureHtml('queue', 'Queue', { cover: true })}
-<div class="intro"><p>Drag the red number until the sentence stops being true. This manual teaches the hard idea inside each thing I have built, and every claim in it works like that one: the page computes it, you can move what it rests on, and it tells you how far you can go before it breaks.</p><p>${claims.size} claims are checked every time the manual is published. If one stops being true, or if nothing could ever make it false, the manual is not published.</p></div></section>
+<div class="intro"><p>Drag the red number until the sentence stops being true. This manual teaches the hard idea inside each thing I have built, and every claim in it works like that one: the page computes it, you can move what it rests on, and it tells you how far you can go before it breaks.</p><p>There are ${claims.size} of them, and they are all checked before a page is published. If one has stopped being true, or if nothing could make it false, nothing is published. <a href="/checks">How that works</a>, and how often it catches a mistake.</p></div></section>
 <div id="contents">${contents}</div>`
   const about = 'Twelve chapters on the hard ideas inside my projects. Every claim is computed on the page, and shows how far its assumptions can move before it is false.'
   return { path: '/', title: 'Field Manual', html: shell({ path: '/', title: 'Field Manual', about, part: 2, main, assets, kind: 'front' }), search: [] }

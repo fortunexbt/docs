@@ -47,7 +47,7 @@
   "chain.forger": {
     "says": "If a forger just changes the number at entry 3, a reader who has only the journal can tell.",
     "tolerance": {
-      "forger": "Stops being true with also rebuilds the hashes or cuts the last entries off.",
+      "forger": "Stops being true with “also rebuilds the hashes” or “cuts the last entries off”.",
       "pinned": "True for every choice here."
     },
     "truth": {
@@ -170,7 +170,7 @@
   "queue.limit": {
     "says": "Make packing half as fast again and the whole line finishes 0.0% more work, which is nothing.",
     "tolerance": {
-      "widen": "Stops being true with glazing."
+      "widen": "Stops being true with “glazing”."
     },
     "truth": {
       "widen": "101"
@@ -217,8 +217,8 @@
   "replay.same": {
     "says": "Record the controls at 60 FPS and play them back at 144 FPS, with physics driven by a fixed tick and sparks that roll their own dice, and the two flights agree to the last bit.",
     "tolerance": {
-      "method": "Stops being true with the frame time.",
-      "sparks": "Stops being true with the game’s dice.",
+      "method": "Stops being true with “the frame time”.",
+      "sparks": "Stops being true with “the game’s dice”.",
       "fps": "True everywhere from 24 FPS to 240 FPS."
     },
     "truth": {

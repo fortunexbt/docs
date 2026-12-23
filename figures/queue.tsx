@@ -9,9 +9,9 @@ const jobs = 700
 export function Queue({ narrow, cover = false }: Shape & { cover?: boolean }) {
   const load = queue.load.at.value
   const cv = queue.cv.at.value
-  const day = useMemo(() => station({ jobs, load, arrivalCv: cv, serviceCv: cv, seed: 3 }), [load, cv])
-  // Time is kept as a place in the day, so a change of load carries on from the same job.
-  const [now, setNow] = useState(0.33)
+  const day = useMemo(() => station({ jobs, load, arrivalCv: cv, serviceCv: cv, seed: 5 }), [load, cv])
+  // Time is kept as a place in the day, so a change of load carries on from the same job. It opens on an ordinary stretch.
+  const [now, setNow] = useState(0.38)
   const end = day.at(-1)!.arrive
   const ref = useFrames((dt) => setNow((v) => (v + (dt * 1.6) / end) % 1))
   const t = now * end
@@ -30,7 +30,7 @@ export function Queue({ narrow, cover = false }: Shape & { cover?: boolean }) {
   const y = scale(0, 25, cy0, cy1)
   const wait = Math.min(25, kingman(load, cv, cv))
   const curve = Array.from({ length: 69 }, (_, i) => 0.3 + i * 0.01).map((v) => [x(v), Math.max(cy1 - 8, y(kingman(v, cv, cv)))] as const)
-  const h = cover ? base + 40 : cy0 + 40
+  const h = cover ? base + (narrow ? 34 : 40) : cy0 + 40
   return (
     <div ref={ref}>
       <Plate w={w} h={h} cls={cover ? 'wide' : ''} label={`${waiting.length} jobs waiting for one person who is busy ${Math.round(load * 100)}% of the time`}>
@@ -50,6 +50,11 @@ export function Queue({ narrow, cover = false }: Shape & { cover?: boolean }) {
           <Drum cx={17} cy={-8} r={10} d={9} tone={0} />
           <path class="heavy" d={`M8 24L${-8 - 6 * Math.sin(t * 9)} ${36 + 4 * Math.cos(t * 9)}`} />
         </g>
+        {cover && (
+          <T x={0} y={base + (narrow ? 24 : 30)}>
+            {waiting.length === 1 ? '1 job' : `${waiting.length} jobs`} waiting now. The average is {(load * kingman(load, cv, cv)).toFixed(1)}.
+          </T>
+        )}
         {!cover && (
           <g>
             <path class="line" d={`M${x(0.3)} ${cy1 - 6}V${cy0}H${x(0.98)}`} />

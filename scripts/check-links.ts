@@ -1,5 +1,5 @@
 /** Asks every outside address in the built site whether it still answers. Needs the network. */
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url))
@@ -24,8 +24,16 @@ const ask = async (url: string): Promise<string | null> => {
   }
   return last
 }
-const urls = [...found.keys()]
 let dead = 0
+/** Links to this repository name files on main, so a file added in the same change is looked for on disk. */
+const own = 'https://github.com/fortunexbt/docs/blob/main/'
+const urls = [...found.keys()].filter((url) => {
+  if (!url.startsWith(own)) return true
+  if (existsSync(new URL(`../${url.slice(own.length)}`, import.meta.url))) return false
+  dead++
+  console.error(`  ${url} on ${found.get(url)}: no such file here`)
+  return false
+})
 await Promise.all(
   Array.from({ length: 6 }, async () => {
     for (let url = urls.pop(); url; url = urls.pop()) {

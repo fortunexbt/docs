@@ -125,7 +125,7 @@ export function explain(p: Param, truth: readonly boolean[], v: number): string 
   if (p.options) {
     const other = grid.filter((_, i) => truth[i] !== now)
     if (!other.length) return `${now ? 'True' : 'False'} for every choice here.`
-    const list = other.map((i) => p.options![i]!)
+    const list = other.map((i) => `“${p.options![i]!}”`)
     const some = list.length > 3 ? `${list.length} of the ${grid.length} choices` : list.length > 1 ? `${list.slice(0, -1).join(', ')} or ${list.at(-1)}` : list[0]!
     return now ? `Stops being true with ${some}.` : `Becomes true with ${some}.`
   }

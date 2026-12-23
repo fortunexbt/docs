@@ -463,6 +463,7 @@ thead th {
 .claim > p {
   font: 620 24px / 1.32 var(--serif);
   letter-spacing: -0.005em;
+  word-spacing: 0.05em;
   text-wrap: pretty;
 }
 .text > .island[data-claim] {
@@ -963,7 +964,8 @@ thead th {
 .big.claim > p {
   font-size: clamp(38px, 4.7vw, 68px);
   line-height: 1.06;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+  word-spacing: 0.07em;
   font-weight: 720;
   max-width: 19.5em;
 }
@@ -998,9 +1000,18 @@ thead th {
 }
 .band ol {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
   gap: 48px 56px;
-  max-width: 1240px;
+  max-width: 1300px;
+}
+@media (min-width: 780px) {
+  .band ol {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1120px) {
+  .band .of3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 .band h3 {
   margin: 0 0 14px;
