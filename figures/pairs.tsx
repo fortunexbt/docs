@@ -118,7 +118,7 @@ export function Flights({ narrow }: Shape) {
           Flight B, {fps(flights.candidate).toFixed(1)} FPS on average
         </T>
         <path class="line" d={`M${bx(1) - 16} ${n(by(0))}H${bx(121) + 16}`} />
-        <T x={bx(121) + 16} y={by(0) - 8} at="end" cls="s">
+        <T x={bx(1) - 16} y={by(0) - 8} cls="s">
           no difference
         </T>
         {grid.map((g) => {

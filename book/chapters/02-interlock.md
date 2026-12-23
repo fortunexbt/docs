@@ -15,7 +15,7 @@ There are two ways to keep trains apart. You can write a rule book and train peo
 Software usually starts with the rule book: a line in a prompt, a warning in a comment, a confirmation box. All of them depend on somebody being careful at the right moment.
 
 ::note
-A confirmation box is a rule book too. After the first fifty, everyone clicks yes.
+A confirmation box is a rule book too. After enough of them, people click yes without reading.
 ::
 
 ## Four rules are enough here

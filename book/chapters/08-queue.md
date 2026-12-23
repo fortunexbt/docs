@@ -30,7 +30,7 @@ The formula multiplies two things, and the second is the one people forget. With
 
 ::claim queue.uneven
 
-So there are two ways to shorten a line. You can add capacity, which everyone thinks of, or you can make the work more even. Cutting large jobs into smaller ones and letting them in at a steady rate costs nothing and works just as hard on the same formula.
+So there are two ways to shorten a line. You can add capacity, which everyone thinks of, or you can make the work more even. Cutting large jobs into smaller ones and letting them in at a steady rate needs no extra people, and it lowers the other half of the formula.
 
 ## A line of steps
 

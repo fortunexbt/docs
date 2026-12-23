@@ -35,7 +35,7 @@ claim({
     return { changed: changed / 4, all: all / 4 }
   },
   print: { changed: (r) => r.changed.toFixed(0), all: (r) => r.all.toFixed(0) },
-  say: 'If the cat turns {spin} a frame, sending only the cells that changed takes [changed] bytes instead of [all], <less than half>.',
+  say: 'If the cat turns {spin} a frame, sending only the cells that changed takes [changed] bytes on average instead of [all], <less than half>.',
   holds: (r) => r.changed < r.all / 2,
   instead: () => 'more than half',
 })

@@ -44,7 +44,7 @@ function Rows({ narrow, shown, stopAt, clear }: Shape & { shown: readonly Design
         return (
           <g key={d}>
             <T x={narrow ? 14 : 0} y={narrow ? base - 34 : base - 4}>
-              {names[d]}
+              {narrow && d === 'commit' ? 'Looks while holding a lock' : names[d]}
             </T>
             <T x={narrow ? w - 14 : 0} y={narrow ? base - 34 : base + 14} at={narrow ? 'end' : 'start'} cls={out ? 'b' : ''}>
               {out ? `${out} got through` : 'nothing got through'}
@@ -153,19 +153,19 @@ export function Agent({ narrow }: Shape) {
         const y = narrow ? 70 + i * 52 : 66 + i * 42
         return (
           <g key={i}>
-            <T x={narrow ? 14 : 8} y={narrow ? y - 8 : y + 11}>
+            <T x={narrow ? 6 : 8} y={y + 11}>
               Run {i + 1}
             </T>
             <path class="thin" d={`M${n(x(0))} ${y + 16}H${n(x(1000))}`} />
             {calls
               .filter((c) => c.fate === 'after')
-              .map((c) => (
+              .map((c, j) => (
                 <g key={c.ms}>
                   <Block x={x(c.ms - refused) - 7} y={y} w={14} h={16} d={9} tone={c.ms - refused > grace ? 3 : 0} />
                   <T
-                    x={x(c.ms - refused) + (narrow ? 8 : x(c.ms - refused) > 600 ? -12 : 14)}
-                    y={narrow ? y - 8 : y + 12}
-                    at={narrow || x(c.ms - refused) > 600 ? 'end' : 'start'}
+                    x={x(c.ms - refused) + (narrow ? (x(c.ms - refused) > 230 ? 8 : -7) : x(c.ms - refused) > 600 ? -12 : 14)}
+                    y={narrow ? (j % 2 ? y + 31 : y - 8) : y + 12}
+                    at={x(c.ms - refused) > (narrow ? 230 : 600) ? 'end' : 'start'}
                     cls="s"
                   >
                     {c.tool === 'send_money' ? 'send money' : 'change a payment'}

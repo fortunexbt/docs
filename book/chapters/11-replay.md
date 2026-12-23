@@ -38,7 +38,7 @@ Use the two rows of buttons under [[Replay]] to try the first two faults. With b
 
 ## Finding where two runs part
 
-When a replay fails you want the first moment at which it differs. Take a fingerprint of the whole state at regular moments, in both runs. Two runs of a fixed calculation that have parted never come back together to the bit, so there's no need to compare them all: look in the middle, then in the middle of the half that must contain the change.
+When a replay fails you want the first moment at which it differs. Take a fingerprint of the whole state at regular moments, in both runs. Two runs that have parted are very unlikely to agree again to the last bit, so there's no need to compare them all: look in the middle, then in the middle of the half that must contain the change.
 
 ::code engines/replay.ts#parting
 

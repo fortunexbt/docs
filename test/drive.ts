@@ -70,7 +70,12 @@ try {
     const name = path === '/' ? 'cover' : path.slice(1).replaceAll('/', '-')
     await photo(page, name)
     await wake(page)
-    const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+    // `main` clips its overflow, so the document's own width can't show this. Ask the elements, except inside something that scrolls.
+    const over = await page.evaluate(() => {
+      const scrolls = (e: Element | null): boolean => !!e && (/auto|scroll/.test(getComputedStyle(e).overflowX) || scrolls(e.parentElement))
+      const wide = [...document.querySelectorAll('main :is(p, h1, h2, h3, ul, dl, pre, table, figure, svg, button, input)')].filter((e) => !scrolls(e.parentElement))
+      return Math.ceil(Math.max(document.documentElement.scrollWidth, ...wide.map((e) => e.getBoundingClientRect().right)) - innerWidth - 0.5)
+    })
     expect(over <= 0, `${path} is ${over} px wider than the screen`)
     // Each claim is pushed to both ends of its range, and the page has to agree with the build about whether it holds.
     for (const el of await page.locator('.island[data-claim]').all()) {
