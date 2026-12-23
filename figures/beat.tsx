@@ -78,7 +78,7 @@ export function Freeze({ narrow }: Shape) {
         </T>
         {both.map((notes, k) => (
           <g key={k}>
-            <T x={narrow ? 10 : 20} y={y(k) - 26} cls="b">
+            <T x={narrow ? 10 : 20} y={y(k) - 26} cls="b over">
               {k ? 'Handed to the audio clock early' : 'Played by a timer'}
             </T>
             <path class="heavy" d={`M${x(t0)} ${y(k) + 24}H${x(t1)}`} />
@@ -94,7 +94,7 @@ export function Freeze({ narrow }: Shape) {
           </g>
         ))}
         <path class="line" d={`M${n(x(from - ahead))} ${y(1) + 46}H${n(x(from))}`} />
-        <T x={x(from - ahead) - 10} y={y(1) + 76} cls="s">
+        <T x={x(from - ahead) - 10} y={y(1) + 76} cls="s over">
           Handed over {ahead} ms ahead
         </T>
         <Knob p={beat.freeze} to={(v) => [x(from + v), 38]} from={(px) => back(px) - from} />

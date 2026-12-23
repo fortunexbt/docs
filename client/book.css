@@ -356,6 +356,13 @@ h3 a {
   width: 760px;
   max-width: calc(100vw - 460px - var(--gutter) * 2 - 56px);
 }
+/* A label that a line may pass under keeps a margin of paper around its letters. */
+.over {
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
 .text figure {
   margin: 44px 0 48px;
   width: 760px;

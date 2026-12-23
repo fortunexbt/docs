@@ -43,10 +43,10 @@ function Rows({ narrow, shown, stopAt, clear }: Shape & { shown: readonly Design
         const out = escaped(o)
         return (
           <g key={d}>
-            <T x={narrow ? 14 : 0} y={narrow ? base - 34 : base - 4}>
-              {narrow && d === 'commit' ? 'Looks while holding a lock' : names[d]}
+            <T x={narrow ? 14 : 0} y={narrow ? base - 34 : base - 4} cls="over">
+              {narrow && d === 'commit' ? 'Looks, holding a lock' : names[d]}
             </T>
-            <T x={narrow ? w - 14 : 0} y={narrow ? base - 34 : base + 14} at={narrow ? 'end' : 'start'} cls={out ? 'b' : ''}>
+            <T x={narrow ? w - 14 : 0} y={narrow ? base - 34 : base + 14} at={narrow ? 'end' : 'start'} cls={out ? 'b over' : 'over'}>
               {out ? `${out} got through` : 'nothing got through'}
             </T>
             <path class="heavy" d={`M${n(x(0))} ${base + 14}H${n(x(618))}`} />
@@ -66,7 +66,7 @@ function Rows({ narrow, shown, stopAt, clear }: Shape & { shown: readonly Design
             {o.acknowledged > press && (
               <g>
                 <path class="line" d={`M${n(x(press))} ${base + 24}H${n(x(o.acknowledged))}`} />
-                <T x={x(o.acknowledged) + 5} y={base + 30} cls="s">
+                <T x={x(o.acknowledged) + 5} y={base + 30} cls="s over">
                   stop() waits
                 </T>
               </g>
@@ -89,7 +89,7 @@ const verdicts = { right: 'the process you meant', wrong: 'a stranger', gone: 'n
 export function Processes({ narrow }: Shape) {
   const [chosen, choose] = useState(2)
   const w = narrow ? 358 : 760
-  const x = narrow ? scale(0, 1000, 30, 348) : scale(0, 1000, 60, 748)
+  const x = narrow ? scale(0, 1000, 42, 348) : scale(0, 1000, 60, 748)
   const target = table[chosen]!
   const look = target.start + 12
   const act = look + stop.wait.at.value
@@ -109,7 +109,7 @@ export function Processes({ narrow }: Shape) {
         <path class="line" d={`M${n(x(act))} 40V284`} />
         {Array.from({ length: 9 }, (_, pid) => (
           <g key={pid}>
-            <T x={narrow ? 6 : 22} y={y(pid) + 13}>
+            <T x={narrow ? 6 : 22} y={y(pid) + 13} cls="over">
               {410 + pid}
             </T>
             <path class="thin" d={`M${n(x(0))} ${y(pid) + 16}H${n(x(1000))}`} />

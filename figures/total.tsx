@@ -17,9 +17,11 @@ export function Senators({ narrow }: Shape) {
   let stacked = 0
   return (
     <Plate w={w} h={372} label={`The first ${take} rows add up to ${write(got)}`}>
-      <T x={8} y={18} cls="b">
-        Department
-      </T>
+      {!narrow && (
+        <T x={8} y={18} cls="b">
+          Department
+        </T>
+      )}
       <T x={col} y={18} at="end" cls="b">
         Senators
       </T>
