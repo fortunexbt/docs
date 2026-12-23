@@ -1,0 +1,34 @@
+name: Refresh the facts
+
+# Licences, commits, releases, live pages and measured results change without anyone editing the manual.
+# This reads them again and commits what moved. It uses only the token GitHub gives every run.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run projects
+      - run: npm run facts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: The refreshed manual still passes
+        run: npm run build && node scripts/check-site.ts
+      - name: Commit what moved
+        run: |
+          if git diff --quiet -I '"read":' -- data; then echo "Nothing moved"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the project facts" -- data
+          git push
