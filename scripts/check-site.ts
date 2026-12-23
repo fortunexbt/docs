@@ -18,7 +18,7 @@ for (const file of files) {
     .replace(/```[\s\S]*?```/g, '')
     .replace(/^::math\n[\s\S]*?\n::$/gm, '')
     .replace(/^::(claim|figure|code).*$/gm, '')
-    .replace(/<https:[^>]*>|`[^`]*`|\$[^$\n]*\$|\{\{[^}]*\}\}|\[\[\w+\]\]|\]\([^)]*\)+/g, '')
+    .replace(/<https:[^>]*>|`[^`]*`|\$[^$\n]*\$|\{\{[^}]*\}\}|\[\[\w+\]\]|\]\((?:<[^>]*>|[^)]*)\)+/g, '')
   for (const [token] of text.matchAll(/[\w@.,+-]*\d[\w.,%+-]*/g)) {
     const t = token.replace(/[.,]+$/, '')
     if (!allowed.has(t)) problems.push(`${file} types ${t} by hand. Work it out in book/values.ts, or add it to the page's literals if it can never change.`)

@@ -4,7 +4,7 @@
  */
 import { spawn } from 'node:child_process'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { type Node, parse } from 'acorn'
 import { full } from 'acorn-walk'
 import { build, type Plugin, transform } from 'esbuild'
@@ -80,7 +80,7 @@ const bundle = (entry: string, engine: string, code: string, outfile: string) =>
     outfile,
     plugins: [swap(engine, code)],
     logLevel: 'silent',
-    define: { 'import.meta.main': 'false' },
+    define: { 'import.meta.main': 'false', 'import.meta.url': JSON.stringify(pathToFileURL(entry).href) },
   })
 /** The exit code, or null if it was still going after a minute, which counts as noticed. */
 const go = (file: string): Promise<number | null> =>

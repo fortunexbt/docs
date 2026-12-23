@@ -91,7 +91,9 @@ try {
           expect(holds === (truth[at] === '1'), `${id}: with ${slot} at ${key} the page says ${holds} and the build says ${!holds}`)
           checked++
         }
-        await el.getByRole('button', { name: 'Put it back' }).click()
+        // The button is there only if the last key moved the number away from where it is printed.
+        const back = el.getByRole('button', { name: 'Put it back' })
+        if (await back.count()) await back.click()
       }
       expect(!(await el.locator('.claim').evaluate((c) => c.classList.contains('broken'))), `${id} is still broken after being put back`)
     }
