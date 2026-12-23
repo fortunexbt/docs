@@ -1,0 +1,23 @@
+{
+  "why": "These projects are being rebuilt. When one ships, read its page here against the new version, run the commands on it, and take it off the list.",
+  "waiting": [
+    "ambient-relay",
+    "barter",
+    "boundarybench",
+    "ckitty",
+    "fieldguide",
+    "fieldwork-plugins",
+    "ghostwriter",
+    "hiring-radar",
+    "loop-courier",
+    "minecraft-on-apple-silicon",
+    "offbeat",
+    "queueglass",
+    "render-studio",
+    "solar-drift",
+    "switchyard",
+    "tablebeam",
+    "terminal-starfield",
+    "world-watch"
+  ]
+}

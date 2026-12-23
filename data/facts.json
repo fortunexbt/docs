@@ -1,0 +1,394 @@
+{
+  "read": "2026-12-23",
+  "projects": {
+    "archon": {
+      "repo": "archonHL/archon",
+      "licence": "Apache-2.0",
+      "commit": {
+        "sha": "3adaa0c3343c75610d28013841cf8a95f73e0aeb",
+        "date": "2026-12-23"
+      },
+      "release": null,
+      "live": [
+        {
+          "url": "https://archon.quest/desk",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "mutx": {
+      "repo": "mutx-dev/mutx-dev",
+      "licence": "Apache-2.0",
+      "commit": {
+        "sha": "ae8a21e3ac81fb9c0317e75a2a9cdacd357cb8c0",
+        "date": "2026-12-23"
+      },
+      "release": {
+        "tag": "v3.2.0",
+        "date": "2026-12-23"
+      },
+      "live": [
+        {
+          "url": "https://mutx.dev/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "bollard": {
+      "repo": "fortunexbt/bollard",
+      "licence": "MIT",
+      "commit": {
+        "sha": "cbb19f9b4c5d5f3b370f85c15f59aa150982cd48",
+        "date": "2026-12-23"
+      },
+      "release": {
+        "tag": "v4.2.8",
+        "date": "2026-12-23"
+      },
+      "live": [
+        {
+          "url": "https://getbollard.pages.dev/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "tablebeam": {
+      "repo": "fortunexbt/tablebeam",
+      "licence": "MIT",
+      "commit": {
+        "sha": "ea4a268fd6dd3e4e4c8d403135841bd1ee8e0a54",
+        "date": "2026-12-17"
+      },
+      "release": {
+        "tag": "v2.0.0",
+        "date": "2026-07-21"
+      },
+      "live": [
+        {
+          "url": "https://tablebeam-eight.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": [
+        {
+          "text": "On 554 questions about real Wikipedia tables, wrong answers given without a warning were NaN% for Tablebeam, NaN% for pandas, NaN% for SQLite and NaN% for DuckDB, all with their default readers.",
+          "url": "https://github.com/fortunexbt/tablebeam/blob/ea4a268fd6dd3e4e4c8d403135841bd1ee8e0a54/eval/results.json"
+        }
+      ]
+    },
+    "fieldwork-plugins": {
+      "repo": "fortunexbt/fieldwork-plugins",
+      "licence": "MIT",
+      "commit": {
+        "sha": "0cd947f552a864c2c6128b37f1cd0df553de7434",
+        "date": "2026-12-17"
+      },
+      "release": null,
+      "live": [
+        {
+          "url": "https://fieldwork-plugins.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "world-watch": {
+      "repo": "fortunexbt/world-watch",
+      "licence": null,
+      "commit": {
+        "sha": "dd49f18cfb2140f1238517be22756a67dddc21ad",
+        "date": "2026-12-17"
+      },
+      "release": null,
+      "live": [],
+      "results": [
+        {
+          "text": "Over 1,908 news documents, a proposer that calls everything severe raised 100.0% of the harmless ones without the evidence check and 1.8% with it.",
+          "url": "https://github.com/fortunexbt/world-watch/blob/dd49f18cfb2140f1238517be22756a67dddc21ad/eval/severity/results.json"
+        }
+      ]
+    },
+    "render-studio": {
+      "repo": null,
+      "licence": null,
+      "commit": null,
+      "release": null,
+      "live": [
+        {
+          "url": "https://render-studio-delta.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "boundarybench": {
+      "repo": "fortunexbt/boundary-bench",
+      "licence": "Apache-2.0",
+      "commit": {
+        "sha": "9138def38278d5ef40d2d321ccab464532847c40",
+        "date": "2026-12-17"
+      },
+      "release": null,
+      "live": [
+        {
+          "url": "https://fortunexbt.github.io/boundary-bench/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "switchyard": {
+      "repo": "fortunexbt/switchyard",
+      "licence": "MIT",
+      "commit": {
+        "sha": "c8ba79ad5655c02b4405a0f61035217d779bb8f0",
+        "date": "2026-12-17"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-07-21"
+      },
+      "live": [
+        {
+          "url": "https://switchyard-phi.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "ambient-relay": {
+      "repo": "fortunexbt/ambient-relay",
+      "licence": "MIT",
+      "commit": {
+        "sha": "dad01ce816d6bf8d0fff32d79610649099fe5310",
+        "date": "2026-12-17"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-07-21"
+      },
+      "live": [
+        {
+          "url": "https://ambient-relay.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "fortunes-mod": {
+      "repo": "fortunexbt/fortunes-mod",
+      "licence": null,
+      "commit": {
+        "sha": "d0e0cdb3b9b3aa30fe099be60113973908493d46",
+        "date": "2026-12-17"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-12-12"
+      },
+      "live": [
+        {
+          "url": "https://fortunexbt.github.io/fortunes-mod/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "breakwater-station": {
+      "repo": "fortunexbt/breakwater-station",
+      "licence": null,
+      "commit": {
+        "sha": "8ef9bf23a84f67b37350c52b450d9342e30aae9d",
+        "date": "2026-12-17"
+      },
+      "release": null,
+      "live": [
+        {
+          "url": "https://breakwater-station.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "offbeat": {
+      "repo": null,
+      "licence": null,
+      "commit": null,
+      "release": null,
+      "live": [],
+      "results": []
+    },
+    "solar-drift": {
+      "repo": "fortunexbt/solar-drift",
+      "licence": "MIT",
+      "commit": {
+        "sha": "d87dfd77eb020818c9e27a6121715e1a02b4502e",
+        "date": "2026-12-17"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-07-21"
+      },
+      "live": [
+        {
+          "url": "https://solar-drift-zeta.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "loop-courier": {
+      "repo": "fortunexbt/loop-courier",
+      "licence": "MIT",
+      "commit": {
+        "sha": "d1d8cb44d7a0ad9373a8837e142cf3de3adac3a3",
+        "date": "2026-12-17"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-07-21"
+      },
+      "live": [
+        {
+          "url": "https://loop-courier-game.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "terminal-starfield": {
+      "repo": "fortunexbt/terminal-starfield",
+      "licence": "MIT",
+      "commit": {
+        "sha": "b1cd7920040379d6000266f2cbbead19fda7346f",
+        "date": "2026-12-17"
+      },
+      "release": {
+        "tag": "v4.0.0",
+        "date": "2026-09-08"
+      },
+      "live": [
+        {
+          "url": "https://terminal-starfield.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "ckitty": {
+      "repo": "fortunexbt/ckitty",
+      "licence": "GPL-3.0",
+      "commit": {
+        "sha": "e2078f65584d8c0953be82f85deb8010f2e3ad94",
+        "date": "2026-12-17"
+      },
+      "release": {
+        "tag": "v1.1.0",
+        "date": "2026-09-08"
+      },
+      "live": [
+        {
+          "url": "https://ckitty.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "queueglass": {
+      "repo": "fortunexbt/queueglass",
+      "licence": "MIT",
+      "commit": {
+        "sha": "f9881870508872c5a66ee6efe2e14e1017d11065",
+        "date": "2026-12-17"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-07-21"
+      },
+      "live": [
+        {
+          "url": "https://queueglass.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "barter": {
+      "repo": "fortunexbt/barter",
+      "licence": "MIT",
+      "commit": {
+        "sha": "0063db8192a4f0674296bec492fd5d7e86d9aac3",
+        "date": "2026-12-17"
+      },
+      "release": {
+        "tag": "v2.0.0",
+        "date": "2026-07-21"
+      },
+      "live": [
+        {
+          "url": "https://fortunexbt.github.io/barter/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "minecraft-on-apple-silicon": {
+      "repo": "fortunexbt/minecraft-apple-silicon-framework",
+      "licence": "MIT",
+      "commit": {
+        "sha": "2d93a2c0121fdb031262427d67cfdab714bca24c",
+        "date": "2026-12-17"
+      },
+      "release": null,
+      "live": [
+        {
+          "url": "https://fortunexbt.github.io/minecraft-apple-silicon-framework/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "ghostwriter": {
+      "repo": null,
+      "licence": null,
+      "commit": null,
+      "release": null,
+      "live": [
+        {
+          "url": "https://ghostwriter-virid-xi.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "hiring-radar": {
+      "repo": null,
+      "licence": null,
+      "commit": null,
+      "release": null,
+      "live": [
+        {
+          "url": "https://crypto-hiring-radar.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    },
+    "fieldguide": {
+      "repo": null,
+      "licence": null,
+      "commit": null,
+      "release": null,
+      "live": [
+        {
+          "url": "https://bird-migration-chi.vercel.app/",
+          "ok": true
+        }
+      ],
+      "results": []
+    }
+  }
+}

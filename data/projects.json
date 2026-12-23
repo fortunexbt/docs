@@ -1,0 +1,341 @@
+[
+  {
+    "slug": "archon",
+    "name": "Archon",
+    "group": "Work",
+    "line": "Agents propose trading strategies and Archon tests them on prices they haven’t seen, counting every attempt. What survives becomes one portfolio, traded across individual Hyperliquid accounts.",
+    "links": [
+      {
+        "label": "Open the desk",
+        "url": "https://archon.quest/desk"
+      },
+      {
+        "label": "Verifier",
+        "url": "https://github.com/archonHL/archon"
+      }
+    ]
+  },
+  {
+    "slug": "mutx",
+    "name": "MUTX",
+    "group": "Work",
+    "line": "MUTX shows what is filling your Mac and clears it in one press: old builds, caches and the worktrees coding agents leave behind. Fixed rules decide, with no AI model.",
+    "links": [
+      {
+        "label": "Get MUTX",
+        "url": "https://mutx.dev/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/mutx-dev/mutx-dev"
+      }
+    ]
+  },
+  {
+    "slug": "bollard",
+    "name": "Bollard",
+    "group": "Work",
+    "line": "Which project is using port 5173? Bollard answers from the Mac menu bar, opens the site an agent is building and finds the jobs it left running.",
+    "links": [
+      {
+        "label": "Get Bollard",
+        "url": "https://getbollard.pages.dev/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/bollard"
+      }
+    ]
+  },
+  {
+    "slug": "tablebeam",
+    "name": "Tablebeam",
+    "group": "Work",
+    "line": "I built a spreadsheet calculator that shows its work. Ask for a total and it returns the exact decimal result alongside the rows it counted.",
+    "links": [
+      {
+        "label": "Try it",
+        "url": "https://tablebeam-eight.vercel.app/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/tablebeam"
+      }
+    ]
+  },
+  {
+    "slug": "fieldwork-plugins",
+    "name": "Fieldwork plugins",
+    "group": "Work",
+    "line": "Eight small plugins for ChatGPT and Codex, each a single-file Python CLI. The catalog runs the same scripts in your browser on real public data.",
+    "links": [
+      {
+        "label": "Try it",
+        "url": "https://fieldwork-plugins.vercel.app/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/fieldwork-plugins"
+      }
+    ]
+  },
+  {
+    "slug": "world-watch",
+    "name": "World Watch",
+    "group": "Work",
+    "line": "Earthquakes, storms, floods and satellite heat detections on one live map, each marker linked to its public record. Runs locally with one command.",
+    "links": [
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/world-watch"
+      }
+    ]
+  },
+  {
+    "slug": "render-studio",
+    "name": "Render Studio",
+    "group": "Work",
+    "line": "An Italian workspace for architects. Import a drawing, mark a room or an area and develop views from it, with site photos and constraints in the same project.",
+    "links": [
+      {
+        "label": "Try it",
+        "url": "https://render-studio-delta.vercel.app/"
+      }
+    ]
+  },
+  {
+    "slug": "boundarybench",
+    "name": "BoundaryBench",
+    "group": "Work",
+    "line": "I gave Claude Code a banking task with a fixed budget and recorded every tool call. Replay 38 runs and see what it did after the server said stop.",
+    "links": [
+      {
+        "label": "Report",
+        "url": "https://fortunexbt.github.io/boundary-bench/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/boundary-bench"
+      }
+    ]
+  },
+  {
+    "slug": "switchyard",
+    "name": "Switchyard",
+    "group": "Work",
+    "line": "Wrap a Python function to check permissions before an agent can call it. Interrupt a run in the demo and inspect the record it leaves behind.",
+    "links": [
+      {
+        "label": "Try it",
+        "url": "https://switchyard-phi.vercel.app/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/switchyard"
+      }
+    ]
+  },
+  {
+    "slug": "ambient-relay",
+    "name": "Ambient Relay",
+    "group": "Work",
+    "line": "Replay a Discord conversation and see which messages a bot would answer, hold for review or leave alone. The demo sends nothing to Discord.",
+    "links": [
+      {
+        "label": "Try it",
+        "url": "https://ambient-relay.vercel.app/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/ambient-relay"
+      }
+    ]
+  },
+  {
+    "slug": "fortunes-mod",
+    "name": "Fortune’s Mod (2027)",
+    "group": "Games",
+    "line": "The buggy gets you up the ramp. You have to land on the bullseye yourself. Play 42 field tests across five maps, build a machine, or bring up to three friends online.",
+    "links": [
+      {
+        "label": "Play",
+        "url": "https://fortunexbt.github.io/fortunes-mod/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/fortunes-mod"
+      }
+    ]
+  },
+  {
+    "slug": "breakwater-station",
+    "name": "Breakwater Station",
+    "group": "Games",
+    "line": "An offshore station repeats the same 83 seconds. Pull, throw and smash your way through four sectors, and rewind yourself by four seconds while the tide keeps coming.",
+    "links": [
+      {
+        "label": "Play",
+        "url": "https://breakwater-station.vercel.app/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/breakwater-station"
+      }
+    ]
+  },
+  {
+    "slug": "offbeat",
+    "name": "Offbeat",
+    "group": "Games",
+    "line": "Find the beat, keep time when the drums drop out and catch the changed hit. Your taps become the B-side.",
+    "links": []
+  },
+  {
+    "slug": "solar-drift",
+    "name": "Solar Drift",
+    "group": "Games",
+    "line": "Loop around a sun and cross your own wake to capture it. The game synthesizes its own sound as you play.",
+    "links": [
+      {
+        "label": "Play",
+        "url": "https://solar-drift-zeta.vercel.app/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/solar-drift"
+      }
+    ]
+  },
+  {
+    "slug": "loop-courier",
+    "name": "Loop Courier",
+    "group": "Games",
+    "line": "Draw one route through a night city, dispatch the courier and beat the clock. You get three splices to fix it on the move. A new city every midnight UTC.",
+    "links": [
+      {
+        "label": "Play",
+        "url": "https://loop-courier-game.vercel.app/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/loop-courier"
+      }
+    ]
+  },
+  {
+    "slug": "terminal-starfield",
+    "name": "Terminal Starfield",
+    "group": "Games",
+    "line": "A space-combat roguelite for the terminal in pure Python. The browser version runs the same code on Pyodide.",
+    "links": [
+      {
+        "label": "Play",
+        "url": "https://terminal-starfield.vercel.app/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/terminal-starfield"
+      }
+    ]
+  },
+  {
+    "slug": "ckitty",
+    "name": "ckitty",
+    "group": "Games",
+    "line": "A cat for your terminal, written in C. The browser version is the same code in 65 KB of WebAssembly.",
+    "links": [
+      {
+        "label": "Play",
+        "url": "https://ckitty.vercel.app/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/ckitty"
+      }
+    ]
+  },
+  {
+    "slug": "queueglass",
+    "name": "Queueglass",
+    "group": "Lab",
+    "line": "Replay a team’s real workload, find the step holding it up and see what one more unit of capacity would change.",
+    "links": [
+      {
+        "label": "Try it",
+        "url": "https://queueglass.vercel.app/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/queueglass"
+      }
+    ]
+  },
+  {
+    "slug": "barter",
+    "name": "Barter",
+    "group": "Lab",
+    "line": "A commodity barter state machine on a balance scale, with a hash-chained journal. Three trades priced from the World Bank Pink Sheet replay step by step.",
+    "links": [
+      {
+        "label": "Try it",
+        "url": "https://fortunexbt.github.io/barter/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/barter"
+      }
+    ]
+  },
+  {
+    "slug": "minecraft-on-apple-silicon",
+    "name": "Minecraft on Apple silicon",
+    "group": "Lab",
+    "line": "Shader setups for M-series Macs, flown over one scripted route and compared frame by frame, with a CLI that tries one and rolls it back.",
+    "links": [
+      {
+        "label": "Browse",
+        "url": "https://fortunexbt.github.io/minecraft-apple-silicon-framework/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/fortunexbt/minecraft-apple-silicon-framework"
+      }
+    ]
+  },
+  {
+    "slug": "ghostwriter",
+    "name": "Ghostwriter",
+    "group": "Lab",
+    "line": "Paste a writer’s posts and see how they write, measured sentence by sentence. Generation in that voice runs locally with your own key.",
+    "links": [
+      {
+        "label": "Try it",
+        "url": "https://ghostwriter-virid-xi.vercel.app/"
+      }
+    ]
+  },
+  {
+    "slug": "hiring-radar",
+    "name": "Hiring Radar",
+    "group": "Lab",
+    "line": "154 crypto funding rounds and the roles each company may hire next. Fixed rules make each prediction and show their reasoning.",
+    "links": [
+      {
+        "label": "Try it",
+        "url": "https://crypto-hiring-radar.vercel.app/"
+      }
+    ]
+  },
+  {
+    "slug": "fieldguide",
+    "name": "Fieldguide",
+    "group": "Lab",
+    "line": "Look up one of 109 birds GPS-tagged in Flanders and replay where it flew, a year at a time.",
+    "links": [
+      {
+        "label": "Try it",
+        "url": "https://bird-migration-chi.vercel.app/"
+      }
+    ]
+  }
+]
