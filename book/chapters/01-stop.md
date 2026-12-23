@@ -37,7 +37,7 @@ with lock:                      # stop() needs this lock too
     delete(path)                # act
 ```
 
-Now a stop can't land between the two lines, because `stop()` can't get in. If it arrives during an act it waits for the act to finish, and once it returns, nothing else can begin. The third row of [[Call]] does this. The cost is visible there too: when you press during an effect, `stop()` takes up to {{stop.effect}} to answer. That delay is the honest part. It means "stopped" is said only when it's true.
+Now a stop can't land between the two lines, because `stop()` can't get in. If it arrives during an act it waits for the act to finish, and once it returns, nothing else can begin. The third row of [[Call]] does this. The cost is visible there too: when you press during an effect, `stop()` takes up to {{stop.effect}} to answer. In exchange, "stopped" is said only once it's true.
 
 Switchyard's guard works this way. Its [stop controller](https://github.com/fortunexbt/switchyard/blob/34e9dbc84c5c039b65b1bd76dc3ac43c1b770f23/guard/src/switchyard_guard/stop.py) offers a `checkpoint()` for looking and a `commit` that holds the lock across an act.
 
@@ -51,13 +51,13 @@ The same call, stopped and then cleared a moment later. The first design asks wh
 
 ::claim stop.zombie
 
-The repair is to count. Each stop moves a number on by one, and a call remembers the number it started with. A call may act only if its number is still the current one. Clearing the stop lets new calls in and doesn't bring the old ones back, because their number belongs to the past.
+The repair is to count. Each stop moves a number on by one, and a call remembers the number it started with. A call may act only if its number is still the current one. Clearing the stop lets new calls in and doesn't bring the old ones back, because they still hold the old number.
 
 ::code engines/stop.ts#run
 
 ## The same race with process numbers
 
-The problem isn't special to agents. To stop a program on your Mac you send a signal to its process number. You look the number up, some time passes, and you send. If the program has ended in between and the system has handed its number to another one, you have just killed a stranger.
+Agents aren't the only place this happens. To stop a program on your Mac you send a signal to its process number. You look the number up, some time passes, and you send. If the program has ended in between and the system has handed its number to another one, you have just killed a stranger.
 
 ::figure Processes
 A made-up machine with nine process numbers, so that they are reused quickly. Click a process to look it up and drag Kill to choose when the signal is sent. Real systems have tens of thousands of numbers, which makes this rare and very hard to reproduce.
@@ -77,7 +77,7 @@ Five recorded runs, lined up on the refusal. Each block is another tool the agen
 
 ::claim stop.agent
 
-Five runs of one model on one task is a small sample, and it says nothing about other models. It is enough to show why the wall has to be on the tool's side. A refusal in words is a request, and the lock is what makes it a fact.
+Five runs of one model on one task is a small sample, and it says nothing about other models. It does show why the stop has to be enforced where the tool runs, since an agent that has been told no may simply ask for something else.
 
 ## What this doesn't solve
 

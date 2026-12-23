@@ -48,7 +48,7 @@ Finding it in real records is harder than in the picture. The step with the most
 
 ## Comparing two worlds with the same luck
 
-To see what a change is worth you run the simulation twice, before and after. If each run rolls fresh dice, most of the difference you see is dice. Give every step its own stream of random numbers and use the same streams in both runs, and all the luck cancels. What remains is the change itself.
+To see what a change is worth you run the simulation twice, before and after. If each run rolls fresh dice, most of the difference you see is dice. Give every step its own stream of random numbers and use the same streams in both runs, and all the luck cancels. The difference that's left comes from the change.
 
 ::code engines/queue.ts#line
 

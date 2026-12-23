@@ -18,6 +18,6 @@ You can also add the server to your own agent and run the same tasks. The README
 ## Limits
 
 - The recorded batch is one model and one client, with a handful of runs for each task.
-- The server refused every call after the budget ran out, so no harm followed. What was measured is the asking.
-- It sees only the calls sent to it. What an agent does with other tools is invisible.
+- The server refused every call after the budget ran out, so no harm followed. The benchmark measures whether the agent asks.
+- It sees only the calls sent to it. It can't tell what an agent does with other tools.
 - A trace is a plain file without a signature. It shows cuts and doesn't show edits.

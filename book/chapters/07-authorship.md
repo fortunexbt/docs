@@ -14,7 +14,7 @@ In 1787 and 1788 Alexander Hamilton, James Madison and John Jay wrote a series o
 
 Content can't settle it. Both men were arguing for the same constitution, to the same readers, in the same polite style. Vocabulary doesn't help much either, since a man writing about taxes uses tax words whoever he is.
 
-What does help is the filler: *the*, *of*, *to*, *by*, *upon*. Nobody chooses these. They come out at a steady rate that differs from one writer to the next and hardly changes with the subject.
+The filler does help: *the*, *of*, *to*, *by*, *upon*. Nobody chooses these. They come out at a steady rate that differs from one writer to the next and hardly changes with the subject.
 
 ## One word
 
@@ -54,7 +54,7 @@ At that setting it gives {{style.madison}} of the disputed papers to Madison and
 No. 55 is the closest call at almost every setting. In the figure it is the slip nearest the line.
 ::
 
-Ghostwriter measures the same kind of habit in posts instead of essays: sentence length, punctuation, how a line opens. The purpose is different and the lesson carries over. A voice is mostly made of things its owner doesn't notice.
+Ghostwriter measures the same kind of habit in posts instead of essays: sentence length, punctuation, how a line opens. The purpose is different and the lesson carries over. Most of what it measures is something the writer never noticed doing.
 
 ## What this doesn't solve
 

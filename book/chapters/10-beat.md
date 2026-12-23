@@ -28,7 +28,7 @@ So let the bad clock do the job that can be late. A timer wakes every 25 millise
 
 That is the guarantee. With luck it survives more, because a freeze does no harm while no note is due. In [[Freeze]] a window of 200 milliseconds gets through a freeze of {{beat.survives}}. Chris Wilson described this in 2013 in [A tale of two clocks](https://web.dev/articles/audio-scheduling), and it is still the way to do it.
 
-The cost is in the other direction. Notes that have been handed over are hard to take back. If the player changes something, the change is heard only once the window has passed. A long window survives long freezes and feels slow, and choosing it is choosing between the two.
+The cost is in the other direction. Notes that have been handed over are hard to take back. If the player changes something, the change is heard only once the window has passed. So a long window survives long freezes and feels slow to play.
 
 ## Scoring a person
 

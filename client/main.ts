@@ -156,7 +156,10 @@ input.oninput = async () => {
 input.onkeydown = (e) => {
   if (e.key !== 'Enter') return
   e.preventDefault()
-  list.querySelector('a')?.click()
+  const first = list.querySelector('a')
+  if (!first) return
+  box.close()
+  location.assign(first.href)
 }
 list.onclick = () => box.close()
 

@@ -12,7 +12,7 @@ literals: 1 a b c d e f P Q E1 E2 W1 W2
 
 There are two ways to keep trains apart. You can write a rule book and train people to follow it. Or you can build the lever frame so that the wrong lever doesn't move. Railways tried the first for decades and then built the second, called interlocking, because people who know the rules perfectly still pull the wrong lever at four in the morning.
 
-Software usually starts with the rule book: a line in a prompt, a warning in a comment, a confirmation box. All of them ask someone to be careful. An interlock doesn't ask.
+Software usually starts with the rule book: a line in a prompt, a warning in a comment, a confirmation box. All of them depend on somebody being careful at the right moment.
 
 ::note
 A confirmation box is a rule book too. After the first fifty, everyone clicks yes.
@@ -27,7 +27,7 @@ The frame in [[LeverFrame]] enforces four things.
 - **Points.** The points can't move while a route is set over them or a train is standing on them.
 - **Approach.** A signal can't be put back to stop to free the levers once a driver has accepted it, because the train is already too close to stop.
 
-The first three are what most people would guess. The fourth is the subtle one, and it is about time. The signalman has done nothing forbidden: he set a route, changed his mind and set another. The driver saw the first signal, and the frame has to remember that a promise was made.
+The first three are what most people would guess. The fourth is about time. The signalman sets a route, changes his mind and sets another, and each of those is allowed. But a driver has already seen the first signal and is coming, so the frame has to remember that it was shown.
 
 ## Trying everything
 
@@ -37,7 +37,7 @@ How would you know that four rules are enough? Testing a few busy days would sho
 
 It starts from the empty junction, tries every move, then every move from each result, and never visits an arrangement twice. If it runs out of new ones without an accident, no order of moves leads to one. That is a proof about this model, by exhaustion.
 
-With all four rules it stops after {{interlock.states}} arrangements and finds nothing. Take out any single rule and it finds an accident, and because it works outward one move at a time, the first accident it finds is a shortest one. The shortest takes {{interlock.shortest}} moves, and none takes more than {{interlock.longest}}. So each rule is needed and the four together are enough. When I first wrote this figure the search showed me that one of my rules did nothing, because a second check elsewhere was quietly doing its work.
+With all four rules it stops after {{interlock.states}} arrangements and finds nothing. Take out any single rule and it finds an accident, and because it works outward one move at a time, the first accident it finds is a shortest one. The shortest takes {{interlock.shortest}} moves, and none takes more than {{interlock.longest}}. So each rule is needed and the four together are enough. When I first wrote this figure the search showed me that one of my rules did nothing, because a second check elsewhere was already doing its work.
 
 ## Refuse by default
 

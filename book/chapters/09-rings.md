@@ -58,4 +58,4 @@ Nobody can do better by lying about what they want, and no group can walk off an
 
 - One lot each, all worth the same. Real lots differ in size and price, and rings then need cash on the side to balance.
 - A trader's failure is independent here. In a real crisis they fail together, and that is when it matters.
-- The best set for the group can leave you out. Being efficient and being fair are different questions.
+- The best set for the group can leave you out. Nothing in the engine tries to be fair.

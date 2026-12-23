@@ -48,10 +48,10 @@ Taken one frame at a time, the difference of {{pairs.gap}} FPS looks settled. Ne
 
 ## Say tie out loud
 
-Calling a tie is a result. The table on the project's page would look better with a winner in every row, and half of those winners would change on the next run. The rule to write down before measuring is how large a difference has to be before you'd act on it.
+The table on the project's page would look better with a winner in every row, and some of those winners would change on the next run. So decide how large a difference has to be before you'd act on it, and write that down before you measure anything.
 
 ## What this doesn't solve
 
 - An order can cancel slow drift. It can't cancel a jump, such as another program starting halfway through. Many short blocks spread that risk.
 - If running A changes the machine for the B that follows, by filling a cache for example, no order fixes it. Leave a gap, or start fresh each time.
-- One machine is one machine. The interval says nothing about yours.
+- All of this describes the machine that was measured. The interval says nothing about yours.

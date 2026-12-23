@@ -125,19 +125,19 @@ try {
 
   // Search, theme and keys.
   await page.locator('[data-do=search]').click()
-  await page.getByRole('searchbox').fill('checkpoint')
+  await page.getByRole('searchbox').fill('kidney')
   await page.waitForFunction(() => document.querySelectorAll('.search li').length > 0)
   await photo(page, 'search')
   await page.keyboard.press('Enter')
-  await page.waitForURL(/\/stop/)
+  await page.waitForURL(/\/rings/)
   const before = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)
   await page.locator('[data-do=theme]').click()
   expect((await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)) !== before, 'the theme button changed nothing')
   await page.evaluate(() => (document.activeElement as HTMLElement).blur())
   await page.keyboard.press('ArrowRight')
-  await page.waitForURL(/\/interlock$/)
+  await page.waitForURL(/\/beat$/)
   await page.waitForTimeout(700)
-  await photo(page, 'interlock-dark')
+  await photo(page, 'beat-dark')
   await page.context().close()
 
   for (const path of ['/', '/queue', '/chain']) {
@@ -188,6 +188,9 @@ try {
     await paper.context().close()
   }
   console.log(`${engine} ${size}: ${paths.length} pages, ${checked} ends of claims`)
+} catch (e) {
+  const open = browser.contexts().flatMap((c) => c.pages())
+  problems.push(`${(e as Error).message} on ${open.map((p) => p.url()).join(', ')}`)
 } finally {
   await browser.close()
   server.kill()

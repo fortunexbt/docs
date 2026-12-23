@@ -44,13 +44,13 @@ The bar against the number of attempts counted. An idea whose test gives 0.001 p
 
 ::claim trials.cutoff
 
-An idea with a result of 0.001 passes if it was the fifty-first attempt and fails if it was the fifty-second. Nothing about the idea has changed. That seems unfair, and it is the whole point: the evidence was always "one good result out of this many".
+An idea with a result of 0.001 passes if it was the fifty-first attempt and fails if it was the fifty-second. Nothing about the idea has changed. It seems unfair until you say the evidence in full, which is one good result out of fifty-two.
 
 ::code engines/trials.ts#cutoff
 
 ## Making the count honest
 
-The arithmetic is easy and the count is where people cheat, usually without meaning to. The defence is to write each attempt down before its result exists. Archon does this for trading strategies. It registers a candidate's rules and counts the attempt before the main test runs, in [a journal of the kind chapter three describes](/chain). Its [public verifier](https://github.com/archonHL/archon) works the bar out from the count, and the engine on this page gives the same numbers as the verifier's at 51 and 52 attempts.
+The arithmetic is easy. Keeping the count is hard, and most people who get it wrong don't mean to. The defence is to write each attempt down before its result exists. Archon does this for trading strategies. It registers a candidate's rules and counts the attempt before the main test runs, in [a journal of the kind chapter three describes](/chain). Its [public verifier](https://github.com/archonHL/archon) works the bar out from the count, and the engine on this page gives the same numbers as the verifier's at 51 and 52 attempts.
 
 Hiring Radar has the same problem without prices. A rule that predicts which roles a company will hire looks better the more rules you try against the same companies.
 

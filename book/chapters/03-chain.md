@@ -40,7 +40,7 @@ The second forger has read this chapter. They edit the number and then work out 
 
 The third forger cuts off the last entries. A shorter chain is still a chain.
 
-So a chain by itself catches accidents and careless people. What catches the other two is a hash kept where the forger can't reach it: printed, sent to someone, or published. One line is enough. If you hold the last hash from Tuesday, every entry up to Tuesday is fixed.
+So a chain by itself catches accidents and careless people. The other two are caught by a hash kept where the forger can't reach it, on paper or in somebody else's inbox. One line is enough. If you hold the last hash from Tuesday, every entry up to Tuesday is fixed.
 
 ::math
 h_n = H(h_{n-1},\ \text{entry}_n)

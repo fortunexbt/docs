@@ -26,7 +26,7 @@ Three real tables. The career row is found only by its sum. The council's total 
 
 ::code engines/table.ts#suspects
 
-The council is the interesting one. Its rows add up to {{total.council}}, and the row marked Total says {{total.councilSays}}. A rule that relied on arithmetic would miss it. A rule that relied on labels would miss the football table. Each kind of evidence covers for the other, and the disagreement between them is a finding in itself: somebody's table is wrong.
+The council is the interesting one. Its rows add up to {{total.council}}, and the row marked Total says {{total.councilSays}}. A rule that relied on arithmetic would miss it. A rule that relied on labels would miss the football table. So the rule uses both. When the label says total and the sum disagrees, as here, somebody has made a mistake in the table, and that is worth telling the reader.
 
 ## When is a match just luck?
 

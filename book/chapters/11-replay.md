@@ -12,7 +12,7 @@ literals: 30 60 144 IEEE 754
 
 A minute of a game, saved as the position of everything in every frame, is megabytes. Saved as the buttons pressed and when, it is a few hundred bytes. The rest can be worked out again, because a game is a calculation: the same start and the same inputs give the same result.
 
-That gives you a lot for nothing. Loop Courier's tests play one shift at 30 and at 144 frames a second, with stalls thrown in, and [require the same score](https://github.com/fortunexbt/loop-courier/tree/c703b97). A replay is small enough to put in a link. A score can be checked by playing the game again. A bug that happens once can be made to happen every time. All of it rests on "the same result" meaning the same to the last bit, since in a game where things pull on each other small differences grow.
+That makes the game easy to test. Loop Courier's tests play one shift at 30 and at 144 frames a second, with stalls thrown in, and [require the same score](https://github.com/fortunexbt/loop-courier/tree/c703b97). A replay is small enough to put in a link. A score can be checked by playing the game again. A bug that happens once can be made to happen every time. All of it rests on "the same result" meaning the same to the last bit, since in a game where things pull on each other small differences grow.
 
 ## Three ways it goes wrong
 
