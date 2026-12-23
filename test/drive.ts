@@ -42,16 +42,14 @@ async function visit(path: string, options: BrowserContextOptions = {}): Promise
   await page.goto(origin + path)
   return page
 }
-/** Scrolls the whole page so that every island has had its chance to wake. */
+/** Brings every island into view in turn, as a reader would, and waits for it to wake. */
 async function wake(page: Page) {
-  const tall = await page.evaluate(() => document.documentElement.scrollHeight)
-  for (let y = 0; y < tall; y += 600) {
-    await page.evaluate((to) => scrollTo(0, to), y)
-    await page.waitForTimeout(60)
+  for (const el of await page.locator('.island').all()) {
+    await el.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+    await page
+      .waitForFunction((e) => (e as HTMLElement).dataset.live !== undefined, await el.elementHandle(), { timeout: 15000 })
+      .catch(() => problems.push(`${page.url()}: a figure never woke`))
   }
-  await page
-    .waitForFunction(() => [...document.querySelectorAll('.island')].every((e) => (e as HTMLElement).dataset.live !== undefined), null, { timeout: 30000 })
-    .catch(() => problems.push(`${page.url()}: some figures never woke`))
   await page.evaluate(() => scrollTo(0, 0))
   await page.waitForTimeout(400)
 }

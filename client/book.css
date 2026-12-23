@@ -1437,6 +1437,12 @@ footer {
   pre {
     break-inside: avoid;
   }
+  pre {
+    white-space: pre-wrap;
+  }
+  .track i {
+    print-color-adjust: exact;
+  }
   .chapter .text pre {
     width: auto;
     max-width: 100%;
