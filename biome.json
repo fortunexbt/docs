@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": { "includes": ["**", "!dist", "!data", "!claims/claims.lock.json", "!package-lock.json", "!.cache"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 180 },
+  "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } },
+  "linter": {
+    "rules": {
+      "style": { "noNonNullAssertion": "off" },
+      "suspicious": { "noArrayIndexKey": "off" },
+      "a11y": { "noSvgWithoutTitle": "off", "useAriaPropsForRole": "off", "useSemanticElements": "off", "noInteractiveElementToNoninteractiveRole": "off" }
+    }
+  }
+}
