@@ -1,0 +1,239 @@
+{
+  "stop.gap": {
+    "says": "If the code looks for a stop 26 ms before each step it takes, a stop pressed at a random moment is too late 46% of the time, more than one press in three.",
+    "tolerance": {
+      "gap": "True from 14 ms up."
+    },
+    "truth": {
+      "gap": "0000000111111111111111111111111"
+    }
+  },
+  "stop.zombie": {
+    "says": "Press stop, clear it 60 ms later, and an on/off flag brings 12.1% of the stopped calls back to life, where a counter brings back 0%.",
+    "tolerance": {
+      "reset": "True up to 74 ms."
+    },
+    "truth": {
+      "reset": "111111111111111111111111111111111111100000000000000000000000"
+    }
+  },
+  "stop.stranger": {
+    "says": "On this little machine, a process number looked up 300 ms ago now belongs to a stranger 55% of the time, more often than one time in four.",
+    "tolerance": {
+      "wait": "True from 220 ms up."
+    },
+    "truth": {
+      "wait": "000000000001111111111"
+    }
+  },
+  "stop.agent": {
+    "says": "Counting calls sent more than 0 ms after the refusal, the agent asked for another tool in 5 of 5 recorded runs, which is every one.",
+    "tolerance": {
+      "grace": "True up to 200 ms."
+    },
+    "truth": {
+      "grace": "11111111100000000000000000000000000000000"
+    }
+  },
+  "interlock.proof": {
+    "says": "With no rule missing, the search looks at 1,197 arrangements of levers and trains and none of them leads to an accident.",
+    "tolerance": {
+      "without": "Stops being true with 4 of the 5 choices."
+    },
+    "truth": {
+      "without": "10000"
+    }
+  },
+  "chain.forger": {
+    "says": "If a forger just changes the number at entry 3, a reader who has only the journal can tell.",
+    "tolerance": {
+      "forger": "Stops being true with “also rebuilds the hashes” or “cuts the last entries off”.",
+      "pinned": "True for every choice here."
+    },
+    "truth": {
+      "forger": "100",
+      "pinned": "11"
+    }
+  },
+  "chain.rounds": {
+    "says": "After 64 of the 64 rounds, one changed digit has moved 130 of the 256 output bits, close to half.",
+    "tolerance": {
+      "rounds": "True from 10 up."
+    },
+    "truth": {
+      "rounds": "0000000001111111111111111111111111111111111111111111111111111111"
+    }
+  },
+  "total.double": {
+    "says": "Add the first 10 rows of the Senators column and you get 72, exactly twice the true 36.",
+    "tolerance": {
+      "rows": "True from 10 up."
+    },
+    "truth": {
+      "rows": "0000000001"
+    }
+  },
+  "total.luck": {
+    "says": "In 4 rows of whole numbers up to 5, one row equals the sum of the rest by pure luck 3.1% of the time, more than once in a hundred tables.",
+    "tolerance": {
+      "size": "True from 3 to 59.",
+      "count": "True up to 6."
+    },
+    "truth": {
+      "size": "01111111111111111111111111111111111111111111111111111111110",
+      "count": "11100000000000000"
+    }
+  },
+  "pairs.order": {
+    "says": "B is truly 0.4 ms faster. If the machine slows by 2.00 ms while you test, running all of A and then all of B makes B look 0.67 ms slower, so the wrong one wins.",
+    "tolerance": {
+      "slope": "True from 0.80 ms up."
+    },
+    "truth": {
+      "slope": "0000000000000000111111111111111111111111111111111111111111111"
+    }
+  },
+  "pairs.bend": {
+    "says": "When the slowdown bends by 0.00 ms, A-B-B-A is out by 0.000 ms and A-B-B-A-B-A-A-B by 0.000 ms, so the short order is good enough.",
+    "tolerance": {
+      "bend": "True from -1.25 ms to 1.25 ms."
+    },
+    "truth": {
+      "bend": "00000000000000000000000000011111111111000000000000000000000000000"
+    }
+  },
+  "pairs.frames": {
+    "says": "Resample the two real flights 60 frames at a time and the difference is somewhere between -4.8 and +0.8 FPS, which includes no difference at all.",
+    "tolerance": {
+      "block": "True from 31 frames up."
+    },
+    "truth": {
+      "block": "0000001111111111111111111"
+    }
+  },
+  "trials.luck": {
+    "says": "Test 200 worthless trading ideas on 1 year of prices and the best should show a Sharpe ratio near 2.77, good enough to fool most people.",
+    "tolerance": {
+      "attempts": "True from 25 up.",
+      "years": "True up to 1 year."
+    },
+    "truth": {
+      "attempts": "0000000000000000000000001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "years": "1000000000"
+    }
+  },
+  "trials.cutoff": {
+    "says": "An idea whose luck test gives 0.001 has to beat 0.001005 when 51 attempts have been counted, and it does.",
+    "tolerance": {
+      "counted": "True up to 51."
+    },
+    "truth": {
+      "counted": "1111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000"
+    }
+  },
+  "style.words": {
+    "says": "Judged on the 75 commonest words, 64 of 65 papers with a known author are placed correctly and 11 of the 12 disputed ones go to Madison, one short of all of them.",
+    "tolerance": {
+      "words": "True from 60 to 175."
+    },
+    "truth": {
+      "words": "1000111110011111111111111111111111100000"
+    }
+  },
+  "style.word": {
+    "says": "Judged on “upon” and nothing else, 12 of the 12 disputed papers go to Madison, and nine in ten papers with a known author are placed correctly.",
+    "tolerance": {
+      "word": "Stops being true with 9 of the 10 choices."
+    },
+    "truth": {
+      "word": "1000000000"
+    }
+  },
+  "queue.busy": {
+    "says": "Someone busy 90% of the time keeps each job waiting 9.0 times as long as it takes to do, more than double the wait at 80%.",
+    "tolerance": {
+      "load": "True from 88% up."
+    },
+    "truth": {
+      "load": "000000000000000000000000000000000000000000000000000000000011111111111"
+    }
+  },
+  "queue.uneven": {
+    "says": "At the same 90%, with an unevenness of 1.0, the wait is 9.0 jobs, so the queue is made by the unevenness and not by the work.",
+    "tolerance": {
+      "cv": "True from 0.4 up."
+    },
+    "truth": {
+      "cv": "0000111111111111"
+    }
+  },
+  "queue.limit": {
+    "says": "Make packing half as fast again and the whole line finishes 0.0% more work, which is nothing.",
+    "tolerance": {
+      "widen": "Stops being true with “glazing”."
+    },
+    "truth": {
+      "widen": "101"
+    }
+  },
+  "rings.pairs": {
+    "says": "If any lot suits any trader with a chance of 16%, swaps in pairs serve 17% of them and rings of any length serve 40%, more than twice as many.",
+    "tolerance": {
+      "taste": "True up to 22%."
+    },
+    "truth": {
+      "taste": "11111111000000000"
+    }
+  },
+  "rings.fail": {
+    "says": "When 20% of traders fail to deliver and take their ring down with them, rings of up to three serve 21.6% and rings of any length 22.8%, so rings longer than three add almost nothing.",
+    "tolerance": {
+      "fail": "True from 16% up."
+    },
+    "truth": {
+      "fail": "000000001111111111111"
+    }
+  },
+  "beat.freeze": {
+    "says": "A page that freezes for 180 ms while it hands notes over 200 ms ahead plays no notes late, and nobody hears the freeze.",
+    "tolerance": {
+      "freeze": "True up to 260 ms.",
+      "ahead": "True from 150 ms up."
+    },
+    "truth": {
+      "freeze": "111111111111111111111111111111111111111111111111111110000000000000000000000000000",
+      "ahead": "0000011111111111"
+    }
+  },
+  "beat.taps": {
+    "says": "Sixteen taps from a drummer who scatters by 16 ms come out 14 ms early on average, give or take 8 ms, so the lean is real.",
+    "tolerance": {
+      "scatter": "True up to 28 ms."
+    },
+    "truth": {
+      "scatter": "111111111111110000000000000000"
+    }
+  },
+  "replay.same": {
+    "says": "Record the controls at 60 FPS and play them back at 144 FPS, with physics driven by a fixed tick and sparks that roll their own dice, and the two flights agree to the last bit.",
+    "tolerance": {
+      "method": "Stops being true with “the frame time”.",
+      "sparks": "Stops being true with “the game’s dice”.",
+      "fps": "True everywhere from 24 FPS to 240 FPS."
+    },
+    "truth": {
+      "method": "10",
+      "sparks": "10",
+      "fps": "1111111111111111111"
+    }
+  },
+  "cells.bytes": {
+    "says": "If the cat turns 1° a frame, sending only the cells that changed takes 1114 bytes on average instead of 2512, less than half.",
+    "tolerance": {
+      "spin": "True up to 1°."
+    },
+    "truth": {
+      "spin": "1110000000000000000000000"
+    }
+  }
+}

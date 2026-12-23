@@ -1,57 +1,43 @@
 # Field Manual
 
-[![Docs proof](https://github.com/fortunexbt/docs/actions/workflows/docs.yml/badge.svg)](https://github.com/fortunexbt/docs/actions/workflows/docs.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-3DD6C0.svg)](LICENSE)
+[![The cover: a sentence about waiting, with one number in red, and a queue of boxes at a workbench](docs/cover.jpg)](https://fortunexbt-docs.vercel.app)
 
-Architecture notes, measured results and reproduction steps for the projects on [fortunexbt.com](https://fortunexbt.com). Read it at [fortunexbt-docs.vercel.app](https://fortunexbt-docs.vercel.app). Each page says what the code does, links the files that do it, gives commands that reproduce the main claim, and lists what the project does not do.
+Twelve chapters on the hard ideas inside [my projects](https://fortunexbt.com), taught well enough that you could rebuild them. [Read it here](https://fortunexbt-docs.vercel.app).
 
-## What is inside
+Each claim in it is a small program. The page works out the numbers while you read, you can drag whatever the claim rests on, and a bar shows how far you can go before the sentence stops being true. When it does, the words are struck through and the page says what is true instead.
 
-| Path | Contents |
-|---|---|
-| `index.mdx` | Project index, grouped as on fortunexbt.com, and status vocabulary |
-| `status.mdx` | Dated status ledger for every project |
-| `architecture/` | One page per project. Flagships are MUTX, Archon and Bollard. Agent controls are BoundaryBench, Switchyard and Ambient Relay. Local-first tools are Tablebeam, Fieldwork plugins and World Watch. Labs and benches are Queueglass, Barter and Minecraft on Apple silicon (Silicon Shader). Games are Solar Drift, Loop Courier, Terminal Starfield and ckitty |
-| `recipes/` | Step-by-step reproductions of one claim each |
-| `proof/` | What a build or release claim needs behind it |
+![The same sentence with the number dragged down to 35%. The words that are no longer true are struck out](docs/broken.jpg)
 
-The site uses the Mintlify `linden` theme. Colours and type are set in `docs.json` and `style.css`, which also styles the home page index. The logo and favicon are SVG paths drawn from Archivo, so they need no font at runtime.
+A check runs all of the claims before a page is published. It stops if one is false as printed or if nothing could make it false. It also stops when a change to the code has moved a sentence and I haven't read the new version. To find out how good that check is, I [break the code on purpose](https://fortunexbt-docs.vercel.app/checks#does-it-catch-mistakes) and count what it misses.
 
-## Status vocabulary
+## Run it
 
-- **Shipped**: a release or public use path exists.
-- **Verified**: a reproducible check or inspectable artifact backs the claim.
-- **Experiment**: real code that runs inside a deliberately limited envelope.
-- **Simulated**: behaviour is mocked or emulated rather than connected to the named external system.
-- **Planned**: the direction is written down and not implemented.
-
-## Preview locally
-
-Mintlify needs Node.js 20.17.0 or newer. The commands pin the CLI version CI uses.
+You need Node 24 or newer.
 
 ```bash
-npx --yes mint@4.2.723 dev
+git clone https://github.com/fortunexbt/docs.git
+cd docs
+npm ci
+npm run dev
 ```
 
-The preview opens at `http://localhost:3000`.
+`npm run check` runs everything CI does except the browsers and the outside links.
 
-## Validate
+## What is in it
 
-```bash
-python3 -m json.tool docs.json >/dev/null
-npx --yes mint@4.2.723 validate
-npx --yes mint@4.2.723 broken-links --check-anchors
-npx --yes mint@4.2.723 a11y
-```
+| | |
+| --- | --- |
+| Control | stopping a call that is already running, interlocks, journals that show tampering |
+| Evidence | totals inside tables, fair comparisons on a noisy machine, counting attempts, telling authors apart |
+| Flow | queues, trading in rings |
+| Time and shape | playing on the beat, replaying a game exactly, drawing with characters |
 
-The same checks run in GitHub Actions on every pull request and push to `main`. Editorial rules live in [`AGENTS.md`](AGENTS.md) and contribution requirements in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+There is also [a page for each project](https://fortunexbt-docs.vercel.app/projects) with the command that checks its main claim, and its limits. Dates, licences and results on those pages are read from GitHub every night.
 
-Every project was last checked against its repository's default branch on 18 November 2026. Update the date on a page whenever its facts change.
+## Data
 
-## Hosting
+The Federalist Papers, frame times, tables and tool-call records used in the figures are in `data/vendor`. [SOURCES.json](data/vendor/SOURCES.json) gives the origin, licence, date and SHA-256 of each file, and `scripts/vendor.ts` fetches them again.
 
-Vercel builds the site on every push to `main` with `node scripts/build-site.mjs`. The script runs `mint export`, unpacks the static site into Vercel's Build Output API layout, and turns the `redirects` in `docs.json` into routes. It also disables the export's live-reload client, which only works against `mint dev`.
+## Licence
 
-## License
-
-The documentation is licensed under the terms in [`LICENSE`](LICENSE). Linked projects keep their own licences.
+The text, drawings and code are under the [MIT licence](LICENSE). The fonts are under the SIL Open Font License, and the files in `data/vendor` keep their own licences.

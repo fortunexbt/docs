@@ -1,0 +1,66 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run types
+      - run: npm test
+      - name: Every claim is true, and can be broken
+        run: npm run claims
+      - name: The project list matches fortunexbt.com
+        run: npm run projects -- --check
+      - run: npm run build
+      - name: Numbers, pages, anchors and old addresses
+        run: node scripts/check-site.ts
+      - name: Links to other sites
+        run: npm run links
+
+  drive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        size: [desktop, phone]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npm run build
+      - run: npm run drive -- ${{ matrix.engine }} ${{ matrix.size }} pictures
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.engine }}-${{ matrix.size }}
+          path: |
+            pictures
+            !pictures/*-full-*
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.engine }}-${{ matrix.size }}-full
+          path: pictures/*-full-*
+          retention-days: 7

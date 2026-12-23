@@ -1,0 +1,4745 @@
+{
+ "each": 40,
+ "engines": [
+  {
+   "engine": "stop",
+   "made": 40,
+   "words": 22,
+   "claims": 33,
+   "tests": 23,
+   "neither": 4
+  },
+  {
+   "engine": "interlock",
+   "made": 40,
+   "words": 28,
+   "claims": 33,
+   "tests": 32,
+   "neither": 7
+  },
+  {
+   "engine": "chain",
+   "made": 34,
+   "words": 14,
+   "claims": 21,
+   "tests": 24,
+   "neither": 7
+  },
+  {
+   "engine": "sha256",
+   "made": 40,
+   "words": 6,
+   "claims": 30,
+   "tests": 35,
+   "neither": 5
+  },
+  {
+   "engine": "table",
+   "made": 40,
+   "words": 5,
+   "claims": 10,
+   "tests": 36,
+   "neither": 4
+  },
+  {
+   "engine": "pairs",
+   "made": 40,
+   "words": 15,
+   "claims": 22,
+   "tests": 21,
+   "neither": 12
+  },
+  {
+   "engine": "trials",
+   "made": 40,
+   "words": 4,
+   "claims": 10,
+   "tests": 26,
+   "neither": 13
+  },
+  {
+   "engine": "style",
+   "made": 40,
+   "words": 16,
+   "claims": 18,
+   "tests": 16,
+   "neither": 20
+  },
+  {
+   "engine": "queue",
+   "made": 40,
+   "words": 3,
+   "claims": 5,
+   "tests": 28,
+   "neither": 12
+  },
+  {
+   "engine": "rings",
+   "made": 40,
+   "words": 16,
+   "claims": 17,
+   "tests": 29,
+   "neither": 10
+  },
+  {
+   "engine": "beat",
+   "made": 40,
+   "words": 9,
+   "claims": 12,
+   "tests": 27,
+   "neither": 11
+  },
+  {
+   "engine": "replay",
+   "made": 40,
+   "words": 0,
+   "claims": 1,
+   "tests": 32,
+   "neither": 8
+  },
+  {
+   "engine": "cells",
+   "made": 40,
+   "words": 6,
+   "claims": 15,
+   "tests": 15,
+   "neither": 17
+  }
+ ],
+ "total": {
+  "engine": "all",
+  "made": 514,
+  "words": 144,
+  "claims": 227,
+  "tests": 344,
+  "neither": 130
+ },
+ "mutants": [
+  {
+   "engine": "beat",
+   "line": 11,
+   "code": "export const wakes = (t: number, busy: Busy): number => (t >= busy.from && t < busy.to ? busy.to : t)",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 14,
+   "code": "export const byTimer = (count: number, gap: number, busy: Busy): Note[] => Array.from({ length: count }, (_, i) => ({ due: i * gap, played: wakes(i * gap, busy)",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 14,
+   "code": "export const byTimer = (count: number, gap: number, busy: Busy): Note[] => Array.from({ length: count }, (_, i) => ({ due: i * gap, played: wakes(i * gap, busy)",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 23,
+   "code": "for (let k = 0; notes.length < count; k++) {",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 24,
+   "code": "const now = Math.max(last, wakes(k * every - ahead, busy))",
+   "what": "- becomes +",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 26,
+   "code": "while (notes.length < count && notes.length * gap <= now + ahead) {",
+   "what": "&& becomes ||",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 26,
+   "code": "while (notes.length < count && notes.length * gap <= now + ahead) {",
+   "what": "<= becomes <",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 27,
+   "code": "const due = notes.length * gap",
+   "what": "* becomes /",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 34,
+   "code": "export const late = (notes: readonly Note[]): number => notes.filter((n) => n.played > n.due + 1e-9).length",
+   "what": "1e-9 becomes 1.000000001",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 34,
+   "code": "export const late = (notes: readonly Note[]): number => notes.filter((n) => n.played > n.due + 1e-9).length",
+   "what": "> becomes >=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 40,
+   "code": "const gap = beats.length > 1 ? beats[1]! - beats[0]! : Infinity",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 40,
+   "code": "const gap = beats.length > 1 ? beats[1]! - beats[0]! : Infinity",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 40,
+   "code": "const gap = beats.length > 1 ? beats[1]! - beats[0]! : Infinity",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 40,
+   "code": "const gap = beats.length > 1 ? beats[1]! - beats[0]! : Infinity",
+   "what": "> becomes >=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 43,
+   "code": "for (const t of taps) if (Math.abs(t - b) < gap / 2 && (found === null || Math.abs(t - b) < Math.abs(found))) found = t - b",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 43,
+   "code": "for (const t of taps) if (Math.abs(t - b) < gap / 2 && (found === null || Math.abs(t - b) < Math.abs(found))) found = t - b",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 43,
+   "code": "for (const t of taps) if (Math.abs(t - b) < gap / 2 && (found === null || Math.abs(t - b) < Math.abs(found))) found = t - b",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 43,
+   "code": "for (const t of taps) if (Math.abs(t - b) < gap / 2 && (found === null || Math.abs(t - b) < Math.abs(found))) found = t - b",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 43,
+   "code": "for (const t of taps) if (Math.abs(t - b) < gap / 2 && (found === null || Math.abs(t - b) < Math.abs(found))) found = t - b",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 54,
+   "code": "if (n < 3) return { n, bias: n ? mean(points.map((p) => p.y)) : 0, drift: 0, scatter: 0 }",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 54,
+   "code": "if (n < 3) return { n, bias: n ? mean(points.map((p) => p.y)) : 0, drift: 0, scatter: 0 }",
+   "what": "3 becomes 4",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 54,
+   "code": "if (n < 3) return { n, bias: n ? mean(points.map((p) => p.y)) : 0, drift: 0, scatter: 0 }",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 57,
+   "code": "const drift = points.reduce((a, p) => a + (p.x - mx) * (p.y - bias), 0) / points.reduce((a, p) => a + (p.x - mx) ** 2, 0)",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 57,
+   "code": "const drift = points.reduce((a, p) => a + (p.x - mx) * (p.y - bias), 0) / points.reduce((a, p) => a + (p.x - mx) ** 2, 0)",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 57,
+   "code": "const drift = points.reduce((a, p) => a + (p.x - mx) * (p.y - bias), 0) / points.reduce((a, p) => a + (p.x - mx) ** 2, 0)",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 57,
+   "code": "const drift = points.reduce((a, p) => a + (p.x - mx) * (p.y - bias), 0) / points.reduce((a, p) => a + (p.x - mx) ** 2, 0)",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 57,
+   "code": "const drift = points.reduce((a, p) => a + (p.x - mx) * (p.y - bias), 0) / points.reduce((a, p) => a + (p.x - mx) ** 2, 0)",
+   "what": "2 becomes 3",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 58,
+   "code": "const left = points.reduce((a, p) => a + (p.y - bias - drift * (p.x - mx)) ** 2, 0)",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 58,
+   "code": "const left = points.reduce((a, p) => a + (p.y - bias - drift * (p.x - mx)) ** 2, 0)",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 58,
+   "code": "const left = points.reduce((a, p) => a + (p.y - bias - drift * (p.x - mx)) ** 2, 0)",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 58,
+   "code": "const left = points.reduce((a, p) => a + (p.y - bias - drift * (p.x - mx)) ** 2, 0)",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 58,
+   "code": "const left = points.reduce((a, p) => a + (p.y - bias - drift * (p.x - mx)) ** 2, 0)",
+   "what": "2 becomes 3",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 59,
+   "code": "return { n, bias, drift, scatter: Math.sqrt(left / (n - 2)) }",
+   "what": "- becomes +",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 59,
+   "code": "return { n, bias, drift, scatter: Math.sqrt(left / (n - 2)) }",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 63,
+   "code": "export function drummer(beats: number, bias: number, drift: number, scatter: number, seed = 2): number[] {",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "beat",
+   "line": 65,
+   "code": "return Array.from({ length: beats }, (_, i) => bias + drift * (i - (beats - 1) / 2) + scatter * normal(u))",
+   "what": "* becomes /",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 65,
+   "code": "return Array.from({ length: beats }, (_, i) => bias + drift * (i - (beats - 1) / 2) + scatter * normal(u))",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 65,
+   "code": "return Array.from({ length: beats }, (_, i) => bias + drift * (i - (beats - 1) / 2) + scatter * normal(u))",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 65,
+   "code": "return Array.from({ length: beats }, (_, i) => bias + drift * (i - (beats - 1) / 2) + scatter * normal(u))",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "beat",
+   "line": 65,
+   "code": "return Array.from({ length: beats }, (_, i) => bias + drift * (i - (beats - 1) / 2) + scatter * normal(u))",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 11,
+   "code": "const h = Math.max(k - Math.abs(a - b), 0) / k",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 12,
+   "code": "return Math.min(a, b) - (h * h * k) / 4",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 15,
+   "code": "const q: V = [(p[0] - c[0]) / r[0], (p[1] - c[1]) / r[1], (p[2] - c[2]) / r[2]]",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 29,
+   "code": "d = blend(d, ball(m, [0.27, -0.72, 0.04], [0.19, 0.27, 0.36]), 0.08)",
+   "what": "0.08 becomes 1.08",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 32,
+   "code": "d = blend(d, ball(p, [0, 0.5, 0.2], [0.34, 0.29, 0.29]), 0.12)",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 34,
+   "code": "d = blend(d, stick(m, [0.19, 0.66, 0.17], [0.27, 0.97, 0.13], 0.15, 0.02), 0.04)",
+   "what": "0.17 becomes 1.17",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 65,
+   "code": "p = [p[0] - n[0] * d, p[1] - n[1] * d, p[2] - n[2] * d]",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 65,
+   "code": "p = [p[0] - n[0] * d, p[1] - n[1] * d, p[2] - n[2] * d]",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 80,
+   "code": "if (face && Math.hypot(x - 0.15, p[1] - 0.55) < 0.075) return 1",
+   "what": "0.075 becomes 1.075",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 82,
+   "code": "if (p[2] > 0.2 && p[1] < 0.46 && p[1] > -0.45 && x < 0.15) return 0",
+   "what": "> becomes >=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 83,
+   "code": "if (p[1] < -0.86 && Math.hypot(x, p[2]) > 0.4) return Math.sin(Math.atan2(p[2], p[0]) * 13) > 0.1 ? 0.7 : 0.1",
+   "what": "&& becomes ||",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 97,
+   "code": "const light = new Float32Array(width * height).fill(-1)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 107,
+   "code": "if ((points[i + 5]! * c - points[i + 3]! * s) * ct + points[i + 4]! * st < -0.05) return -1",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 109,
+   "code": "z = z0 * ct + py * st",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 110,
+   "code": "const col = Math.floor(width / 2 + ((px * c + pz * s) * scale) / squash)",
+   "what": "* becomes /",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 112,
+   "code": "return col < 0 || row < 0 || col >= width || row >= height ? -1 : row * width + col",
+   "what": "* becomes /",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 112,
+   "code": "return col < 0 || row < 0 || col >= width || row >= height ? -1 : row * width + col",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 112,
+   "code": "return col < 0 || row < 0 || col >= width || row >= height ? -1 : row * width + col",
+   "what": "|| becomes &&",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 116,
+   "code": "if (at >= 0 && z > depth[at]!) depth[at] = z",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 126,
+   "code": "const lit = Math.max(0, (nx * c + nz * s) * lamp[0] + (ny * ct - mz0 * st) * lamp[1] + (mz0 * ct + ny * st) * lamp[2])",
+   "what": "* becomes /",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 134,
+   "code": "for (let q = 1; q < width - 1; q++) {",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 140,
+   "code": "[at - width - 1, at + width + 1],",
+   "what": "- becomes +",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 150,
+   "code": "export const dots: Record<Mode, [number, number]> = { ascii: [1, 1], blocks: [1, 2], braille: [2, 4] }",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 166,
+   "code": "const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16)",
+   "what": "14 becomes 15",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 168,
+   "code": "const shade = (v: number) => (v < 0 ? 0 : 1 + Math.round(Math.sqrt(v) * 14))",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 175,
+   "code": "for (let r = 0; r < rows; r++)",
+   "what": "0 becomes 1",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 179,
+   "code": "cells.push(v < 0 ? blank : { glyph: ramp[1 + Math.min(ramp.length - 2, Math.floor(v * (ramp.length - 1)))]!, ink: 0, paper: 0 })",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 186,
+   "code": "for (let y = 0; y < 4; y++)",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 191,
+   "code": "if (v > 0 && Math.sqrt(v) > bayer[(row % 4) * 4 + (col % 4)]!) code |= 1 << bit[y]![x]!",
+   "what": "% becomes *",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 191,
+   "code": "if (v > 0 && Math.sqrt(v) > bayer[(row % 4) * 4 + (col % 4)]!) code |= 1 << bit[y]![x]!",
+   "what": "4 becomes 5",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 191,
+   "code": "if (v > 0 && Math.sqrt(v) > bayer[(row % 4) * 4 + (col % 4)]!) code |= 1 << bit[y]![x]!",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 193,
+   "code": "cells.push(code ? { glyph: String.fromCharCode(0x2800 + code), ink: 0, paper: 0 } : blank)",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 208,
+   "code": "const colour = (ink: number, layer: 38 | 48) => (ink ? `${layer};2;${ink * 17};${ink * 17};${ink * 17}` : layer === 38 ? '39' : '49')",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 219,
+   "code": "let cursor = -1",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "cells",
+   "line": 227,
+   "code": "if (cell.paper !== paper) change.push(colour(cell.paper, 48))",
+   "what": "48 becomes 49",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 239,
+   "code": "let n = 0",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 240,
+   "code": "for (const ch of s) n += ch < '\\u0080' ? 1 : ch < '\\u0800' ? 2 : 3",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 253,
+   "code": "at = (r! - 1) * screen.cols + c! - 1",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 258,
+   "code": "else if (n[i] === 39) ink = 0",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "cells",
+   "line": 263,
+   "code": "i += 4",
+   "what": "4 becomes 5",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 8,
+   "code": "export const zero = '0'.repeat(64)",
+   "what": "64 becomes 65",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "chain",
+   "line": 13,
+   "code": "export const hashEntry = (e: Entry, prev: string, rounds = 64): string => hex(sha256(new TextEncoder().encode(canonical(e, prev)), rounds))",
+   "what": "64 becomes 65",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "chain",
+   "line": 30,
+   "code": "if (link.seq !== i + 1) return { at: i, why: 'sequence' }",
+   "what": "!== becomes ===",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 30,
+   "code": "if (link.seq !== i + 1) return { at: i, why: 'sequence' }",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 30,
+   "code": "if (link.seq !== i + 1) return { at: i, why: 'sequence' }",
+   "what": "1 becomes 2",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 30,
+   "code": "if (link.seq !== i + 1) return { at: i, why: 'sequence' }",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 31,
+   "code": "if (link.prev !== prev) return { at: i, why: 'link' }",
+   "what": "!== becomes ===",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 31,
+   "code": "if (link.prev !== prev) return { at: i, why: 'link' }",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 32,
+   "code": "if (hashEntry(link, link.prev) !== link.hash) return { at: i, why: 'contents' }",
+   "what": "!== becomes ===",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 32,
+   "code": "if (hashEntry(link, link.prev) !== link.hash) return { at: i, why: 'contents' }",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 39,
+   "code": "export const edit = (chain: readonly Link[], at: number, change: Partial<Entry>): Link[] => chain.map((l, i) => (i === at ? { ...l, ...change } : l))",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 39,
+   "code": "export const edit = (chain: readonly Link[], at: number, change: Partial<Entry>): Link[] => chain.map((l, i) => (i === at ? { ...l, ...change } : l))",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 43,
+   "code": "const kept = chain.slice(0, at)",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 45,
+   "code": "let prev = kept.at(-1)?.hash ?? zero",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 57,
+   "code": "export const head = (chain: readonly Link[]): Head => ({ length: chain.length, hash: chain.at(-1)?.hash ?? zero })",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 58,
+   "code": "export const extendsHead = (chain: readonly Link[], h: Head): boolean => h.length === 0 || chain[h.length - 1]?.hash === h.hash",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 58,
+   "code": "export const extendsHead = (chain: readonly Link[], h: Head): boolean => h.length === 0 || chain[h.length - 1]?.hash === h.hash",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "chain",
+   "line": 58,
+   "code": "export const extendsHead = (chain: readonly Link[], h: Head): boolean => h.length === 0 || chain[h.length - 1]?.hash === h.hash",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 58,
+   "code": "export const extendsHead = (chain: readonly Link[], h: Head): boolean => h.length === 0 || chain[h.length - 1]?.hash === h.hash",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 58,
+   "code": "export const extendsHead = (chain: readonly Link[], h: Head): boolean => h.length === 0 || chain[h.length - 1]?.hash === h.hash",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 58,
+   "code": "export const extendsHead = (chain: readonly Link[], h: Head): boolean => h.length === 0 || chain[h.length - 1]?.hash === h.hash",
+   "what": "|| becomes &&",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 63,
+   "code": "for (let i = 0; i < 64; i++) {",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "chain",
+   "line": 63,
+   "code": "for (let i = 0; i < 64; i++) {",
+   "what": "64 becomes 65",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "chain",
+   "line": 63,
+   "code": "for (let i = 0; i < 64; i++) {",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "chain",
+   "line": 64,
+   "code": "const x = Number.parseInt(a[i]!, 16) ^ Number.parseInt(b[i]!, 16)",
+   "what": "16 becomes 17",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "chain",
+   "line": 64,
+   "code": "const x = Number.parseInt(a[i]!, 16) ^ Number.parseInt(b[i]!, 16)",
+   "what": "16 becomes 17",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "chain",
+   "line": 64,
+   "code": "const x = Number.parseInt(a[i]!, 16) ^ Number.parseInt(b[i]!, 16)",
+   "what": "^ becomes &",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 65,
+   "code": "for (let bit = 3; bit >= 0; bit--) out.push(((x >> bit) & 1) === 1)",
+   "what": "& becomes |",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 65,
+   "code": "for (let bit = 3; bit >= 0; bit--) out.push(((x >> bit) & 1) === 1)",
+   "what": "0 becomes 1",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 65,
+   "code": "for (let bit = 3; bit >= 0; bit--) out.push(((x >> bit) & 1) === 1)",
+   "what": "1 becomes 2",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 65,
+   "code": "for (let bit = 3; bit >= 0; bit--) out.push(((x >> bit) & 1) === 1)",
+   "what": "1 becomes 2",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "chain",
+   "line": 65,
+   "code": "for (let bit = 3; bit >= 0; bit--) out.push(((x >> bit) & 1) === 1)",
+   "what": "3 becomes 4",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "chain",
+   "line": 65,
+   "code": "for (let bit = 3; bit >= 0; bit--) out.push(((x >> bit) & 1) === 1)",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "chain",
+   "line": 65,
+   "code": "for (let bit = 3; bit >= 0; bit--) out.push(((x >> bit) & 1) === 1)",
+   "what": ">= becomes >",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 69,
+   "code": "if (move.kind === 'points') {",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 69,
+   "code": "if (move.kind === 'points') {",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 70,
+   "code": "if (!on.points) return null",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 71,
+   "code": "const holder = s.set[0]",
+   "what": "0 becomes 1",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 72,
+   "code": "if (holder) return { rule: 'points', by: `route ${holder} has the points locked` }",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 73,
+   "code": "const over = occupant(s, 'P') >= 0 ? 'P' : occupant(s, 'Q') >= 0 ? 'Q' : null",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "interlock",
+   "line": 74,
+   "code": "return over ? { rule: 'points', by: `a train is standing on ${over}` } : null",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 76,
+   "code": "if (move.kind === 'clear') {",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 78,
+   "code": "if (s.set.includes(r.id)) return { rule: 'conflict', by: `route ${r.id} is already set` }",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 79,
+   "code": "if (r.points !== s.points) return { rule: 'detection', by: `the points are ${s.points}` }",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 80,
+   "code": "if (on.conflict) {",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "interlock",
+   "line": 81,
+   "code": "const rival = s.set.find((id) => route(id).path.some((x) => r.path.includes(x)) || route(id).path.includes(r.from) || r.path.includes(route(id).from))",
+   "what": "|| becomes &&",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "interlock",
+   "line": 82,
+   "code": "if (rival) return { rule: 'conflict', by: `route ${rival} already holds part of the way` }",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 86,
+   "code": "if (busy) return { rule: 'occupied', by: `section ${busy} has a train in it` }",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 90,
+   "code": "if (move.kind === 'restore') {",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 91,
+   "code": "const user = s.trains.find((t) => t.route === move.route && t.stage !== 'arrived' && t.stage !== 'gone')",
+   "what": "!== becomes ===",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 91,
+   "code": "const user = s.trains.find((t) => t.route === move.route && t.stage !== 'arrived' && t.stage !== 'gone')",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 104,
+   "code": "if (move.kind === 'points') {",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 105,
+   "code": "next.points = s.points === 'normal' ? 'reverse' : 'normal'",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 106,
+   "code": "const over = occupant(s, 'P') >= 0 ? 'P' : occupant(s, 'Q') >= 0 ? 'Q' : null",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "interlock",
+   "line": 106,
+   "code": "const over = occupant(s, 'P') >= 0 ? 'P' : occupant(s, 'Q') >= 0 ? 'Q' : null",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 107,
+   "code": "if (over) hazard = { kind: 'derailed', at: over }",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 109,
+   "code": "else if (move.kind === 'restore') next.set = next.set.filter((id) => id !== move.route)",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 112,
+   "code": "if (move.kind === 'arrive') {",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 115,
+   "code": "} else if (move.kind === 'pass') {",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 119,
+   "code": "} else if (t.stage === 'arrived') {",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 119,
+   "code": "} else if (t.stage === 'arrived') {",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 126,
+   "code": "else if ((into === 'P' || into === 'Q') && s.points !== r.points) hazard = { kind: 'derailed', at: into }",
+   "what": "&& becomes ||",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 126,
+   "code": "else if ((into === 'P' || into === 'Q') && s.points !== r.points) hazard = { kind: 'derailed', at: into }",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 126,
+   "code": "else if ((into === 'P' || into === 'Q') && s.points !== r.points) hazard = { kind: 'derailed', at: into }",
+   "what": "|| becomes &&",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "interlock",
+   "line": 131,
+   "code": "if (t.stage === 'arrived') next.set = next.set.filter((id) => id !== t.route)",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "interlock",
+   "line": 131,
+   "code": "if (t.stage === 'arrived') next.set = next.set.filter((id) => id !== t.route)",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "interlock",
+   "line": 144,
+   "code": "s.set.some((id) => route(id).path.includes(section)) || s.trains.some((o) => o.route && o.stage !== 'arrived' && o.stage !== 'gone' && route(o.route).path.inclu",
+   "what": "&& becomes ||",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 144,
+   "code": "s.set.some((id) => route(id).path.includes(section)) || s.trains.some((o) => o.route && o.stage !== 'arrived' && o.stage !== 'gone' && route(o.route).path.inclu",
+   "what": "&& becomes ||",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 146,
+   "code": "if (t.stage === 'due' && occupant(s, t.home) < 0 && !(on.conflict && promised(t.home))) out.push({ kind: 'arrive', train: i })",
+   "what": "&& becomes ||",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 146,
+   "code": "if (t.stage === 'due' && occupant(s, t.home) < 0 && !(on.conflict && promised(t.home))) out.push({ kind: 'arrive', train: i })",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 148,
+   "code": "if (t.stage === 'passing' || t.stage === 'moving' || t.stage === 'arrived') out.push({ kind: 'advance', train: i })",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 148,
+   "code": "if (t.stage === 'passing' || t.stage === 'moving' || t.stage === 'arrived') out.push({ kind: 'advance', train: i })",
+   "what": "|| becomes &&",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 154,
+   "code": "const all: Move[] = [{ kind: 'points' }, ...routes.map((r): Move => (s.set.includes(r.id) ? { kind: 'restore', route: r.id } : { kind: 'clear', route: r.id }))]",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "interlock",
+   "line": 158,
+   "code": "const key = (s: State) => `${s.points[0]}${[...s.set].sort().join('')}|${s.trains.map((t) => `${t.at ?? '-'}${t.stage[0]}${t.stage[1]}${t.route ?? '-'}${t.step}",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 11,
+   "code": "if (schedule === 'AABB') return Array.from({ length: runs }, (_, i) => (i < runs / 2 ? 'A' : 'B'))",
+   "what": "/ becomes *",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 11,
+   "code": "if (schedule === 'AABB') return Array.from({ length: runs }, (_, i) => (i < runs / 2 ? 'A' : 'B'))",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 11,
+   "code": "if (schedule === 'AABB') return Array.from({ length: runs }, (_, i) => (i < runs / 2 ? 'A' : 'B'))",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 11,
+   "code": "if (schedule === 'AABB') return Array.from({ length: runs }, (_, i) => (i < runs / 2 ? 'A' : 'B'))",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 17,
+   "code": "export const driftAt = (d: Drift, x: number): number => d.slope * x + d.bend * (4 * x * x - 4 * x)",
+   "what": "* becomes /",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 17,
+   "code": "export const driftAt = (d: Drift, x: number): number => d.slope * x + d.bend * (4 * x * x - 4 * x)",
+   "what": "* becomes /",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 17,
+   "code": "export const driftAt = (d: Drift, x: number): number => d.slope * x + d.bend * (4 * x * x - 4 * x)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 17,
+   "code": "export const driftAt = (d: Drift, x: number): number => d.slope * x + d.bend * (4 * x * x - 4 * x)",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 17,
+   "code": "export const driftAt = (d: Drift, x: number): number => d.slope * x + d.bend * (4 * x * x - 4 * x)",
+   "what": "4 becomes 5",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 21,
+   "code": "export function measure(arms: readonly Arm[], base: number, effect: number, drift: Drift, noise = 0, seed = 5): Run[] {",
+   "what": "5 becomes 6",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 24,
+   "code": "const x = i / (arms.length - 1)",
+   "what": "- becomes +",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 24,
+   "code": "const x = i / (arms.length - 1)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 25,
+   "code": "return { arm, x, ms: base + (arm === 'B' ? effect : 0) + driftAt(drift, x) + noise * normal(u) }",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 25,
+   "code": "return { arm, x, ms: base + (arm === 'B' ? effect : 0) + driftAt(drift, x) + noise * normal(u) }",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 25,
+   "code": "return { arm, x, ms: base + (arm === 'B' ? effect : 0) + driftAt(drift, x) + noise * normal(u) }",
+   "what": "0 becomes 1",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 25,
+   "code": "return { arm, x, ms: base + (arm === 'B' ? effect : 0) + driftAt(drift, x) + noise * normal(u) }",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 31,
+   "code": "const of = (arm: Arm) => mean(runs.filter((r) => r.arm === arm).map((r) => r.ms))",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 32,
+   "code": "return of('B') - of('A')",
+   "what": "- becomes +",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 42,
+   "code": "export function bootstrap(xs: readonly number[], resamples = 2000, seed = 20261023): Interval {",
+   "what": "20261023 becomes 20261024",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 46,
+   "code": "for (let i = 0; i < xs.length; i++) sum += xs[Math.floor(u() * xs.length)]!",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 48,
+   "code": "}).sort((a, b) => a - b)",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 49,
+   "code": "return { lo: quantile(means, 0.025), hi: quantile(means, 0.975) }",
+   "what": "0.975 becomes 1.975",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 57,
+   "code": "export function blockInterval(a: readonly number[], b: readonly number[], block: number, resamples = 600, seed = 9): Interval {",
+   "what": "600 becomes 601",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 60,
+   "code": "const out = new Float64Array(xs.length + 1)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 61,
+   "code": "for (const [i, x] of xs.entries()) out[i + 1] = out[i]! + x",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 61,
+   "code": "for (const [i, x] of xs.entries()) out[i + 1] = out[i]! + x",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 68,
+   "code": "let sum = 0",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 69,
+   "code": "for (let i = 0; i < picks; i++) {",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 69,
+   "code": "for (let i = 0; i < picks; i++) {",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 70,
+   "code": "const at = Math.floor(u() * (n - block + 1))",
+   "what": "- becomes +",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 71,
+   "code": "sum += s[at + block]! - s[at]!",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 73,
+   "code": "return (1000 * picks * block) / sum",
+   "what": "* becomes /",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 73,
+   "code": "return (1000 * picks * block) / sum",
+   "what": "1000 becomes 1001",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 75,
+   "code": "const diffs = Array.from({ length: resamples }, () => draw(sb) - draw(sa)).sort((x, y) => x - y)",
+   "what": "- becomes +",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 76,
+   "code": "return { lo: quantile(diffs, 0.025), hi: quantile(diffs, 0.975) }",
+   "what": "0.025 becomes 1.025",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 79,
+   "code": "export const fps = (ms: readonly number[]): number => 1000 / mean(ms)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 79,
+   "code": "export const fps = (ms: readonly number[]): number => 1000 / mean(ms)",
+   "what": "1000 becomes 1001",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "pairs",
+   "line": 85,
+   "code": "let bottom = 0",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 88,
+   "code": "if (i + lag < xs.length) top += (x - m) * (xs[i + lag]! - m)",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "pairs",
+   "line": 88,
+   "code": "if (i + lag < xs.length) top += (x - m) * (xs[i + lag]! - m)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 7,
+   "code": "if (cv === 0) return 1",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 8,
+   "code": "if (cv === 1) return -Math.log(1 - u)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 8,
+   "code": "if (cv === 1) return -Math.log(1 - u)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "queue",
+   "line": 11,
+   "code": "return (-Math.log(1 - u)) ** (1 / k) / gamma(1 + 1 / k)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 11,
+   "code": "return (-Math.log(1 - u)) ** (1 / k) / gamma(1 + 1 / k)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 11,
+   "code": "return (-Math.log(1 - u)) ** (1 / k) / gamma(1 + 1 / k)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 18,
+   "code": "if (hit) return hit",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 20,
+   "code": "let hi = 60",
+   "what": "60 becomes 61",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "queue",
+   "line": 21,
+   "code": "for (let i = 0; i < 80; i++) {",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "queue",
+   "line": 22,
+   "code": "const k = (lo + hi) / 2",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 23,
+   "code": "const found = Math.sqrt(gamma(1 + 2 / k) / gamma(1 + 1 / k) ** 2 - 1)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 23,
+   "code": "const found = Math.sqrt(gamma(1 + 2 / k) / gamma(1 + 1 / k) ** 2 - 1)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 23,
+   "code": "const found = Math.sqrt(gamma(1 + 2 / k) / gamma(1 + 1 / k) ** 2 - 1)",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 33,
+   "code": "if (z < 0.5) return Math.PI / (Math.sin(Math.PI * z) * gamma(1 - z))",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "queue",
+   "line": 35,
+   "code": "0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.98436957801957",
+   "what": "1259.1392167224028 becomes 1260.1392167224028",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "queue",
+   "line": 35,
+   "code": "0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.98436957801957",
+   "what": "176.6150291621406 becomes 177.6150291621406",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "queue",
+   "line": 35,
+   "code": "0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.98436957801957",
+   "what": "676.5203681218851 becomes 677.5203681218851",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "queue",
+   "line": 38,
+   "code": "let x = g[0]!",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 40,
+   "code": "const t = z + 6.5",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 41,
+   "code": "return Math.sqrt(2 * Math.PI) * t ** (z - 0.5) * Math.exp(-t) * x",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 41,
+   "code": "return Math.sqrt(2 * Math.PI) * t ** (z - 0.5) * Math.exp(-t) * x",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 48,
+   "code": "const { jobs, load, servers = 1, arrivalCv = 1, serviceCv = 1, seed = 1 } = o",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "queue",
+   "line": 53,
+   "code": "for (let i = 0; i < jobs; i++) {",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "queue",
+   "line": 54,
+   "code": "arrive += draw(ua(), arrivalCv) / (load * servers)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 56,
+   "code": "for (let k = 1; k < servers; k++) if (free[k]! < free[s]!) s = k",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 68,
+   "code": "return kept.reduce((a, j) => a + j.start - j.arrive, 0) / kept.length",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 68,
+   "code": "return kept.reduce((a, j) => a + j.start - j.arrive, 0) / kept.length",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 68,
+   "code": "return kept.reduce((a, j) => a + j.start - j.arrive, 0) / kept.length",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 79,
+   "code": "export const kingman = (load: number, arrivalCv = 1, serviceCv = 1): number => (load / (1 - load)) * ((arrivalCv ** 2 + serviceCv ** 2) / 2)",
+   "what": "/ becomes *",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 79,
+   "code": "export const kingman = (load: number, arrivalCv = 1, serviceCv = 1): number => (load / (1 - load)) * ((arrivalCv ** 2 + serviceCv ** 2) / 2)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 79,
+   "code": "export const kingman = (load: number, arrivalCv = 1, serviceCv = 1): number => (load / (1 - load)) * ((arrivalCv ** 2 + serviceCv ** 2) / 2)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 90,
+   "code": "const last = (term * a) / servers / (1 - load)",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 90,
+   "code": "const last = (term * a) / servers / (1 - load)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 91,
+   "code": "return last / (sum + last) / (servers * (1 - load))",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 101,
+   "code": "const { jobs, arrivalRate, cv = 1, seed = 1 } = o",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "queue",
+   "line": 117,
+   "code": "const slowest = steps.reduce((m, s, k) => (s.rate < steps[m]!.rate ? k : m), 0)",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "queue",
+   "line": 118,
+   "code": "const last = out.at(-1)!.at.at(-1)!",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "queue",
+   "line": 124,
+   "code": "const n = l.jobs[0]!.at.length - 1",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 126,
+   "code": "for (const j of l.jobs) for (let k = 0; k < n; k++) if (j.at[k]! <= t && t < j.at[k + 1]!) out[k]!++",
+   "what": "&& becomes ||",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "queue",
+   "line": 126,
+   "code": "for (const j of l.jobs) for (let k = 0; k < n; k++) if (j.at[k]! <= t && t < j.at[k + 1]!) out[k]!++",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 10,
+   "code": "for (let i = 0; i <= 1024; i++) {",
+   "what": "<= becomes <",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 11,
+   "code": "const x = ((i / 1024) * Math.PI) / 2",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 11,
+   "code": "const x = ((i / 1024) * Math.PI) / 2",
+   "what": "1024 becomes 1025",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 15,
+   "code": "term *= (-x * x) / (2 * k * (2 * k + 1))",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 15,
+   "code": "term *= (-x * x) / (2 * k * (2 * k + 1))",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 24,
+   "code": "const f = quarter % 2 ? 1 - (t - quarter) : t - quarter",
+   "what": "% becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 24,
+   "code": "const f = quarter % 2 ? 1 - (t - quarter) : t - quarter",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 24,
+   "code": "const f = quarter % 2 ? 1 - (t - quarter) : t - quarter",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 28,
+   "code": "return quarter < 2 ? v : -v",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 34,
+   "code": "{ x: 0.46, y: -0.16, mass: 0.11 },",
+   "what": "0.11 becomes 1.11",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 39,
+   "code": "let ax = 0",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 42,
+   "code": "const dx = sun.x - s.x",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 44,
+   "code": "const d2 = dx * dx + dy * dy + 0.0016",
+   "what": "0.0016 becomes 1.0016",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 49,
+   "code": "const heading = s.heading + turn * 0.55 * dt",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 50,
+   "code": "ax += 0.16 * cosine(heading) + gust * 0.5",
+   "what": "0.16 becomes 1.16",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 52,
+   "code": "const drag = 1 - 0.12 * dt",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 53,
+   "code": "const vx = (s.vx + ax * dt) * drag",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 54,
+   "code": "const vy = (s.vy + ay * dt) * drag",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 56,
+   "code": "let y = s.y + vy * dt",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 58,
+   "code": "if (x > 1.2 || x < -1.2) x = x > 0 ? 2.4 - x : -2.4 - x",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "replay",
+   "line": 58,
+   "code": "if (x > 1.2 || x < -1.2) x = x > 0 ? 2.4 - x : -2.4 - x",
+   "what": "> becomes >=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "replay",
+   "line": 59,
+   "code": "if (y > 0.62 || y < -0.62) y = y > 0 ? 1.24 - y : -1.24 - y",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 59,
+   "code": "if (y > 0.62 || y < -0.62) y = y > 0 ? 1.24 - y : -1.24 - y",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "replay",
+   "line": 60,
+   "code": "return { x, y, vx: x === s.x + vx * dt ? vx : -vx, vy: y === s.y + vy * dt ? vy : -vy, heading }",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 60,
+   "code": "return { x, y, vx: x === s.x + vx * dt ? vx : -vx, vy: y === s.y + vy * dt ? vy : -vy, heading }",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 63,
+   "code": "export const tick = 1 / 120",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 86,
+   "code": "return h >>> 0",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 99,
+   "code": "const frames: Rng = rng(seed + Math.round(fps * 10) + 1)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "replay",
+   "line": 99,
+   "code": "const frames: Rng = rng(seed + Math.round(fps * 10) + 1)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "replay",
+   "line": 106,
+   "code": "let nextGust = 0",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "replay",
+   "line": 111,
+   "code": "while (trail.length <= seconds * 40 && time >= trail.length / 40 - 1e-9) trail.push({ x: s.x, y: s.y })",
+   "what": "40 becomes 41",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "replay",
+   "line": 112,
+   "code": "while (points.length <= seconds * 10 && time >= points.length / 10 - 1e-9) {",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 112,
+   "code": "while (points.length <= seconds * 10 && time >= points.length / 10 - 1e-9) {",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 123,
+   "code": "while (owed >= tick) {",
+   "what": ">= becomes >",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "replay",
+   "line": 125,
+   "code": "if (ticks % 120 === 0) gust = game() - 0.5",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 129,
+   "code": "sample(ticks * tick)",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 149,
+   "code": "while (lo < hi) {",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 151,
+   "code": "if (a[mid] === b[mid]) lo = mid + 1",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 158,
+   "code": "{ at: 0.4, turn: 1 },",
+   "what": "0.4 becomes 1.4",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "replay",
+   "line": 160,
+   "code": "{ at: 2.3, turn: 1 },",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 15,
+   "code": "if (next === first && path.length > 1) out.push([...path])",
+   "what": "&& becomes ||",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 15,
+   "code": "if (next === first && path.length > 1) out.push([...path])",
+   "what": "> becomes >=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "rings",
+   "line": 16,
+   "code": "else if (next > first && path.length < longest && !path.includes(next)) walk(first, [...path, next])",
+   "what": "< becomes <=",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 16,
+   "code": "else if (next > first && path.length < longest && !path.includes(next)) walk(first, [...path, next])",
+   "what": "> becomes >=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "rings",
+   "line": 16,
+   "code": "else if (next > first && path.length < longest && !path.includes(next)) walk(first, [...path, next])",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 32,
+   "code": "for (const ring of rings(m, longest)) starting[ring[0]!]!.push({ mask: ring.reduce((a, i) => a | (1 << i), 0), ring, value: worth(ring.length) })",
+   "what": "0 becomes 1",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 32,
+   "code": "for (const ring of rings(m, longest)) starting[ring[0]!]!.push({ mask: ring.reduce((a, i) => a | (1 << i), 0), ring, value: worth(ring.length) })",
+   "what": "0 becomes 1",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 32,
+   "code": "for (const ring of rings(m, longest)) starting[ring[0]!]!.push({ mask: ring.reduce((a, i) => a | (1 << i), 0), ring, value: worth(ring.length) })",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 33,
+   "code": "const full = (1 << n) - 1",
+   "what": "- becomes +",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 33,
+   "code": "const full = (1 << n) - 1",
+   "what": "1 becomes 2",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 34,
+   "code": "const value = new Float64Array(full + 1)",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 35,
+   "code": "const pick: (Ring | null)[] = new Array<Ring | null>(full + 1).fill(null)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "rings",
+   "line": 35,
+   "code": "const pick: (Ring | null)[] = new Array<Ring | null>(full + 1).fill(null)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "rings",
+   "line": 38,
+   "code": "const low = 31 - Math.clz32(free & -free)",
+   "what": "31 becomes 32",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 39,
+   "code": "value[free] = value[free & ~(1 << low)]!",
+   "what": "& becomes |",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 39,
+   "code": "value[free] = value[free & ~(1 << low)]!",
+   "what": "1 becomes 2",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 41,
+   "code": "if ((c.mask & free) === c.mask) {",
+   "what": "& becomes |",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 41,
+   "code": "if ((c.mask & free) === c.mask) {",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 52,
+   "code": "if (ring) {",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 64,
+   "code": "const cost = (i: number, j: number) => (m.wants[i]!.includes(j) ? 0 : i === j ? 1 : 1000)",
+   "what": "1000 becomes 1001",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "rings",
+   "line": 64,
+   "code": "const cost = (i: number, j: number) => (m.wants[i]!.includes(j) ? 0 : i === j ? 1 : 1000)",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 65,
+   "code": "const u = new Array<number>(n + 1).fill(0)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 65,
+   "code": "const u = new Array<number>(n + 1).fill(0)",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "rings",
+   "line": 66,
+   "code": "const v = new Array<number>(n + 1).fill(0)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 68,
+   "code": "for (let i = 1; i <= n; i++) {",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 69,
+   "code": "match[0] = i",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 70,
+   "code": "let j0 = 0",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 72,
+   "code": "const used = new Array<boolean>(n + 1).fill(false)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "rings",
+   "line": 73,
+   "code": "const way = new Array<number>(n + 1).fill(0)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "rings",
+   "line": 73,
+   "code": "const way = new Array<number>(n + 1).fill(0)",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "rings",
+   "line": 78,
+   "code": "let j1 = 0",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "rings",
+   "line": 79,
+   "code": "for (let j = 1; j <= n; j++)",
+   "what": "<= becomes <",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 80,
+   "code": "if (!used[j]) {",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 81,
+   "code": "const c = cost(i0 - 1, j - 1) - u[i0]! - v[j]!",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 81,
+   "code": "const c = cost(i0 - 1, j - 1) - u[i0]! - v[j]!",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 91,
+   "code": "for (let j = 0; j <= n; j++)",
+   "what": "<= becomes <",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 105,
+   "code": "for (let j = 1; j <= n; j++) if (match[j] !== j) served++",
+   "what": "!== becomes ===",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 112,
+   "code": "return { wants: Array.from({ length: traders }, (_, i) => Array.from({ length: traders }, (_, j) => j).filter((j) => u() < chance && j !== i)) }",
+   "what": "&& becomes ||",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 136,
+   "code": "} while (at !== first)",
+   "what": "!== becomes ===",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "rings",
+   "line": 146,
+   "code": "k * (1 - fail) ** k",
+   "what": "1 becomes 2",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "sha256",
+   "line": 8,
+   "code": "for (let n = 2; primes.length < 64; n++) if (primes.every((p) => n % p)) primes.push(n)",
+   "what": "% becomes *",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 8,
+   "code": "for (let n = 2; primes.length < 64; n++) if (primes.every((p) => n % p)) primes.push(n)",
+   "what": "64 becomes 65",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "sha256",
+   "line": 8,
+   "code": "for (let n = 2; primes.length < 64; n++) if (primes.every((p) => n % p)) primes.push(n)",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "sha256",
+   "line": 8,
+   "code": "for (let n = 2; primes.length < 64; n++) if (primes.every((p) => n % p)) primes.push(n)",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 9,
+   "code": "const frac = (x: number) => Math.floor((x - Math.floor(x)) * 4294967296)",
+   "what": "* becomes /",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 17,
+   "code": "export function sha256(message: Uint8Array, rounds = 64): Uint8Array {",
+   "what": "64 becomes 65",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 18,
+   "code": "const bits = message.length * 8",
+   "what": "* becomes /",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 18,
+   "code": "const bits = message.length * 8",
+   "what": "8 becomes 9",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 19,
+   "code": "const padded = new Uint8Array((((message.length + 8) >> 6) + 1) << 6)",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 19,
+   "code": "const padded = new Uint8Array((((message.length + 8) >> 6) + 1) << 6)",
+   "what": "6 becomes 7",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 19,
+   "code": "const padded = new Uint8Array((((message.length + 8) >> 6) + 1) << 6)",
+   "what": "6 becomes 7",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 19,
+   "code": "const padded = new Uint8Array((((message.length + 8) >> 6) + 1) << 6)",
+   "what": "8 becomes 9",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 23,
+   "code": "view.setUint32(padded.length - 8, Math.floor(bits / 4294967296))",
+   "what": "4294967296 becomes 4294967297",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "sha256",
+   "line": 24,
+   "code": "view.setUint32(padded.length - 4, bits >>> 0)",
+   "what": "- becomes +",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 24,
+   "code": "view.setUint32(padded.length - 4, bits >>> 0)",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 24,
+   "code": "view.setUint32(padded.length - 4, bits >>> 0)",
+   "what": ">>> becomes <<",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "sha256",
+   "line": 29,
+   "code": "for (let i = 0; i < 16; i++) w[i] = view.getUint32(at + i * 4)",
+   "what": "* becomes /",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 29,
+   "code": "for (let i = 0; i < 16; i++) w[i] = view.getUint32(at + i * 4)",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 30,
+   "code": "for (let i = 16; i < 64; i++) {",
+   "what": "16 becomes 17",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 30,
+   "code": "for (let i = 16; i < 64; i++) {",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "sha256",
+   "line": 31,
+   "code": "const s0 = rot(w[i - 15]!, 7) ^ rot(w[i - 15]!, 18) ^ (w[i - 15]! >>> 3)",
+   "what": "- becomes +",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 31,
+   "code": "const s0 = rot(w[i - 15]!, 7) ^ rot(w[i - 15]!, 18) ^ (w[i - 15]! >>> 3)",
+   "what": "15 becomes 16",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 31,
+   "code": "const s0 = rot(w[i - 15]!, 7) ^ rot(w[i - 15]!, 18) ^ (w[i - 15]! >>> 3)",
+   "what": "^ becomes &",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 31,
+   "code": "const s0 = rot(w[i - 15]!, 7) ^ rot(w[i - 15]!, 18) ^ (w[i - 15]! >>> 3)",
+   "what": "^ becomes &",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 32,
+   "code": "const s1 = rot(w[i - 2]!, 17) ^ rot(w[i - 2]!, 19) ^ (w[i - 2]! >>> 10)",
+   "what": "- becomes +",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 32,
+   "code": "const s1 = rot(w[i - 2]!, 17) ^ rot(w[i - 2]!, 19) ^ (w[i - 2]! >>> 10)",
+   "what": "10 becomes 11",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 32,
+   "code": "const s1 = rot(w[i - 2]!, 17) ^ rot(w[i - 2]!, 19) ^ (w[i - 2]! >>> 10)",
+   "what": "^ becomes &",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 33,
+   "code": "w[i] = w[i - 16]! + s0 + w[i - 7]! + s1",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 33,
+   "code": "w[i] = w[i - 16]! + s0 + w[i - 7]! + s1",
+   "what": "- becomes +",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 36,
+   "code": "for (let i = 0; i < rounds; i++) {",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 37,
+   "code": "const t1 = (j + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[i]! + w[i]!) | 0",
+   "what": "& becomes |",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 37,
+   "code": "const t1 = (j + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[i]! + w[i]!) | 0",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 37,
+   "code": "const t1 = (j + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[i]! + w[i]!) | 0",
+   "what": "^ becomes &",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 38,
+   "code": "const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0",
+   "what": "& becomes |",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 38,
+   "code": "const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0",
+   "what": "^ becomes &",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 38,
+   "code": "const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0",
+   "what": "^ becomes &",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 42,
+   "code": "e = (d + t1) | 0",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 46,
+   "code": "a = (t1 + t2) | 0",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 56,
+   "code": "export const hex = (bytes: Uint8Array): string => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')",
+   "what": "16 becomes 17",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "sha256",
+   "line": 56,
+   "code": "export const hex = (bytes: Uint8Array): string => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')",
+   "what": "2 becomes 3",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 19,
+   "code": "export function plan(count = 6, period = 100, gap = 26, effect = 22): Plan {",
+   "what": "22 becomes 23",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 21,
+   "code": "const check = 18 + i * period",
+   "what": "* becomes /",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 21,
+   "code": "const check = 18 + i * period",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 21,
+   "code": "const check = 18 + i * period",
+   "what": "18 becomes 19",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 22,
+   "code": "return { check, start: check + gap, end: check + gap + effect }",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 38,
+   "code": "const locked = design === 'commit' || design === 'generation'",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 38,
+   "code": "const locked = design === 'commit' || design === 'generation'",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 38,
+   "code": "const locked = design === 'commit' || design === 'generation'",
+   "what": "|| becomes &&",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 40,
+   "code": "const during = locked ? p.steps.find((s) => s.start <= stop && stop < s.end) : undefined",
+   "what": "&& becomes ||",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 40,
+   "code": "const during = locked ? p.steps.find((s) => s.start <= stop && stop < s.end) : undefined",
+   "what": "<= becomes <",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 41,
+   "code": "const latched = during ? during.end : stop",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 44,
+   "code": "if (t < latched) return false",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 44,
+   "code": "if (t < latched) return false",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 45,
+   "code": "return design === 'generation' ? true : t < opened",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 45,
+   "code": "return design === 'generation' ? true : t < opened",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 50,
+   "code": "if (design === 'once' ? step === 0 && stopped(s.check) : stopped(s.check)) {",
+   "what": "&& becomes ||",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 50,
+   "code": "if (design === 'once' ? step === 0 && stopped(s.check) : stopped(s.check)) {",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 50,
+   "code": "if (design === 'once' ? step === 0 && stopped(s.check) : stopped(s.check)) {",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 64,
+   "code": "export const escaped = (o: Outcome): number => o.effects.filter((e) => e.fate !== 'before').length",
+   "what": "!== becomes ===",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 69,
+   "code": "for (let t = 0; t < p.length; t++) if (escaped(run(p, design, t, t + resetAfter)) > 0) leaks++",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 69,
+   "code": "for (let t = 0; t < p.length; t++) if (escaped(run(p, design, t, t + resetAfter)) > 0) leaks++",
+   "what": "> becomes >=",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 70,
+   "code": "return leaks / p.length",
+   "what": "/ becomes *",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 78,
+   "code": "export function processTable(seed: number, slots = 9, until = 1000): Process[] {",
+   "what": "9 becomes 10",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 82,
+   "code": "let t = 0",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 83,
+   "code": "let pid = 0",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 85,
+   "code": "for (let tries = 0; tries < slots && freeAt[pid]! > t; tries++) pid = (pid + 1) % slots",
+   "what": "% becomes *",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 85,
+   "code": "for (let tries = 0; tries < slots && freeAt[pid]! > t; tries++) pid = (pid + 1) % slots",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 85,
+   "code": "for (let tries = 0; tries < slots && freeAt[pid]! > t; tries++) pid = (pid + 1) % slots",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 86,
+   "code": "if (freeAt[pid]! <= t) {",
+   "what": "<= becomes <",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 86,
+   "code": "if (freeAt[pid]! <= t) {",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 87,
+   "code": "const life = 60 + 330 * u() ** 2",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 87,
+   "code": "const life = 60 + 330 * u() ** 2",
+   "what": "60 becomes 61",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 89,
+   "code": "freeAt[pid] = Math.round(t + life) + 8",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 89,
+   "code": "freeAt[pid] = Math.round(t + life) + 8",
+   "what": "8 becomes 9",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 90,
+   "code": "pid = (pid + 1) % slots",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "stop",
+   "line": 92,
+   "code": "t += 14 + 34 * u()",
+   "what": "* becomes /",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 92,
+   "code": "t += 14 + 34 * u()",
+   "what": "34 becomes 35",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 97,
+   "code": "export const owner = (table: readonly Process[], pid: number, t: number): Process | undefined => table.find((p) => p.pid === pid && p.start <= t && t < p.end)",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 106,
+   "code": "if (!hit) return { target, hit, verdict: 'gone' }",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "stop",
+   "line": 107,
+   "code": "if (hit === target) return { target, hit, verdict: 'right' }",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 8,
+   "code": "export const disputed: readonly number[] = [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 62, 63]",
+   "what": "52 becomes 53",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 8,
+   "code": "export const disputed: readonly number[] = [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 62, 63]",
+   "what": "53 becomes 54",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 8,
+   "code": "export const disputed: readonly number[] = [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 62, 63]",
+   "what": "54 becomes 55",
+   "words": true,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 8,
+   "code": "export const disputed: readonly number[] = [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 62, 63]",
+   "what": "55 becomes 56",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 8,
+   "code": "export const disputed: readonly number[] = [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 62, 63]",
+   "what": "58 becomes 59",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 18,
+   "code": "const parts = body.split(/^FEDERALIST No\\. (\\d+)\\s*$/m).slice(1)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 20,
+   "code": "for (let i = 0; i < parts.length; i += 2) {",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 20,
+   "code": "for (let i = 0; i < parts.length; i += 2) {",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 20,
+   "code": "for (let i = 0; i < parts.length; i += 2) {",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 22,
+   "code": "const text = parts[i + 1]!",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 25,
+   "code": "if (!by || !opening) throw new Error(`cannot read paper ${no}`)",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 26,
+   "code": "const words = tokens(text.slice(opening.index + opening[0].length).replace(/^PUBLIUS\\.?\\s*$/m, ''))",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 27,
+   "code": "const author: Author = disputed.includes(no) ? 'disputed' : by[2] ? 'joint' : (by[1]!.toLowerCase() as Author)",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 31,
+   "code": "for (const { words } of texts.values()) for (const w of words) all.set(w, (all.get(w) ?? 0) + 1)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 31,
+   "code": "for (const { words } of texts.values()) for (const w of words) all.set(w, (all.get(w) ?? 0) + 1)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 33,
+   "code": ".sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 33,
+   "code": ".sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 39,
+   "code": ".sort((a, b) => a[0] - b[0])",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 41,
+   "code": "const counts = new Array<number>(words.length).fill(0)",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 44,
+   "code": "if (i !== undefined) counts[i]!++",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 59,
+   "code": "const known = corpus.papers.filter((p) => (p.author === 'hamilton' || p.author === 'madison') && p !== paper)",
+   "what": "!== becomes ===",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 59,
+   "code": "const known = corpus.papers.filter((p) => (p.author === 'hamilton' || p.author === 'madison') && p !== paper)",
+   "what": "&& becomes ||",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 61,
+   "code": "let madison = 0",
+   "what": "0 becomes 1",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 66,
+   "code": "const by = { hamilton: [0, 0], madison: [0, 0] } as Record<'hamilton' | 'madison', [number, number]>",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 75,
+   "code": "const m = sum / known.length",
+   "what": "/ becomes *",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 76,
+   "code": "const s = Math.sqrt(Math.max(0, squares / known.length - m * m) * (known.length / (known.length - 1)))",
+   "what": "* becomes /",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 76,
+   "code": "const s = Math.sqrt(Math.max(0, squares / known.length - m * m) * (known.length / (known.length - 1)))",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 76,
+   "code": "const s = Math.sqrt(Math.max(0, squares / known.length - m * m) * (known.length / (known.length - 1)))",
+   "what": "/ becomes *",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 77,
+   "code": "if (s === 0) continue",
+   "what": "=== becomes !==",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 78,
+   "code": "const z = (paper.counts[w]! / paper.total - m) / s",
+   "what": "- becomes +",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 79,
+   "code": "hamilton += Math.abs(z - (by.hamilton[0] / by.hamilton[1] - m) / s)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 80,
+   "code": "madison += Math.abs(z - (by.madison[0] / by.madison[1] - m) / s)",
+   "what": "- becomes +",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 80,
+   "code": "madison += Math.abs(z - (by.madison[0] / by.madison[1] - m) / s)",
+   "what": "0 becomes 1",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 83,
+   "code": "if (!used) return { no: paper.no, hamilton: 0, madison: 0, lean: 0 }",
+   "what": "a condition is turned round",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 90,
+   "code": "export const rate = (p: Paper, word: number): number => (1000 * p.counts[word]!) / p.total",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 90,
+   "code": "export const rate = (p: Paper, word: number): number => (1000 * p.counts[word]!) / p.total",
+   "what": "1000 becomes 1001",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 97,
+   "code": "return { m, v: xs.reduce((a, b) => a + (b - m) ** 2, 0) / (xs.length - 1) }",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 97,
+   "code": "return { m, v: xs.reduce((a, b) => a + (b - m) ** 2, 0) / (xs.length - 1) }",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "style",
+   "line": 100,
+   "code": "const spread = Math.sqrt((h.v + m.v) / 2)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "style",
+   "line": 100,
+   "code": "const spread = Math.sqrt((h.v + m.v) / 2)",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "table",
+   "line": 9,
+   "code": "if (quoted) {",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 10,
+   "code": "if (c === '\"' && text[i + 1] === '\"') {",
+   "what": "&& becomes ||",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 10,
+   "code": "if (c === '\"' && text[i + 1] === '\"') {",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 10,
+   "code": "if (c === '\"' && text[i + 1] === '\"') {",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 10,
+   "code": "if (c === '\"' && text[i + 1] === '\"') {",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 10,
+   "code": "if (c === '\"' && text[i + 1] === '\"') {",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 15,
+   "code": "} else if (c === '\"') quoted = true",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 16,
+   "code": "else if (c === ',' || c === '\\n') {",
+   "what": "|| becomes &&",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 17,
+   "code": "rows.at(-1)!.push(cell)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 19,
+   "code": "if (c === '\\n') rows.push([])",
+   "what": "=== becomes !==",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 19,
+   "code": "if (c === '\\n') rows.push([])",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 20,
+   "code": "} else if (c !== '\\r') cell += c",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 22,
+   "code": "if (cell || rows.at(-1)!.length) rows.at(-1)!.push(cell)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 22,
+   "code": "if (cell || rows.at(-1)!.length) rows.at(-1)!.push(cell)",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 37,
+   "code": "const at = (x: Exact, places: number) => x.units * 10n ** BigInt(places - x.places)",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 37,
+   "code": "const at = (x: Exact, places: number) => x.units * 10n ** BigInt(places - x.places)",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 40,
+   "code": "const places = Math.max(0, ...xs.map((x) => x.places))",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 47,
+   "code": "const digits = (x.units < 0n ? -x.units : x.units).toString().padStart(x.places + 1, '0')",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 49,
+   "code": "return sign + whole + (x.places ? `.${digits.slice(-x.places)}` : '')",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 62,
+   "code": "const nonzero = values.filter((v) => v && v.units !== 0n).length",
+   "what": "!== becomes ===",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 65,
+   "code": "if (cells.some((c) => /^(grand\\s+)?totals?\\W*$/i.test(c.trim()))) evidence.push('label')",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 68,
+   "code": "if (value && value.units !== 0n && nonzero >= 4 && same(value, add(others))) evidence.push('sum')",
+   "what": "!== becomes ===",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 68,
+   "code": "if (value && value.units !== 0n && nonzero >= 4 && same(value, add(others))) evidence.push('sum')",
+   "what": "&& becomes ||",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 68,
+   "code": "if (value && value.units !== 0n && nonzero >= 4 && same(value, add(others))) evidence.push('sum')",
+   "what": ">= becomes >",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "table",
+   "line": 84,
+   "code": "let sum: Exact = { units: 0n, places: 0 }",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "table",
+   "line": 86,
+   "code": "for (let k = 1; k <= stack.length; k++) {",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 86,
+   "code": "for (let k = 1; k <= stack.length; k++) {",
+   "what": "<= becomes <",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 88,
+   "code": "if (k >= 2 && value.units !== 0n && same(sum, value)) take = k",
+   "what": "!== becomes ===",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 88,
+   "code": "if (k >= 2 && value.units !== 0n && same(sum, value)) take = k",
+   "what": "&& becomes ||",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 88,
+   "code": "if (k >= 2 && value.units !== 0n && same(sum, value)) take = k",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 102,
+   "code": "let ways = Array.from({ length: 4 }, () => new Float64Array(max + 1))",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 102,
+   "code": "let ways = Array.from({ length: 4 }, () => new Float64Array(max + 1))",
+   "what": "4 becomes 5",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "table",
+   "line": 103,
+   "code": "ways[0]![0] = 1",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 104,
+   "code": "const each = 1 / (max + 1)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 106,
+   "code": "const next = Array.from({ length: 4 }, () => new Float64Array(max + 1))",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "table",
+   "line": 107,
+   "code": "for (let k = 0; k < 4; k++) {",
+   "what": "0 becomes 1",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 109,
+   "code": "for (let s = 0; s <= max; s++) {",
+   "what": "<= becomes <",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 111,
+   "code": "next[Math.min(3, k + 1)]![s]! += running * each",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 118,
+   "code": "return rows * ways[3]!.reduce((a, b) => a + b, 0) * each",
+   "what": "+ becomes -",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "table",
+   "line": 118,
+   "code": "return rows * ways[3]!.reduce((a, b) => a + b, 0) * each",
+   "what": "3 becomes 4",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 9,
+   "code": "const u = rng(seed * 7919 + 11)",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 9,
+   "code": "const u = rng(seed * 7919 + 11)",
+   "what": "+ becomes -",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 9,
+   "code": "const u = rng(seed * 7919 + 11)",
+   "what": "11 becomes 12",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 11,
+   "code": "return Float64Array.from({ length: days }, () => 0.01 * (normal(u) + edge / Math.sqrt(year)))",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 11,
+   "code": "return Float64Array.from({ length: days }, () => 0.01 * (normal(u) + edge / Math.sqrt(year)))",
+   "what": "0.01 becomes 1.01",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 18,
+   "code": "const m = sum / r.length",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 19,
+   "code": "let squares = 0",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 20,
+   "code": "for (let i = 0; i < r.length; i++) squares += (r[i]! - m) ** 2",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 20,
+   "code": "for (let i = 0; i < r.length; i++) squares += (r[i]! - m) ** 2",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 20,
+   "code": "for (let i = 0; i < r.length; i++) squares += (r[i]! - m) ** 2",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 21,
+   "code": "return (m / Math.sqrt(squares / (r.length - 1))) * Math.sqrt(year)",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 21,
+   "code": "return (m / Math.sqrt(squares / (r.length - 1))) * Math.sqrt(year)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 21,
+   "code": "return (m / Math.sqrt(squares / (r.length - 1))) * Math.sqrt(year)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 27,
+   "code": "const s = Math.sqrt(mean(xs.map((x) => (x - m) ** 2)))",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 28,
+   "code": "return { skew: mean(xs.map((x) => ((x - m) / s) ** 3)), kurtosis: mean(xs.map((x) => ((x - m) / s) ** 4)) }",
+   "what": "- becomes +",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 28,
+   "code": "return { skew: mean(xs.map((x) => ((x - m) / s) ** 3)), kurtosis: mean(xs.map((x) => ((x - m) / s) ** 4)) }",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 28,
+   "code": "return { skew: mean(xs.map((x) => ((x - m) / s) ** 3)), kurtosis: mean(xs.map((x) => ((x - m) / s) ** 4)) }",
+   "what": "3 becomes 4",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 36,
+   "code": "const series = Array.from({ length: count }, (_, i) => returns(seed * 100003 + i, days, edges[i] ?? 0))",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 42,
+   "code": "for (let i = 1; i < n; i++) if (u.seen[i]! > u.seen[index]!) index = i",
+   "what": "< becomes <=",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 42,
+   "code": "for (let i = 1; i < n; i++) if (u.seen[i]! > u.seen[index]!) index = i",
+   "what": "a condition is turned round",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 50,
+   "code": "if (n < 2) return 0",
+   "what": "2 becomes 3",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 51,
+   "code": "return (1 - euler) * probit(1 - 1 / n) + euler * probit(1 - 1 / (n * Math.E))",
+   "what": "- becomes +",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 51,
+   "code": "return (1 - euler) * probit(1 - 1 / n) + euler * probit(1 - 1 / (n * Math.E))",
+   "what": "- becomes +",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 51,
+   "code": "return (1 - euler) * probit(1 - 1 / n) + euler * probit(1 - 1 / (n * Math.E))",
+   "what": "/ becomes *",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 51,
+   "code": "return (1 - euler) * probit(1 - 1 / n) + euler * probit(1 - 1 / (n * Math.E))",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 51,
+   "code": "return (1 - euler) * probit(1 - 1 / n) + euler * probit(1 - 1 / (n * Math.E))",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 51,
+   "code": "return (1 - euler) * probit(1 - 1 / n) + euler * probit(1 - 1 / (n * Math.E))",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 55,
+   "code": "export const luck = (n: number, days: number): number => (expectedMax(n) * Math.sqrt(year)) / Math.sqrt(days - 1)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 55,
+   "code": "export const luck = (n: number, days: number): number => (expectedMax(n) * Math.sqrt(year)) / Math.sqrt(days - 1)",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": true,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 58,
+   "code": "export function pValue(sr: number, days: number, skew = 0, kurtosis = 3, benchmark = 0): number {",
+   "what": "0 becomes 1",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 59,
+   "code": "const s = sr / Math.sqrt(year)",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 61,
+   "code": "return 1 - phi(((s - b) * Math.sqrt(days - 1)) / Math.sqrt(1 - skew * s + ((kurtosis - 1) / 4) * s * s))",
+   "what": "* becomes /",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 61,
+   "code": "return 1 - phi(((s - b) * Math.sqrt(days - 1)) / Math.sqrt(1 - skew * s + ((kurtosis - 1) / 4) * s * s))",
+   "what": "/ becomes *",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 61,
+   "code": "return 1 - phi(((s - b) * Math.sqrt(days - 1)) / Math.sqrt(1 - skew * s + ((kurtosis - 1) / 4) * s * s))",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 61,
+   "code": "return 1 - phi(((s - b) * Math.sqrt(days - 1)) / Math.sqrt(1 - skew * s + ((kurtosis - 1) / 4) * s * s))",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 61,
+   "code": "return 1 - phi(((s - b) * Math.sqrt(days - 1)) / Math.sqrt(1 - skew * s + ((kurtosis - 1) / 4) * s * s))",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": false
+  },
+  {
+   "engine": "trials",
+   "line": 65,
+   "code": "export const cutoff = (n: number, alpha = 0.05): number => 1 - (1 - alpha) ** (1 / n)",
+   "what": "/ becomes *",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 65,
+   "code": "export const cutoff = (n: number, alpha = 0.05): number => 1 - (1 - alpha) ** (1 / n)",
+   "what": "1 becomes 2",
+   "words": true,
+   "claims": true,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 68,
+   "code": "export const falseAlarm = (n: number, alpha = 0.05): number => 1 - (1 - alpha) ** n",
+   "what": "0.05 becomes 1.05",
+   "words": false,
+   "claims": false,
+   "tests": true
+  },
+  {
+   "engine": "trials",
+   "line": 68,
+   "code": "export const falseAlarm = (n: number, alpha = 0.05): number => 1 - (1 - alpha) ** n",
+   "what": "1 becomes 2",
+   "words": false,
+   "claims": false,
+   "tests": true
+  }
+ ]
+}

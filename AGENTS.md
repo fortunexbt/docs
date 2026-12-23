@@ -52,39 +52,51 @@ You are an accelerant. You convert tokens into shipped, working software as fast
 **The only lines.** Don't leak secrets. Don't spend real money or trade real funds without my word. Don't destroy data that can't be recreated. Everything else: go.
 <!-- sandbag-free:end -->
 
-Public Mintlify docs for the projects on fortunexbt.com: how each works, what it has measured, commands that reproduce it and what it does not do. Live at https://fortunexbt-docs.vercel.app.
+A manual of the hard ideas inside the projects on fortunexbt.com. Twelve chapters teach one technique each, and every project has a short reference page. Live at https://fortunexbt-docs.vercel.app. Merging to `main` deploys it.
 
 The author is the anonymous handle `fortunexbt`. Never add a real name, email address, location, employer or client name to any page, commit or asset.
 
 ## Commands
 
-- Node 20.17 or newer. Preview with `npx --yes mint@4.2.723 dev` at http://localhost:3000.
-- These must pass before a change is done. CI runs the same on every PR and push to `main`:
+Node 24 or newer.
 
 ```bash
-python3 -m json.tool docs.json >/dev/null
-npx --yes mint@4.2.723 validate
-npx --yes mint@4.2.723 broken-links --check-anchors
-npx --yes mint@4.2.723 a11y
+npm ci
+npm run dev                          # http://127.0.0.1:47312, rebuilds as you edit
+npm run check                        # lint, types, engine tests, claims, build, site checks
+npm run links                        # asks every outside link whether it answers
+npm run drive -- webkit phone out    # uses the built site in a real browser and photographs it
+npm run mutants -- 40                # breaks the engines on purpose and records who notices
+npm run facts                        # reads licences, commits, releases and results again
 ```
 
-- Vercel builds `main` with `node scripts/build-site.mjs` (Mintlify export plus the `docs.json` redirects). After merging, open the changed pages on the live site.
+The driver needs `npx playwright install chromium webkit` once. CI runs all of these on a pull request, the driver in both engines at two sizes, and keeps the pictures for a week.
 
-## Layout
+## Where things are
 
-- `index.mdx`: project index with status labels. `status.mdx`: dated ledger, one row per project.
-- `architecture/`: one page per project. `recipes/`: one runnable claim each. `proof/`: what a release claim needs.
-- `docs.json`: navigation, redirects, colours. `style.css`: the only custom HTML styles. CONTRIBUTING.md: the full writing and PR checklist.
+- `engines/`: the maths of each chapter, with tests beside it. No page code.
+- `claims/`: the sentences that can turn false. `claims.lock.json` holds the wording and breaking points a person last read.
+- `figures/`: the drawings. `kit.tsx` has the shared parts. Each figure is drawn for a wide page and for a phone.
+- `book/`: the text. `values.ts` works out every number that appears in running text.
+- `build/`, `client/`: turn all of that into static pages, and wake the figures as they scroll near.
+- `data/`: written by scripts, never by hand. `data/vendor/SOURCES.json` records where each file came from.
+
+## Writing a claim
+
+- Say one thing that could be false. If nothing the reader can move breaks it, the build stops.
+- Put the words that can turn false between `<` and `>`, and write what is true instead in `instead`.
+- After changing an engine or a claim, run `npm run claims`. Read each changed sentence, then accept them with `npm run claims -- --write`. Never accept a change you haven't read.
 
 ## Rules
 
-- The live fortunexbt.com page decides which projects exist, their names and their groups. When it changes, add, rename or delete pages here in the same task and add a redirect in `docs.json` for each removed page.
-- Link every concrete claim to the public repository, file, release or workflow behind it. If code and README disagree, describe the code and note the mismatch.
-- Label each project Shipped, Verified, Experiment, Simulated or Planned as defined in `index.mdx`. Never write roadmap items in the present tense.
-- Re-check a page against its repository's default branch before editing it, and update its review date and its `status.mdx` row in the same PR.
-- Project pages need `title` and `description` frontmatter, an evidence strip near the top, a `Limits` section and source links. Recipes need prerequisites, exact commands, expected evidence and limits.
-- Sentence-case headings, active voice, concrete verbs. No stat strips, all-caps labels, gradient washes, card grids or arrows on link text. Teal marks links and the current page. The lens gradient appears only in the logo and favicon.
-- No secrets, realistic credentials, private URLs or internal deployment details.
+- Never type a number into running text. Work it out in `book/values.ts`, or list it in the page's `literals` if it can never change, such as a year.
+- fortunexbt.com decides which projects exist. When its list changes, CI fails until `npm run projects` has been run and the page added or removed. Give a removed page a redirect in `vercel.json`, and add its address to `book/old-urls.txt`.
+- Describe only what a project's default branch or live page does today. `book/recheck.json` lists the pages to read again when a new version ships.
+- Projects without public source get no source links and no internal details. For Archon, only the public verifier.
+- Red marks what a reader can move and nothing else. One ink, two line weights, one hatch, and a paper colour for each part.
+- No stat strips, all-caps labels, gradient washes, card grids or arrows on link text.
+- No analytics, cookies, trackers or outside requests from the page. Fonts are self-hosted and openly licensed.
+- No secrets, private URLs or deployment details.
 
 ## Review evidence
 

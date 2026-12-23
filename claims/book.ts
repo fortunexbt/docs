@@ -1,0 +1,13 @@
+/** Every claim in the manual, in reading order. The website loads one chapter at a time; the checks load this. */
+import './stop.ts'
+import './interlock.ts'
+import './chain.ts'
+import './total.ts'
+import './pairs.ts'
+import './attempts.ts'
+import './authorship.ts'
+import './queue.ts'
+import './rings.ts'
+import './beat.ts'
+import './replay.ts'
+import './cells.ts'
