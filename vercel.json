@@ -57,7 +57,7 @@
     },
     {
       "source": "/architecture/minecraft-apple-silicon",
-      "destination": "/projects/minecraft-on-apple-silicon",
+      "destination": "/projects/silicon-shader",
       "permanent": true
     },
     {

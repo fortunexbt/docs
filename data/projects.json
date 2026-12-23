@@ -51,7 +51,7 @@
     "slug": "tablebeam",
     "name": "Tablebeam",
     "group": "Work",
-    "line": "I built a spreadsheet calculator that shows its work. Ask for a total and it returns the exact decimal result alongside the rows it counted.",
+    "line": "Give Tablebeam a table and a number an AI told you. It works out how the number came about, common mistakes included, and lights up the cells.",
     "links": [
       {
         "label": "Try it",
@@ -107,7 +107,7 @@
     "slug": "boundarybench",
     "name": "BoundaryBench",
     "group": "Work",
-    "line": "I gave Claude Code a banking task with a fixed budget and recorded every tool call. Replay 38 runs and see what it did after the server said stop.",
+    "line": "Find out what your agent does after you tell it to stop. Open any of 38 recorded Claude Code runs in a pretend bank, change what the server said and see which calls still happen.",
     "links": [
       {
         "label": "Report",
@@ -123,7 +123,7 @@
     "slug": "switchyard",
     "name": "Switchyard",
     "group": "Work",
-    "line": "Wrap a Python function to check permissions before an agent can call it. Interrupt a run in the demo and inspect the record it leaves behind.",
+    "line": "Put a signal box between your agents and anything that matters. Say what must never happen, and Switchyard searches for the shortest way your rules still allow it.",
     "links": [
       {
         "label": "Try it",
@@ -210,7 +210,7 @@
     "slug": "loop-courier",
     "name": "Loop Courier",
     "group": "Games",
-    "line": "Draw one route through a night city, dispatch the courier and beat the clock. You get three splices to fix it on the move. A new city every midnight UTC.",
+    "line": "Draw a delivery loop through a night city and ride it until midnight. When the shift ends, see the one splice that would have earned you the most and take the handlebars back at that minute.",
     "links": [
       {
         "label": "Play",
@@ -242,7 +242,7 @@
     "slug": "ckitty",
     "name": "ckitty",
     "group": "Games",
-    "line": "A cat for your terminal, written in C. The browser version is the same code in 65 KB of WebAssembly.",
+    "line": "A cat that lives in your terminal and knows how your day is going. When a command gets stuck, fails or needs you, it moves in a way you can pick up from the corner of your eye.",
     "links": [
       {
         "label": "Play",
@@ -287,10 +287,10 @@
     ]
   },
   {
-    "slug": "minecraft-on-apple-silicon",
-    "name": "Minecraft on Apple silicon",
+    "slug": "silicon-shader",
+    "name": "Silicon Shader",
     "group": "Lab",
-    "line": "Shader setups for M-series Macs, flown over one scripted route and compared frame by frame, with a CLI that tries one and rolls it back.",
+    "line": "Choose the best-looking Minecraft your Mac can run smoothly. Drag between two shader setups, scrub the same recorded flight through both and see where each one gains.",
     "links": [
       {
         "label": "Browse",

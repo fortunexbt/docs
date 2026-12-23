@@ -1,5 +1,5 @@
 ---
-what: Shader setups for M-series Macs, flown over one scripted route and compared frame by frame.
+what: Minecraft shader setups for M-series Macs, flown over one scripted route and compared frame by frame.
 literals:
 ---
 ## Check it

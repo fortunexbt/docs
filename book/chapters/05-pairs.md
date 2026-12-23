@@ -5,7 +5,7 @@ lede: Run the old version, then the new one, and the new one is slower. The mach
 figure: Drift
 caption: Sixteen runs on a made-up machine that slows down as you test. B is truly 0.4 ms faster than A. Drag the right handle for the slowdown and the middle one to bend it, and pick an order below to see its runs. There is no noise here, so every error you see comes from the order.
 claim: pairs.order
-projects: minecraft-on-apple-silicon
+projects: silicon-shader
 literals: 0.4 M4 95% 1 3 5
 ---
 ## The order is part of the experiment
@@ -37,7 +37,7 @@ Cancelling the drift gives a fair estimate. It doesn't say whether the estimate 
 There is a trap. The bootstrap assumes that each measurement is separate evidence, and the frames of a game aren't. If one frame is slow because the view is full of trees, the next one is slow as well.
 
 ::figure Flights
-Two recorded flights through the same scene in Minecraft on an M4 with different shader settings. Above, the time of every frame. Below, the 95% interval for the difference in frame rate, resampling the frames in blocks of growing length. Data from [Minecraft on Apple silicon](https://github.com/fortunexbt/minecraft-apple-silicon-framework/tree/2d93a2c0121fdb031262427d67cfdab714bca24c).
+Two recorded flights through the same scene in Minecraft on an M4 with different shader settings. Above, the time of every frame. Below, the 95% interval for the difference in frame rate, resampling the frames in blocks of growing length. Data from [Silicon Shader](https://github.com/fortunexbt/minecraft-apple-silicon-framework/tree/2d93a2c0121fdb031262427d67cfdab714bca24c).
 ::
 
 ::claim pairs.frames

@@ -244,8 +244,8 @@
       "repo": "fortunexbt/loop-courier",
       "licence": "MIT",
       "commit": {
-        "sha": "d1d8cb44d7a0ad9373a8837e142cf3de3adac3a3",
-        "date": "2026-12-17"
+        "sha": "356bea6e064edd7ed39713b47e46354df06ecf69",
+        "date": "2026-12-23"
       },
       "release": {
         "tag": "v1.0.0",
@@ -335,7 +335,7 @@
       ],
       "results": []
     },
-    "minecraft-on-apple-silicon": {
+    "silicon-shader": {
       "repo": "fortunexbt/minecraft-apple-silicon-framework",
       "licence": "MIT",
       "commit": {
