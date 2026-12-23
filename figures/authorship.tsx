@@ -27,9 +27,9 @@ export function Papers({ narrow }: Shape) {
   const h = y(3) + 48
   const ruler = scale(5, 200, narrow ? 24 : 110, narrow ? 334 : 730)
   // The numbered slips go in whichever lane has the most room, so that every number can be read.
-  const [step, tall, wide] = narrow ? [17, 15, 24] : [20, 18, 28]
+  const [step, tall, wide] = [17, 15, 24]
   const lanes = new Map<number, number>()
-  const ends = Array<number>(narrow ? 5 : 3).fill(-99)
+  const ends = Array<number>(narrow ? 5 : 4).fill(-99)
   for (const i of papers.flatMap((p, i) => (p.author === 'disputed' ? [i] : [])).sort((a, b) => lean[a]! - lean[b]!)) {
     const at = x(lean[i]!)
     const free = ends.findIndex((e) => at - e > wide + 2)
