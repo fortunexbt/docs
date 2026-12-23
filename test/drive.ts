@@ -57,7 +57,7 @@ async function wake(page: Page) {
 }
 if (folder) mkdirSync(folder, { recursive: true })
 const photo = async (page: Page, name: string, fullPage = false) => {
-  if (folder) await page.screenshot({ path: `${folder}/${name}-${engine}-${size}.png`, fullPage })
+  if (folder) await page.screenshot({ path: `${folder}/${name}-${engine}-${size}.jpg`, type: 'jpeg', quality: 80, fullPage })
 }
 
 try {
