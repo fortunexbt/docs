@@ -233,7 +233,6 @@ export function receive(screen: Screen, bytes: string): Screen {
   let at = 0
   let ink = 0
   let paper = 0
-  // biome-ignore lint/suspicious/noControlCharactersInRegex: escape codes are the subject here
   for (const [token, body, kind] of bytes.matchAll(/\x1b\[([\d;]*)([Hm])|[\s\S]/g)) {
     if (kind === 'H') {
       const [r, c] = body!.split(';').map(Number)

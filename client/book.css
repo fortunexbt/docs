@@ -1,0 +1,1411 @@
+/*
+ * One ink, one red, and paper that changes colour by part, like the sections of a flight manual.
+ * Red marks the things a reader can move. Nothing else may use --live.
+ */
+@font-face {
+  font-family: Piazzolla;
+  src: url(/fonts/piazzolla.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Piazzolla;
+  src: url(/fonts/piazzolla-italic.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: B612;
+  src: url(/fonts/b612.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: B612;
+  src: url(/fonts/b612-bold.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "B612 Mono";
+  src: url(/fonts/b612-mono.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "STIX Two Math";
+  src: url(/fonts/stix-math.woff2) format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --navy: #1a1c5e;
+  --ground: #14153a;
+  --live: #dd2a17;
+  --on-live: #fff;
+  --gutter: 40px;
+  --serif: Piazzolla, Georgia, serif;
+  --sans: B612, Verdana, sans-serif;
+  --mono: "B612 Mono", ui-monospace, monospace;
+}
+:root,
+.p1,
+.p2,
+.p3,
+.p4 {
+  --stock: #fbfbfd;
+  --paper: var(--stock);
+  --ink: var(--navy);
+  color: var(--ink);
+}
+.p1,
+:root[data-part="1"] {
+  --stock: #f7c8d0;
+}
+.p2,
+:root[data-part="2"] {
+  --stock: #f5df70;
+}
+.p3,
+:root[data-part="3"] {
+  --stock: #bcdcf0;
+}
+.p4,
+:root[data-part="4"] {
+  --stock: #d9cef2;
+}
+
+/* In the dark the paper colour becomes the ink. The two blocks are the same: one for the system, one for the button. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --live: #ff6a4d;
+    --on-live: var(--ground);
+  }
+  :root:not([data-theme="light"]),
+  :root:not([data-theme="light"]) :is(.p1, .p2, .p3, .p4) {
+    --paper: var(--ground);
+    --ink: color-mix(in oklab, #fff 28%, var(--stock));
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --live: #ff6a4d;
+  --on-live: var(--ground);
+}
+:root[data-theme="dark"],
+:root[data-theme="dark"] :is(.p1, .p2, .p3, .p4) {
+  --paper: var(--ground);
+  --ink: color-mix(in oklab, #fff 28%, var(--stock));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--paper);
+  font: 400 19px / 1.55 var(--serif);
+  font-optical-sizing: auto;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 80px;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.defs {
+  position: absolute;
+}
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 9;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 16px;
+}
+.skip:focus {
+  top: 8px;
+}
+
+/* Frame of the page */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 14px calc(var(--gutter) + 56px) 14px var(--gutter);
+  font: 400 15px / 1 var(--sans);
+}
+.bar a,
+.bar button {
+  padding: 14px 0;
+  text-decoration: none;
+}
+.bar a:hover,
+.bar button:hover {
+  text-decoration: underline;
+}
+.bar .home {
+  font-weight: 700;
+  margin-right: auto;
+}
+main {
+  padding: 0 calc(var(--gutter) + 56px) 0 var(--gutter);
+  max-width: 1360px;
+}
+
+/* The thumb index */
+.edge {
+  position: fixed;
+  right: 0;
+  top: 64px;
+  bottom: 24px;
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  z-index: 3;
+  font: 700 15px / 1 var(--sans);
+}
+.edge a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--paper);
+  border: 1.6px solid var(--ink);
+  border-right: 0;
+  margin-top: -1.6px;
+  text-decoration: none;
+  width: 38px;
+  align-self: flex-end;
+  border-radius: 7px 0 0 7px;
+  transition: width 0.12s;
+}
+.edge a span:last-child {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  translate: 0 -50%;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 14px;
+  margin-right: 6px;
+  opacity: 0;
+  pointer-events: none;
+  font-weight: 400;
+}
+.edge a:hover,
+.edge a:focus-visible {
+  width: 48px;
+}
+.edge a:hover span:last-child,
+.edge a:focus-visible span:last-child {
+  opacity: 1;
+}
+.edge a[aria-current] {
+  width: 48px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* A chapter opens with the margin on the left and the drawing on the right */
+.chapter .open {
+  display: grid;
+  grid-template-columns: minmax(300px, 400px) minmax(0, 760px);
+  column-gap: 60px;
+  align-items: start;
+  padding-top: 14px;
+}
+.chapter .open figure {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.chapter .open > .island {
+  grid-column: 1;
+}
+.where {
+  font: 400 14px / 1.3 var(--sans);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.where .no {
+  font: 700 34px / 1 var(--sans);
+}
+h1 {
+  font: 700 42px / 1.08 var(--sans);
+  letter-spacing: -0.02em;
+  margin: 14px 0 16px;
+  text-wrap: balance;
+}
+.lede {
+  font-size: 20px;
+  line-height: 1.42;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+.head {
+  margin-bottom: 34px;
+}
+
+/* Running text sits under the drawing. Notes go back out into the margin. */
+.chapter .text {
+  margin: 64px 0 0 460px;
+  max-width: 660px;
+}
+.text > p,
+.text > ul,
+.text > ol {
+  margin-bottom: 1.05em;
+  hanging-punctuation: first;
+  text-wrap: pretty;
+}
+.text > ul:not([class]) > li,
+.text > ol:not([class]) > li {
+  padding-left: 1.3em;
+  text-indent: -1.3em;
+  margin-bottom: 0.4em;
+}
+.text > ul:not([class]) > li::before {
+  content: "–";
+  display: inline-block;
+  width: 1.3em;
+  text-indent: 0;
+}
+.text > ol:not([class]) {
+  counter-reset: n;
+}
+.text > ol:not([class]) > li::before {
+  counter-increment: n;
+  content: counter(n) ".";
+  display: inline-block;
+  width: 1.3em;
+  text-indent: 0;
+}
+h2 {
+  font: 700 25px / 1.2 var(--sans);
+  letter-spacing: -0.01em;
+  margin: 2.1em 0 0.6em;
+  text-wrap: balance;
+}
+h3 {
+  font: 700 19px / 1.3 var(--sans);
+  margin: 1.7em 0 0.5em;
+}
+h2 a,
+h3 a {
+  text-decoration: none;
+}
+.text figure {
+  margin: 44px 0 48px;
+  width: 760px;
+  max-width: calc(100vw - 460px - var(--gutter) * 2 - 56px);
+}
+figcaption {
+  font: 400 14px / 1.5 var(--sans);
+  margin-top: 14px;
+  max-width: 46em;
+}
+figcaption a:first-child {
+  font-weight: 700;
+  text-decoration: none;
+}
+figcaption p {
+  display: inline;
+}
+.note {
+  float: left;
+  clear: left;
+  width: 330px;
+  margin: 0.3em 0 1.4em -460px;
+  font: 400 14px / 1.55 var(--sans);
+}
+.note p + p {
+  margin-top: 0.7em;
+}
+.equation {
+  margin: 1.4em 0 1.5em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+math {
+  font-family: "STIX Two Math", math;
+  font-size: 1.12em;
+}
+.equation math {
+  font-size: 1.28em;
+}
+.computed {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+pre {
+  font: 400 13.5px / 1.62 var(--mono);
+  margin: 1.4em 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  background: color-mix(in oklab, var(--ink) 8%, var(--paper)) !important;
+  border-left: 3px solid var(--ink);
+  tab-size: 2;
+}
+code {
+  font: 0.86em / 1 var(--mono);
+}
+pre code {
+  font: inherit;
+}
+.source pre {
+  margin-bottom: 8px;
+}
+.source p {
+  font: 400 13px / 1.4 var(--sans);
+  margin-bottom: 1.8em;
+}
+.shiki {
+  --c-foreground: var(--ink);
+  --c-background: transparent;
+  --c-token-constant: var(--ink);
+  --c-token-string: var(--ink);
+  --c-token-comment: color-mix(in oklab, var(--ink) 72%, var(--paper));
+  --c-token-keyword: var(--ink);
+  --c-token-parameter: var(--ink);
+  --c-token-function: var(--ink);
+  --c-token-string-expression: var(--ink);
+  --c-token-punctuation: color-mix(in oklab, var(--ink) 78%, var(--paper));
+  --c-token-link: var(--ink);
+}
+.shiki [style*="keyword"] {
+  font-weight: 700;
+}
+.shiki [style*="function"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+table {
+  border-collapse: collapse;
+  font: 400 14.5px / 1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.scroll {
+  overflow-x: auto;
+  margin: 1.4em 0;
+}
+th,
+td {
+  text-align: right;
+  padding: 8px 0 8px 26px;
+  border-bottom: 1px solid color-mix(in oklab, var(--ink) 40%, var(--paper));
+}
+th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+thead th {
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+/* A claim: its sentence, and the ruler that shows where it is true */
+.claim > p {
+  font: 620 24px / 1.32 var(--serif);
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+.text > .island[data-claim] {
+  margin: 38px 0 40px;
+  max-width: 700px;
+}
+.grab {
+  color: var(--live);
+  font-weight: 800;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 0.16em;
+  border-radius: 3px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.grab:focus-visible {
+  outline-color: var(--live);
+}
+.claim s {
+  text-decoration-thickness: 2px;
+  opacity: 0.62;
+}
+.claim em {
+  font-style: italic;
+}
+.ruler {
+  margin-top: 18px;
+  max-width: 700px;
+}
+.track {
+  position: relative;
+  height: 44px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.track i {
+  position: absolute;
+  top: 15px;
+  height: 14px;
+  border: 1.6px solid var(--ink);
+  margin-left: -0.8px;
+}
+.track .yes {
+  background: var(--ink);
+}
+.track .no {
+  background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--ink) 42%, transparent) 4px 5px);
+}
+.handle {
+  position: absolute;
+  top: 9px;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border-radius: 50%;
+  background: var(--live);
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 1.6px var(--live);
+}
+.handle::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+.handle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 9px;
+  translate: -50% -50%;
+  border: solid var(--on-live);
+  border-width: 0 1.6px;
+}
+.ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font: 400 13.5px / 1.35 var(--sans);
+  margin-top: 2px;
+}
+.ends output {
+  font-weight: 700;
+  text-align: center;
+}
+.after {
+  display: flex;
+  gap: 22px;
+  min-height: 40px;
+  font: 400 14px / 1 var(--sans);
+}
+.after button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 13px 0;
+}
+
+/* Drawings */
+.plate {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font: 400 13.5px / 1 var(--sans);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.figure .n {
+  display: none;
+}
+.plate text {
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.plate text.s {
+  font-size: 12.5px;
+}
+.plate text.b {
+  font-weight: 700;
+}
+.plate text.h {
+  font-size: 26px;
+  font-weight: 700;
+}
+.plate text.m {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+.plate text.rev {
+  fill: var(--paper);
+}
+.plate text.u {
+  text-decoration: underline;
+}
+.off text {
+  opacity: 0.45;
+}
+.solid > *,
+.solid2 {
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.top {
+  fill: color-mix(in oklab, #fff 40%, var(--paper));
+}
+.side {
+  fill: color-mix(in oklab, var(--ink) 18%, var(--paper));
+}
+.solid > .shade {
+  fill: url(#hatch);
+  stroke: none;
+}
+.hatch {
+  stroke: var(--ink);
+  stroke-width: 1.1;
+  opacity: 0.55;
+}
+.hatched {
+  fill: url(#hatch);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.t0,
+.f0,
+.solid2 {
+  fill: color-mix(in oklab, #fff 22%, var(--paper));
+}
+.t1,
+.f1 {
+  fill: color-mix(in oklab, var(--ink) 16%, var(--paper));
+}
+.t2,
+.f2 {
+  fill: color-mix(in oklab, var(--ink) 34%, var(--paper));
+}
+.t3,
+.f3 {
+  fill: var(--ink);
+}
+.hair {
+  stroke: color-mix(in oklab, var(--ink) 35%, var(--paper));
+  stroke-width: 1;
+}
+.wash {
+  fill: color-mix(in oklab, var(--ink) 9%, transparent);
+}
+.ghost {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.6;
+}
+.frame {
+  fill: color-mix(in oklab, #fff 22%, var(--paper));
+  stroke: var(--ink);
+  stroke-width: 1.7;
+}
+.line,
+.thin,
+.heavy,
+.thick,
+.rail,
+.held,
+.trace,
+.dots,
+.braille {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linejoin: round;
+}
+.line {
+  stroke-width: 1.7;
+}
+.thin {
+  stroke-width: 0.9;
+  opacity: 0.6;
+}
+.heavy {
+  stroke-width: 3;
+}
+.thick {
+  stroke-width: 5;
+}
+.soft {
+  opacity: 0.35;
+}
+.dash {
+  stroke-dasharray: 6 5;
+}
+.trace {
+  stroke-width: 1;
+}
+.dots {
+  stroke-width: 4.6;
+  stroke-linecap: round;
+}
+.dots.faint {
+  opacity: 0.22;
+}
+.spot {
+  fill: var(--ink);
+}
+.ring {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.7;
+}
+.look {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.7;
+}
+.mean {
+  fill: var(--ink);
+}
+.reach {
+  fill: transparent;
+}
+.grip {
+  fill: var(--live);
+  stroke: var(--paper);
+  stroke-width: 2.6;
+  paint-order: stroke;
+}
+.notch {
+  stroke: var(--on-live);
+  stroke-width: 1.7;
+  fill: none;
+}
+.knob {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.knob.x {
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.knob.y {
+  cursor: ns-resize;
+}
+.knob:active {
+  cursor: grabbing;
+}
+.knob:focus-visible .grip,
+.lever:focus-visible .grip,
+.dot:focus-visible circle:nth-child(2) {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.pickable,
+.dot {
+  cursor: pointer;
+  outline: none;
+}
+.pickable:focus-visible {
+  outline: 2px solid var(--ink);
+}
+.link rect {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.4;
+}
+.snapped rect {
+  stroke-dasharray: 26 7;
+}
+.rail {
+  stroke-width: 6;
+}
+.held {
+  stroke-width: 2;
+  stroke-dasharray: 2 4;
+}
+.blade {
+  fill: var(--ink);
+  transition: transform 0.2s;
+}
+.train {
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.hurt {
+  animation: shake 0.4s;
+}
+.lever {
+  cursor: pointer;
+  outline: none;
+}
+.shaft {
+  stroke: var(--ink);
+  stroke-width: 6;
+}
+.swing {
+  transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.pulled .swing {
+  transform: rotate(24deg);
+}
+.stuck .grip {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.7;
+}
+.refused .swing {
+  animation: knock 0.25s;
+}
+@keyframes knock {
+  30% {
+    transform: rotate(5deg);
+  }
+  60% {
+    transform: rotate(-2deg);
+  }
+}
+.pulled.refused .swing {
+  animation-name: knock2;
+}
+@keyframes knock2 {
+  30% {
+    transform: rotate(19deg);
+  }
+  60% {
+    transform: rotate(26deg);
+  }
+}
+@keyframes shake {
+  20% {
+    translate: -5px 2px;
+  }
+  50% {
+    translate: 5px -2px;
+  }
+  80% {
+    translate: -2px 1px;
+  }
+}
+.slip {
+  transition: transform 0.18s;
+}
+.slip rect {
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.ship {
+  fill: var(--ink);
+}
+.ship.open {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.7;
+}
+.braille {
+  stroke-linecap: round;
+}
+.ascii text {
+  font-family: var(--mono);
+  font-size: inherit;
+  white-space: pre;
+}
+.shadeof {
+  fill: color-mix(in oklab, var(--ink) var(--v), var(--paper));
+}
+.turner {
+  fill: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none;
+}
+.turner:active {
+  cursor: grabbing;
+}
+.turner:focus-visible {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.dot .hole {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.7;
+}
+
+.readout {
+  font: 400 15px / 1.45 var(--sans);
+  margin-top: 12px;
+  min-height: 2.9em;
+}
+.readout span {
+  display: block;
+}
+.controls,
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+  margin-top: 10px;
+}
+.pick legend {
+  font: 700 14px / 1.3 var(--sans);
+  padding: 0;
+  margin-bottom: 8px;
+}
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 36px;
+}
+.controls button,
+.pick button {
+  font: 400 14px / 1.2 var(--sans);
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1.7px solid var(--ink);
+  border-radius: 6px;
+  background: color-mix(in oklab, #fff 22%, var(--paper));
+}
+.controls button:active,
+.pick button:active {
+  translate: 0 1px;
+}
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pick [aria-pressed="true"] {
+  background: var(--live);
+  border-color: var(--live);
+  color: var(--on-live);
+}
+.pad {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  background: var(--live);
+  color: var(--on-live);
+  font: 700 19px / 1.2 var(--sans);
+  border-radius: 12px;
+  touch-action: manipulation;
+  padding: 0 16px;
+}
+.pad:active {
+  translate: 0 2px;
+}
+
+/* The cover */
+.front main {
+  max-width: none;
+  padding: 0;
+}
+.cover {
+  padding: 26px calc(var(--gutter) + 72px) 40px var(--gutter);
+}
+.big.claim > p {
+  font-size: clamp(38px, 4.7vw, 68px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-weight: 720;
+  max-width: 19.5em;
+}
+.big .ruler {
+  max-width: none;
+  margin-top: 26px;
+}
+.big .ends {
+  font-size: 15px;
+}
+.big .after {
+  min-height: 0;
+  position: absolute;
+}
+.cover .figure {
+  margin-top: 6px;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 44px;
+  max-width: 1180px;
+}
+.band {
+  background: var(--paper);
+  padding: 56px calc(var(--gutter) + 72px) 64px var(--gutter);
+}
+.band > h2 {
+  font-size: 34px;
+  margin: 0 0 34px;
+}
+.band ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 48px 56px;
+  max-width: 1240px;
+}
+.band h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+.band h3 .no {
+  display: inline-block;
+  min-width: 1.7em;
+}
+.band .claim > p {
+  font-size: 22px;
+}
+#contents {
+  scroll-margin-top: 0;
+}
+
+/* Reference pages */
+.plain {
+  padding-top: 20px;
+}
+.plain h1 {
+  font-size: 52px;
+}
+.ref {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 660px);
+  gap: 60px;
+  margin-top: 44px;
+}
+.ref dl {
+  font: 400 14.5px / 1.45 var(--sans);
+}
+.ref dl div {
+  border-top: 1.7px solid var(--ink);
+  padding: 11px 0 13px;
+}
+.ref dt {
+  font-weight: 700;
+}
+.ref dd {
+  margin: 0;
+}
+.ref .text h2:first-child {
+  margin-top: 0;
+}
+.reference > body .plain + .text {
+  max-width: 700px;
+  margin-top: 40px;
+}
+.index {
+  display: grid;
+  gap: 20px;
+}
+.index h2 {
+  font-size: 30px;
+}
+.index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px 48px;
+}
+.index h3 {
+  margin: 0 0 4px;
+}
+.index li p {
+  font-size: 17px;
+  line-height: 1.45;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.tabs a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--paper);
+  border: 1.6px solid var(--ink);
+  border-radius: 7px 0 0 7px;
+  font: 700 15px / 1 var(--sans);
+  text-decoration: none;
+}
+.every li {
+  margin-bottom: 1.1em;
+}
+.every span {
+  font: 400 13.5px / 1.4 var(--sans);
+  display: block;
+}
+
+.turn {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  margin: 90px calc(var(--gutter) + 56px) 0 var(--gutter);
+  font: 700 21px / 1.25 var(--sans);
+}
+.turn a {
+  text-decoration: none;
+  padding: 16px 0;
+  border-top: 3px solid var(--ink);
+  flex: 1;
+  max-width: 420px;
+  display: flex;
+  gap: 14px;
+}
+.turn a:hover {
+  text-decoration: underline;
+}
+.turn [rel="next"] {
+  margin-left: auto;
+}
+footer {
+  padding: 70px calc(var(--gutter) + 72px) 40px var(--gutter);
+  font: 400 14px / 1.5 var(--sans);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 40px;
+}
+.front footer {
+  padding-top: 40px;
+}
+
+.search {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  width: min(680px, calc(100vw - 32px));
+  margin-top: 10vh;
+  padding: 18px;
+  border-radius: 10px;
+}
+.search::backdrop {
+  background: color-mix(in oklab, var(--ink) 55%, transparent);
+}
+.search form {
+  display: flex;
+  gap: 14px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  font: 400 19px / 1 var(--sans);
+  padding: 12px 14px;
+  border: 1.7px solid var(--ink);
+  border-radius: 6px;
+  background: color-mix(in oklab, #fff 30%, var(--paper));
+  color: var(--ink);
+}
+.search button {
+  font: 400 15px / 1 var(--sans);
+  padding: 0 6px;
+}
+.search ol {
+  max-height: 60vh;
+  overflow: auto;
+}
+.search ol:not(:empty) {
+  margin-top: 14px;
+}
+.search li a {
+  display: block;
+  padding: 10px 8px;
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.search li a:hover,
+.search li a:focus {
+  background: color-mix(in oklab, var(--ink) 12%, var(--paper));
+}
+.search b {
+  display: block;
+  font: 700 15px / 1.4 var(--sans);
+}
+
+@media (max-width: 1239px) {
+  .chapter .open {
+    grid-template-columns: minmax(0, 760px);
+  }
+  .chapter .open figure,
+  .chapter .open > .island {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .chapter .open figure {
+    margin-bottom: 30px;
+  }
+  .chapter .text {
+    margin-left: 0;
+  }
+  .text figure {
+    max-width: 100%;
+  }
+  .note {
+    float: none;
+    width: auto;
+    margin: 0 0 1.4em;
+    padding-left: 18px;
+    border-left: 3px solid var(--ink);
+  }
+  .ref {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 779px) {
+  :root {
+    --gutter: 16px;
+  }
+  html {
+    font-size: 18px;
+  }
+  .figure .w {
+    display: none;
+  }
+  .figure .n {
+    display: block;
+  }
+  .bar {
+    padding: 6px var(--gutter);
+    padding-top: max(6px, env(safe-area-inset-top));
+    gap: 18px;
+  }
+  main {
+    padding: 0 var(--gutter);
+  }
+  h1 {
+    font-size: 33px;
+    margin: 8px 0 12px;
+  }
+  .where .no {
+    font-size: 26px;
+  }
+  .head {
+    margin-bottom: 22px;
+  }
+  .claim > p,
+  .band .claim > p {
+    font-size: 22px;
+  }
+  .chapter .text {
+    margin-top: 40px;
+  }
+  pre {
+    margin-inline: calc(var(--gutter) * -1);
+    font-size: 12.5px;
+    padding: 16px;
+  }
+  .ref {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .plain h1 {
+    font-size: 40px;
+  }
+  .edge {
+    position: sticky;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    flex-direction: row;
+    background: var(--paper);
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: env(safe-area-inset-bottom);
+    order: 9;
+    border-top: 1.7px solid var(--ink);
+  }
+  .edge a {
+    flex: 0 0 44px;
+    height: 44px;
+    width: 44px;
+    margin: 0;
+    border-width: 0 1.6px 0 0;
+    border-radius: 0;
+  }
+  .edge a:hover,
+  .edge a:focus-visible,
+  .edge a[aria-current] {
+    width: 44px;
+  }
+  .edge a span:last-child {
+    display: none;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  main {
+    order: 1;
+  }
+  .turn {
+    order: 2;
+    margin: 56px var(--gutter) 0;
+    flex-direction: column;
+    font-size: 18px;
+  }
+  .turn a {
+    max-width: none;
+  }
+  footer {
+    order: 3;
+    padding: 44px var(--gutter) 28px;
+  }
+  .cover,
+  .band {
+    padding-inline: var(--gutter);
+  }
+  .cover {
+    padding-top: 10px;
+  }
+  .big.claim > p {
+    font-size: clamp(33px, 9.2vw, 38px);
+    line-height: 1.08;
+  }
+  .big .after {
+    position: static;
+  }
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 26px;
+  }
+  .band {
+    padding-block: 40px;
+  }
+  .band ol {
+    gap: 40px;
+  }
+  .index ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  :root,
+  .p1,
+  .p2,
+  .p3,
+  .p4 {
+    --ink: #000 !important;
+    --paper: #fff !important;
+    --live: #000 !important;
+  }
+  html {
+    font-size: 10.5pt;
+  }
+  .bar,
+  .edge,
+  .turn,
+  footer,
+  .search,
+  .skip,
+  .controls,
+  .pick,
+  .after,
+  .pad {
+    display: none !important;
+  }
+  .chapter .open,
+  .ref {
+    display: block;
+  }
+  .chapter .text {
+    margin: 0;
+    max-width: none;
+  }
+  .note {
+    float: none;
+    width: auto;
+    margin: 0 0 1em;
+    padding-left: 1em;
+    border-left: 2pt solid;
+  }
+  figure,
+  .claim,
+  pre {
+    break-inside: avoid;
+  }
+  .text figure {
+    width: 100%;
+    max-width: 100%;
+  }
+  .band {
+    break-inside: avoid;
+    padding: 1em 0;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

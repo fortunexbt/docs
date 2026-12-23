@@ -15,11 +15,13 @@
     "links": "node scripts/check-links.ts",
     "facts": "node scripts/facts.ts",
     "projects": "node scripts/projects.ts",
-    "check": "npm run lint && npm run types && npm test && npm run build && node scripts/check-site.ts"
+    "check": "npm run lint && npm run types && npm test && npm run claims && npm run build && node scripts/check-site.ts",
+    "claims": "node scripts/check-claims.ts",
+    "mutants": "node scripts/mutants.ts",
+    "drive": "node test/drive.ts"
   },
   "dependencies": {
     "@fontsource-variable/piazzolla": "^5.3.1",
-    "@fontsource-variable/source-serif-4": "^5.3.2",
     "@fontsource/b612": "^5.3.1",
     "@fontsource/b612-mono": "^5.3.1",
     "@fontsource/stix-two-math": "^5.3.1",
@@ -35,6 +37,9 @@
     "@biomejs/biome": "^2.6.12",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^26.6.12",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "acorn": "^8.19.2",
+    "acorn-walk": "^8.3.5",
+    "playwright": "^1.66.1"
   }
 }

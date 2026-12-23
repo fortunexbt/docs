@@ -1,0 +1,179 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/status",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/architecture",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/architecture/boundary-bench",
+      "destination": "/projects/boundarybench",
+      "permanent": true
+    },
+    {
+      "source": "/architecture/minecraft-apple-silicon",
+      "destination": "/projects/minecraft-on-apple-silicon",
+      "permanent": true
+    },
+    {
+      "source": "/architecture/:slug",
+      "destination": "/projects/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/recipes",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/recipes/index",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/recipes/tablebeam-exact-answers",
+      "destination": "/projects/tablebeam#check-it",
+      "permanent": true
+    },
+    {
+      "source": "/recipes/tablebeam-source-trail",
+      "destination": "/projects/tablebeam#check-it",
+      "permanent": true
+    },
+    {
+      "source": "/recipes/boundary-bench-report",
+      "destination": "/projects/boundarybench#check-it",
+      "permanent": true
+    },
+    {
+      "source": "/recipes/mutx-operator-loop",
+      "destination": "/projects/mutx#check-it",
+      "permanent": true
+    },
+    {
+      "source": "/recipes/starfield-seeded-run",
+      "destination": "/projects/terminal-starfield#check-it",
+      "permanent": true
+    },
+    {
+      "source": "/recipes/ckitty-deterministic-frame",
+      "destination": "/projects/ckitty#check-it",
+      "permanent": true
+    },
+    {
+      "source": "/proof/build-and-release",
+      "destination": "/checks",
+      "permanent": true
+    },
+    {
+      "source": "/quickstart",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/development",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/start-here",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/principles",
+      "destination": "/checks",
+      "permanent": true
+    },
+    {
+      "source": "/principles/:path*",
+      "destination": "/checks",
+      "permanent": true
+    },
+    {
+      "source": "/essentials/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-tools/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/:path*",
+      "destination": "/projects/mutx",
+      "permanent": true
+    },
+    {
+      "source": "/labs",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/labs/solar-drift",
+      "destination": "/projects/solar-drift",
+      "permanent": true
+    },
+    {
+      "source": "/labs/loop-courier",
+      "destination": "/projects/loop-courier",
+      "permanent": true
+    },
+    {
+      "source": "/labs/queueglass",
+      "destination": "/projects/queueglass",
+      "permanent": true
+    },
+    {
+      "source": "/labs/:path*",
+      "destination": "/projects",
+      "permanent": true
+    }
+  ]
+}
