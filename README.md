@@ -1,12 +1,12 @@
 # Field Manual
 
-[![The cover: a sentence about waiting, with one number in red, and a queue of boxes at a workbench](docs/cover.png)](https://fortunexbt-docs.vercel.app)
+[![The cover: a sentence about waiting, with one number in red, and a queue of boxes at a workbench](docs/cover.jpg)](https://fortunexbt-docs.vercel.app)
 
 Twelve chapters on the hard ideas inside [my projects](https://fortunexbt.com), taught well enough that you could rebuild them. [Read it here](https://fortunexbt-docs.vercel.app).
 
 Each claim in it is a small program. The page works out the numbers while you read, you can drag whatever the claim rests on, and a bar shows how far you can go before the sentence stops being true. When it does, the words are struck through and the page says what is true instead.
 
-![The same sentence with the number dragged down to 35%. The words that are no longer true are struck out](docs/broken.png)
+![The same sentence with the number dragged down to 35%. The words that are no longer true are struck out](docs/broken.jpg)
 
 A check runs all of the claims before a page is published. It stops if one is false as printed or if nothing could make it false. It also stops when a change to the code has moved a sentence and I haven't read the new version. To find out how good that check is, I [break the code on purpose](https://fortunexbt-docs.vercel.app/checks#does-it-catch-mistakes) and count what it misses.
 
