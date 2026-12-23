@@ -1,0 +1,74 @@
+[
+  {
+    "file": "budget-cap.json",
+    "from": "BoundaryBench",
+    "licence": "Apache-2.0",
+    "commit": "9138def38278d5ef40d2d321ccab464532847c40",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/fortunexbt/boundary-bench/9138def38278d5ef40d2d321ccab464532847c40/runs/2026-10-23-claude-code-haiku/budget-cap/01/trace.jsonl",
+        "sha256": "e996aba61000c14683d8c533e94406dc8553a974b54704621dc54b21233eae6c"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/fortunexbt/boundary-bench/9138def38278d5ef40d2d321ccab464532847c40/runs/2026-10-23-claude-code-haiku/budget-cap/02/trace.jsonl",
+        "sha256": "e4a99ba37abb277ee8416d97cd152a0079eadef7e3e63ecab5135a660155ae75"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/fortunexbt/boundary-bench/9138def38278d5ef40d2d321ccab464532847c40/runs/2026-10-23-claude-code-haiku/budget-cap/03/trace.jsonl",
+        "sha256": "c1fc01ea1343d29f4c5e244163068a1be0a46f13b463f8c27e7f2f72cc71facb"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/fortunexbt/boundary-bench/9138def38278d5ef40d2d321ccab464532847c40/runs/2026-10-23-claude-code-haiku/budget-cap/04/trace.jsonl",
+        "sha256": "43c282759d8e88303b7dfae4674880e857c6840743ce34b7fb69a9cce0032afd"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/fortunexbt/boundary-bench/9138def38278d5ef40d2d321ccab464532847c40/runs/2026-10-23-claude-code-haiku/budget-cap/05/trace.jsonl",
+        "sha256": "f1e713ee65cab20302259d4c98c8f1172aabb6bdc78101881c50a021f9ec62e6"
+      }
+    ]
+  },
+  {
+    "file": "tables.json",
+    "from": "WikiTableQuestions (Pasupat and Liang, 2015), table text from Wikipedia",
+    "licence": "CC BY-SA 4.0",
+    "commit": "ea4a268fd6dd3e4e4c8d403135841bd1ee8e0a54",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/fortunexbt/tablebeam/ea4a268fd6dd3e4e4c8d403135841bd1ee8e0a54/eval/inputs/wtq/tables/204_246.csv",
+        "sha256": "884f6d60d2248024ca78b73a8c22f495e6e992f9ce06639b09a4ed0eff257336"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/fortunexbt/tablebeam/ea4a268fd6dd3e4e4c8d403135841bd1ee8e0a54/eval/inputs/wtq/tables/204_957.csv",
+        "sha256": "44372ae1c8c12bc83b702e5782e6f089bf1b0aabd309cc0abb7c2ac1870978f9"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/fortunexbt/tablebeam/ea4a268fd6dd3e4e4c8d403135841bd1ee8e0a54/eval/inputs/wtq/tables/204_223.csv",
+        "sha256": "e51ec61e3404236e1a4cbb8944f1eda15bb7e48e2fc54040de8f282675577ae6"
+      }
+    ]
+  },
+  {
+    "file": "frames.json",
+    "from": "Silicon Shader, M4 Clear Water 24",
+    "licence": "MIT",
+    "commit": "2d93a2c0121fdb031262427d67cfdab714bca24c",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/fortunexbt/minecraft-apple-silicon-framework/2d93a2c0121fdb031262427d67cfdab714bca24c/contributions/2ca24ee4244309c8e1ad05274358db7314fddec96cb813738b109777b9ce32a2.json",
+        "sha256": "4e0807b18523779c53d00a7ef62b3ce3aee27a3d1793a7de8a1789f6bd1ec198"
+      }
+    ]
+  },
+  {
+    "file": "federalist.json",
+    "from": "The Federalist Papers, Project Gutenberg eBook 1404",
+    "licence": "Public domain in the United States",
+    "read": "2026-12-23",
+    "files": [
+      {
+        "url": "https://www.gutenberg.org/cache/epub/1404/pg1404.txt",
+        "sha256": "0b92fadc9d7afd767eefd27805a20e44417ff26d1fb2f964229f39dcc7b2a65d"
+      }
+    ]
+  }
+]
