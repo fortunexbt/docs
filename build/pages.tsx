@@ -37,12 +37,12 @@ export const chapters: Chapter[] = readdirSync(new URL('book/chapters', root))
 
 const { read: factsRead, projects: facts } = JSON.parse(read('data/facts.json')) as { read: string; projects: Record<string, Facts> }
 
-type Tally = { engine: string; made: number; words: number; claims: number; tests: number }
+type Tally = { engine: string; made: number; words: number; claims: number; tests: number; neither: number }
 const mutants = () => {
   const { engines, total } = JSON.parse(read('data/mutants.json')) as { engines: Tally[]; total: Tally }
-  const row = (t: Tally, name: string) => `<tr><th scope="row">${name}</th><td>${t.made}</td><td>${t.words}</td><td>${t.claims}</td><td>${t.tests}</td></tr>`
+  const row = (t: Tally, name: string) => `<tr><th scope="row">${name}</th><td>${t.made}</td><td>${t.words}</td><td>${t.claims}</td><td>${t.tests}</td><td>${t.neither}</td></tr>`
   const share = (n: number) => `${Math.round((100 * n) / total.made)}%`
-  return `<p>Out of ${total.made} changes, the claims noticed ${total.claims}, which is ${share(total.claims)}. In ${total.words} of those a sentence became false, became impossible to break, or could no longer be worked out. In the rest the words survived and a printed number or a breaking point moved. The ordinary tests noticed ${total.tests}, or ${share(total.tests)}.</p><div class="scroll"><table><thead><tr><th scope="col">Engine</th><th scope="col">Changes</th><th scope="col">Words broke</th><th scope="col">Claims noticed</th><th scope="col">Tests noticed</th></tr></thead><tbody>${engines.map((t) => row(t, t.engine)).join('')}${row(total, 'All')}</tbody></table></div>`
+  return `<p>Out of ${total.made} changes, the claims noticed ${total.claims}, which is ${share(total.claims)}. In ${total.words} of those a sentence became false, became impossible to break, or could no longer be worked out. In the rest the words survived and a printed number or a breaking point moved. The ordinary tests noticed ${total.tests}, or ${share(total.tests)}. The claims caught ${total.made - total.neither - total.tests} that the tests let through, and ${total.neither} got past both.</p><div class="scroll"><table><thead><tr><th scope="col">Engine</th><th scope="col">Changes</th><th scope="col">Words broke</th><th scope="col">Claims noticed</th><th scope="col">Tests noticed</th><th scope="col">Neither</th></tr></thead><tbody>${engines.map((t) => row(t, t.engine)).join('')}${row(total, 'All')}</tbody></table></div>`
 }
 
 export type Assets = { css: string; js: string }

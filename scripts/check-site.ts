@@ -57,6 +57,8 @@ for (const [page, html] of pages) {
   }
 }
 
+for (const f of ['card.png', 'favicon.svg', 'search.json', 'sitemap.xml']) if (!existsSync(`${root}dist/${f}`)) problems.push(`${f} is missing from the site`)
+
 /* Every address the manual has ever had still leads somewhere. */
 const { redirects } = JSON.parse(read('vercel.json')) as { redirects: { source: string; destination: string }[] }
 const follow = (url: string) => {

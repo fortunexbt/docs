@@ -68,6 +68,13 @@ export async function site(): Promise<number> {
     'stix-math': '@fontsource/stix-two-math/files/stix-two-math-latin-400-normal.woff2',
   }
   for (const [name, path] of Object.entries(fonts)) cpSync(`${root}node_modules/${path}`, `${out}/fonts/${name}.woff2`)
+  for (const [name, dir] of [
+    ['piazzolla', '@fontsource-variable/piazzolla'],
+    ['b612', '@fontsource/b612'],
+    ['b612-mono', '@fontsource/b612-mono'],
+    ['stix-math', '@fontsource/stix-two-math'],
+  ])
+    cpSync(`${root}node_modules/${dir}/LICENSE`, `${out}/fonts/${name}-licence.txt`)
   cpSync(`${root}assets`, out, { recursive: true })
   return all.length
 }

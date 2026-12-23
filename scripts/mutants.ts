@@ -4,10 +4,11 @@
  */
 import { spawn } from 'node:child_process'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { stripTypeScriptTypes } from 'node:module'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { type Node, parse } from 'acorn'
 import { full } from 'acorn-walk'
-import { build, type Plugin, transform } from 'esbuild'
+import { build, type Plugin } from 'esbuild'
 import { rng } from '../engines/rng.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -100,7 +101,8 @@ const all: Mutant[] = []
 const jobs: (() => Promise<void>)[] = []
 for (const [engine, chapter] of Object.entries(pairs)) {
   const source = readFileSync(`${root}engines/${engine}.ts`, 'utf8')
-  const { code: js } = await transform(source, { loader: 'ts', target: 'esnext' })
+  // Node blanks the types out and leaves everything else where it was, so lines and columns still match.
+  const js = stripTypeScriptTypes(source)
   const lines = source.split('\n')
   const runner = `${cache}/${engine}-runner.ts`
   writeFileSync(runner, `import ${JSON.stringify(`${root}claims/${chapter}.ts`)}\nimport { judge } from ${JSON.stringify(`${root}scripts/judge.ts`)}\nprocess.exit(judge())\n`)
@@ -121,9 +123,8 @@ for (const [engine, chapter] of Object.entries(pairs)) {
       const [a, b] = [`${cache}/${engine}-${i}-claims.mjs`, `${cache}/${engine}-${i}-tests.mjs`]
       await Promise.all([bundle(runner, engine, code, a), bundle(test, engine, code, b)])
       const [claims, tests] = await Promise.all([go(a), go(b)])
-      const text = js.slice(js.lastIndexOf('\n', e.from) + 1, js.indexOf('\n', e.from)).trim()
-      const squeeze = (s: string) => s.replace(/[\s;()]/g, '')
-      const line = text.length > 3 ? lines.findIndex((l) => squeeze(l).includes(squeeze(text))) + 1 : 0
+      const line = source.slice(0, e.from).split('\n').length
+      const text = lines[line - 1]!.trim()
       all.push({ engine, line, code: text.slice(0, 160), what: e.what, words: claims !== 0 && claims !== 2, claims: claims !== 0, tests: tests !== 0 })
       rmSync(a)
       rmSync(b)
