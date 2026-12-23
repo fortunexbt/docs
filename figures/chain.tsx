@@ -16,7 +16,7 @@ export function Journal({ narrow }: Shape) {
   const fault = verify(found)
   const kept = extendsHead(found, slip)
   const w = narrow ? 358 : 760
-  const [cols, bw, bh, px, py] = narrow ? [2, 146, 96, 172, 132] : [3, 214, 92, 250, 132]
+  const [cols, bw, bh, px, py] = narrow ? [2, 146, 108, 172, 144] : [3, 214, 108, 250, 146]
   const spot = (i: number): [number, number] => {
     const r = Math.floor(i / cols)
     const c = r % 2 ? cols - 1 - (i % cols) : i % cols
@@ -71,10 +71,10 @@ export function Journal({ narrow }: Shape) {
         })}
         {forger !== 2 && (
           <g>
-            <path class="line" d={`M${n(track(chain.amount.min))} ${spot(2)[1] + 60}H${n(track(chain.amount.max))}`} />
+            <path class="line" d={`M${n(track(chain.amount.min))} ${spot(2)[1] + 64}H${n(track(chain.amount.max))}`} />
             <Knob
               p={chain.amount}
-              to={(v) => [track(v), spot(2)[1] + 60]}
+              to={(v) => [track(v), spot(2)[1] + 64]}
               from={(x) => chain.amount.min + ((x - track(chain.amount.min)) / (track(chain.amount.max) - track(chain.amount.min))) * (chain.amount.max - chain.amount.min)}
             />
           </g>

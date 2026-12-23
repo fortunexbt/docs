@@ -13,13 +13,14 @@ export function Replay({ narrow }: Shape) {
   const [at, setAt] = useState(74)
   const ref = useFrames((dt) => setAt((v) => (v + dt * 12 > last ? 0 : v + dt * 12)))
   const i = Math.floor(at)
+  const j = Math.floor(at * 4)
   const w = narrow ? 358 : 760
   const h = narrow ? 210 : 400
   const x = scale(-1.22, 1.22, 6, w - 6)
   const y = scale(-0.64, 0.64, h - 6, 6)
-  const tail = (f: typeof a) => path(f.points.slice(0, i + 1).map((p) => [x(p.x), y(p.y)] as const))
+  const tail = (f: typeof a) => path(f.trail.slice(0, j + 1).map((p) => [x(p.x), y(p.y)] as const))
   const ship = (f: typeof a) => {
-    const [p, q] = [f.points[i]!, f.points[Math.max(0, i - 1)]!]
+    const [p, q] = [f.trail[j]!, f.trail[Math.max(0, j - 2)]!]
     return `translate(${n(x(p.x))} ${n(y(p.y))}) rotate(${n((Math.atan2(y(p.y) - y(q.y), x(p.x) - x(q.x)) * 180) / Math.PI)})`
   }
   const strip = scale(0, last + 1, 8, w - 8)
@@ -32,7 +33,7 @@ export function Replay({ narrow }: Shape) {
         {suns.map((s) => (
           <Drum key={s.x} cx={x(s.x)} cy={y(s.y)} r={Math.sqrt(s.mass) * (narrow ? 38 : 78)} d={narrow ? 9 : 18} tone={2} />
         ))}
-        <path class="thin" d={path(a.points.map((p) => [x(p.x), y(p.y)] as const))} />
+        <path class="thin" d={path(a.trail.map((p) => [x(p.x), y(p.y)] as const))} />
         <path class="thick soft" d={tail(a)} />
         <path class="line" d={tail(b)} />
         <path class="ship open" transform={ship(a)} d="M14 0L-10 9L-5 0L-10 -9Z" />

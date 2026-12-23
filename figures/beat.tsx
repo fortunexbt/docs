@@ -94,8 +94,8 @@ export function Freeze({ narrow }: Shape) {
           </g>
         ))}
         <path class="line" d={`M${n(x(from - ahead))} ${y(1) + 46}H${n(x(from))}`} />
-        <T x={x(from) + 8} y={y(1) + 50} cls="s">
-          hands over {ahead} ms ahead
+        <T x={x(from - ahead) - 10} y={y(1) + 76} cls="s">
+          Handed over {ahead} ms ahead
         </T>
         <Knob p={beat.freeze} to={(v) => [x(from + v), 38]} from={(px) => back(px) - from} />
         <Knob p={beat.ahead} to={(v) => [x(from - v), y(1) + 46]} from={(px) => from - back(px)} />

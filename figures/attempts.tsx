@@ -17,13 +17,13 @@ export function Attempts({ narrow }: Shape) {
   const y = scale(-3.6, 4, 262, 14)
   let top = -9
   const steps: [number, number][] = []
-  for (let i = 0; i < 400; i++)
+  for (let i = 0; i < count; i++)
     if (u.seen[i]! > top) {
       if (steps.length) steps.push([x(i + 1), y(top)])
       top = u.seen[i]!
       steps.push([x(i + 1), y(top)])
     }
-  steps.push([x(400), y(top)])
+  steps.push([x(count), y(top)])
   const chosen = u.series[found.index]!
   const [px0, px1, py0, py1] = narrow ? [30, 340, 500, 340] : [540, 744, 262, 60]
   let sum = 0

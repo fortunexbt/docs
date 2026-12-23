@@ -109,6 +109,7 @@ html {
   background: var(--paper);
   font: 400 19px / 1.55 var(--serif);
   font-optical-sizing: auto;
+  word-spacing: 0.035em;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 80px;
@@ -194,11 +195,14 @@ button {
 .bar button:hover {
   text-decoration: underline;
 }
+
 .bar .home {
+  white-space: nowrap;
   font-weight: 700;
   margin-right: auto;
 }
 main {
+  overflow-x: clip;
   padding: 0 calc(var(--gutter) + 56px) 0 var(--gutter);
   max-width: 1360px;
 }
@@ -263,6 +267,7 @@ main {
 .chapter .open {
   display: grid;
   grid-template-columns: minmax(300px, 400px) minmax(0, 760px);
+  grid-template-rows: auto 1fr;
   column-gap: 60px;
   align-items: start;
   padding-top: 14px;
@@ -862,6 +867,18 @@ thead th {
 }
 .braille {
   stroke-linecap: round;
+}
+/* A terminal is dark whatever the page is, so light fur is drawn with light. */
+.screen {
+  --ink: color-mix(in oklab, #fff 28%, var(--stock));
+  --paper: var(--ground);
+}
+.screen .frame {
+  fill: var(--ground);
+  stroke: none;
+}
+.screen .ascii text {
+  fill: var(--ink);
 }
 .ascii text {
   font-family: var(--mono);

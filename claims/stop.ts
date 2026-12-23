@@ -7,6 +7,7 @@ export const stop = {
   gap: param('stop.gap', 'the time between looking and acting', 26, { min: 0, max: 60, step: 2, show: ms }),
   effect: 22,
   press: param('stop.press', 'the moment you press', 332, { min: 0, max: 618, step: 2, show: ms }),
+  again: param('stop.again', 'the moment you press', 352, { min: 0, max: 558, step: 2, show: ms }),
   reset: param('stop.reset', 'the reset', 60, { min: 2, max: 120, step: 2, show: ms }),
   wait: param('stop.wait', 'the wait', 300, { min: 0, max: 400, step: 20, show: ms }),
   grace: param('stop.grace', 'the allowance', 0, { min: 0, max: 1000, step: 25, show: ms }),

@@ -88,7 +88,7 @@ export function Cat({ narrow }: Shape) {
   return (
     <div ref={ref}>
       <Plate w={w} h={h} label={`A cat drawn in ${cols} by ${rowsHigh} characters, turned ${turn} degrees`}>
-        <g transform={`translate(${n(ox)} ${oy})`}>
+        <g class="screen" transform={`translate(${n(ox)} ${oy})`}>
           <rect class="frame" x={-6} y={-6} width={cols * cw + 12} height={high + 12} />
           <Glyphs s={now} mode={mode} cw={cw} />
           <rect
@@ -119,7 +119,7 @@ export function Cat({ narrow }: Shape) {
         </T>
         <rect class="f1" x={bx} y={by - 4} width={bw} height={10} />
         <T x={bx} y={by + 34}>
-          Only the cells that changed
+          Only what changed
         </T>
         <T x={bx + bw} y={by + 34} at="end" cls="b">
           {changed.toLocaleString('en-GB')} bytes

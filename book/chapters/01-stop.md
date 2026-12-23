@@ -3,7 +3,7 @@ title: Stopping a call that is already running
 part: 1
 lede: You press stop. The program looked for a stop a moment ago, saw nothing, and is about to delete a file.
 figure: Call
-caption: One tool call of six steps under four designs. Drag Stop along the call. A circle is a look, a block is something that can't be undone, a dark block got through after the press. Clear is the moment somebody opens the gate again.
+caption: One tool call of six steps under three designs. Drag Stop along the call. A circle is a look and a block is something that can't be undone. Dark blocks got through after the press.
 claim: stop.gap
 projects: switchyard, boundarybench, bollard, mutx
 literals: 
@@ -44,6 +44,10 @@ Switchyard's guard works this way. Its [stop controller](https://github.com/fort
 ## Somebody opens the gate again
 
 The lock leaves one hole. A stop gets cleared at some point, so that new work can start. If the flag goes on and off again while an old call is between looks, the call never sees that it was on. It wakes up, finds the gate open and carries on with work you stopped.
+
+::figure Cleared
+The same call, stopped and then cleared a moment later. The first design asks whether the gate is shut. The second asks whether it has been shut since the call began.
+::
 
 ::claim stop.zombie
 

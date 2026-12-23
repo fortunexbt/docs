@@ -177,6 +177,11 @@ try {
     await small.context().close()
   }
   if (engine === 'chromium' && !phone) {
+    // The picture that links to the manual carry.
+    const card = await visit('/', { viewport: { width: 1200, height: 630 } })
+    await card.waitForTimeout(900)
+    if (folder) await card.screenshot({ path: `${folder}/card.png` })
+    await card.context().close()
     const paper = await visit('/queue')
     await wake(paper)
     if (folder) await paper.pdf({ path: `${folder}/queue.pdf`, format: 'A4', preferCSSPageSize: true })

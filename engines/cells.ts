@@ -31,7 +31,7 @@ export function cat(p: V): number {
   d = blend(d, ball(m, [0.14, -0.95, 0.45], [0.095, 0.065, 0.14]), 0.05)
   d = blend(d, ball(p, [0, 0.5, 0.2], [0.34, 0.29, 0.29]), 0.12)
   d = blend(d, ball(m, [0.085, 0.4, 0.45], [0.105, 0.08, 0.09]), 0.05)
-  d = blend(d, stick(m, [0.2, 0.68, 0.17], [0.255, 0.95, 0.13], 0.115, 0.012), 0.05)
+  d = blend(d, stick(m, [0.19, 0.66, 0.17], [0.27, 0.97, 0.13], 0.15, 0.02), 0.04)
   // The tail curls round from behind to the front paws.
   const tail: V[] = [
     [0.12, -0.9, -0.55],
@@ -77,13 +77,13 @@ export function skin(count: number, seed = 3): Float32Array {
 function coat(p: V): number {
   const x = Math.abs(p[0])
   const face = p[2] > 0.3 && p[1] > 0.2
-  if (face && Math.hypot(x - 0.135, p[1] - 0.545) < 0.06) return 1
-  if (face && Math.hypot(x, p[1] - 0.455) < 0.035) return 0.9
-  if (p[2] > 0.2 && p[1] < 0.42 && p[1] > -0.45 && x < 0.13) return 0
-  if (p[1] < -0.86 && Math.hypot(x, p[2]) > 0.4) return Math.sin(Math.atan2(p[2], p[0]) * 13) > 0.1 ? 0.6 : 0.12
-  if (p[1] > 0.58) return p[2] > 0 && Math.sin(x * 34 + 1.2) > 0.25 ? 0.55 : 0.12
-  if (p[1] > 0.22) return x > 0.22 && Math.sin(p[1] * 38) > 0.4 ? 0.5 : 0.12
-  return Math.sin(p[1] * 21 + Math.cos(p[2] * 5) * 1.1) > 0.35 ? 0.6 : 0.14
+  if (face && Math.hypot(x - 0.15, p[1] - 0.55) < 0.075) return 1
+  if (face && Math.hypot(x, (p[1] - 0.45) * 1.3) < 0.045) return 1
+  if (p[2] > 0.2 && p[1] < 0.46 && p[1] > -0.45 && x < 0.15) return 0
+  if (p[1] < -0.86 && Math.hypot(x, p[2]) > 0.4) return Math.sin(Math.atan2(p[2], p[0]) * 13) > 0.1 ? 0.7 : 0.1
+  if (p[1] > 0.64) return p[2] > 0 && p[1] < 0.8 && Math.sin(x * 30 + 1.6) > 0.3 ? 0.6 : 0.1
+  if (p[1] > 0.22) return 0.1
+  return Math.sin(p[1] * 17 + Math.cos(p[2] * 4) * 1.2) > 0.45 ? 0.7 : 0.1
 }
 
 /** Brightness from 0 to 1 for every dot, or -1 where there is no cat. */
@@ -93,40 +93,54 @@ export type Picture = { width: number; height: number; light: Float32Array }
  * Turns the points, keeps the nearest one in each dot, and lights it. `squash` is how much wider than tall
  * a dot is drawn, so that a cat stays a cat on cells that are twice as tall as they are wide.
  */
-export function draw(points: Float32Array, width: number, height: number, turn: number, squash: number, lamp: V = [-0.5, 0.65, 0.57]): Picture {
+export function draw(points: Float32Array, width: number, height: number, turn: number, squash: number, lamp: V = [-0.38, 0.5, 0.78]): Picture {
   const light = new Float32Array(width * height).fill(-1)
   const depth = new Float32Array(width * height).fill(-Infinity)
   const [c, s] = [Math.cos(turn), Math.sin(turn)]
   const tilt = 0.16
   const [ct, st] = [Math.cos(tilt), Math.sin(tilt)]
   const scale = height / 2.22
-  for (let i = 0; i < points.length; i += 7) {
-    const [px, py, pz, nx, ny, nz] = [points[i]!, points[i + 1]!, points[i + 2]!, points[i + 3]!, points[i + 4]!, points[i + 5]!]
-    const x = px * c + pz * s
+  /** The dot a point falls in and how near it is, or -1 for one that faces away or misses the picture. */
+  let z = 0
+  const place = (i: number): number => {
+    const [px, py, pz] = [points[i]!, points[i + 1]!, points[i + 2]!]
+    if ((points[i + 5]! * c - points[i + 3]! * s) * ct + points[i + 4]! * st < -0.05) return -1
     const z0 = pz * c - px * s
-    const y = py * ct - z0 * st
-    const z = z0 * ct + py * st
-    const mz0 = nz * c - nx * s
-    if (mz0 * ct + ny * st < -0.05) continue
-    const col = Math.floor(width / 2 + (x * scale) / squash)
-    const row = Math.floor(height / 2 - (y + 0.02) * scale)
-    if (col < 0 || row < 0 || col >= width || row >= height) continue
-    const at = row * width + col
-    if (z <= depth[at]!) continue
-    depth[at] = z
-    const mx = nx * c + nz * s
-    const my = ny * ct - mz0 * st
-    const mz = mz0 * ct + ny * st
-    const lit = Math.max(0, mx * lamp[0] + my * lamp[1] + mz * lamp[2])
-    light[at] = Math.min(1, (0.16 + 0.95 * lit) * (1 - 0.8 * points[i + 6]!))
+    z = z0 * ct + py * st
+    const col = Math.floor(width / 2 + ((px * c + pz * s) * scale) / squash)
+    const row = Math.floor(height / 2 - (py * ct - z0 * st + 0.02) * scale)
+    return col < 0 || row < 0 || col >= width || row >= height ? -1 : row * width + col
   }
-  // Close single-dot holes left between points.
+  for (let i = 0; i < points.length; i += 7) {
+    const at = place(i)
+    if (at >= 0 && z > depth[at]!) depth[at] = z
+  }
+  // Each dot is the average of the points near its front, because one point alone makes the fur flicker.
+  const sum = new Float32Array(width * height)
+  const count = new Uint16Array(width * height)
+  for (let i = 0; i < points.length; i += 7) {
+    const at = place(i)
+    if (at < 0 || z < depth[at]! - 0.06) continue
+    const [nx, ny, nz] = [points[i + 3]!, points[i + 4]!, points[i + 5]!]
+    const mz0 = nz * c - nx * s
+    const lit = Math.max(0, (nx * c + nz * s) * lamp[0] + (ny * ct - mz0 * st) * lamp[1] + (mz0 * ct + ny * st) * lamp[2])
+    sum[at]! += (0.08 + 0.98 * lit) * (1 - points[i + 6]!)
+    count[at]!++
+  }
+  for (let at = 0; at < light.length; at++) if (count[at]) light[at] = Math.min(1, sum[at]! / count[at]!)
+  // Close the holes left between points: a dot with cat on both sides of it is cat.
+  const seen = light.slice()
   for (let r = 1; r < height - 1; r++)
     for (let q = 1; q < width - 1; q++) {
       const at = r * width + q
-      if (light[at]! >= 0) continue
-      const near = [light[at - 1]!, light[at + 1]!, light[at - width]!, light[at + width]!].filter((v) => v >= 0)
-      if (near.length >= 3) light[at] = near.reduce((a, b) => a + b) / near.length
+      if (seen[at]! >= 0) continue
+      const near = [
+        [at - 1, at + 1],
+        [at - width, at + width],
+        [at - width - 1, at + width + 1],
+        [at - width + 1, at + width - 1],
+      ].flatMap(([a, b]) => (seen[a!]! >= 0 && seen[b!]! >= 0 ? [seen[a!]!, seen[b!]!] : []))
+      if (near.length) light[at] = near.reduce((a, b) => a + b) / near.length
     }
   return { width, height, light }
 }

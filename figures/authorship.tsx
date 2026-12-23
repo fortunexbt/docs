@@ -1,7 +1,7 @@
 import { markers, style } from '../claims/authorship.ts'
 import { corpus } from '../claims/data.ts'
 import { once } from '../claims/tools.ts'
-import { type Author, disputed, judge, rate } from '../engines/style.ts'
+import { type Author, judge, rate } from '../engines/style.ts'
 import { Knob, n, Pick, Plate, type Shape, scale, T } from './kit.tsx'
 
 const papers = corpus.papers.filter((p) => p.author === 'hamilton' || p.author === 'madison' || p.author === 'disputed')
@@ -26,6 +26,16 @@ export function Papers({ narrow }: Shape) {
   const y = (k: number) => 48 + k * high
   const h = y(3) + 48
   const ruler = scale(5, 200, narrow ? 24 : 110, narrow ? 334 : 730)
+  // The numbered slips go in whichever of three lanes has the most room, so that every number can be read.
+  const lanes = new Map<number, number>()
+  const ends = [-99, -99, -99]
+  for (const i of papers.flatMap((p, i) => (p.author === 'disputed' ? [i] : [])).sort((a, b) => lean[a]! - lean[b]!)) {
+    const at = x(lean[i]!)
+    const free = ends.findIndex((e) => at - e > 31)
+    const lane = free < 0 ? ends.indexOf(Math.min(...ends)) : free
+    ends[lane] = at
+    lanes.set(i, lane)
+  }
   return (
     <Plate w={w} h={h} label={`Every paper placed between Madison and Hamilton using ${words} words`}>
       <T x={x(-far)} y={16} cls="s">
@@ -55,9 +65,8 @@ export function Papers({ narrow }: Shape) {
                   )}
                 </g>
               )
-            const lane = disputed.indexOf(p.no) % 3
             return (
-              <g key={p.no} class="slip" style={`transform:translate(${n(x(lean[i]!))}px,${y(k) + 2 + lane * 20}px)`}>
+              <g key={p.no} class="slip" style={`transform:translate(${n(x(lean[i]!))}px,${y(k) + 2 + lanes.get(i)! * 20}px)`}>
                 <rect class={lean[i]! < 0 ? 'f0' : 'f3'} x={-14} y={0} width={28} height={18} />
                 <T x={0} y={13.5} at="middle" cls={lean[i]! < 0 ? 's' : 's rev b'}>
                   {p.no}

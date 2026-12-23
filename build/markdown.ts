@@ -17,7 +17,7 @@ import temml from 'temml'
 const theme = createCssVariablesTheme({ name: 'ink', variablePrefix: '--c-', fontStyle: true })
 const shiki = await createHighlighter({ themes: [theme], langs: ['ts', 'bash', 'python', 'json', 'text'] })
 const highlight = (code: string, lang: string) => shiki.codeToHtml(code.trimEnd(), { lang: lang || 'text', theme: 'ink' }).replace(' tabindex="0"', '')
-const md = new MarkdownIt({ html: false, typographer: true, quotes: '“”‘’', highlight })
+const md = new MarkdownIt({ html: false, typographer: true, quotes: '“”‘’' })
 
 export const slug = (s: string): string =>
   s
@@ -88,9 +88,11 @@ export function render(source: string, h: Hooks): { html: string; headings: Head
   for (let i = 0; i < lines.length; i++) {
     const m = /^::(\w+)\s*(\S*)$/.exec(lines[i]!)
     if (lines[i]!.startsWith('```')) {
-      do text.push(lines[i++]!)
-      while (!lines[i]!.startsWith('```'))
-      text.push(lines[i]!)
+      flush()
+      const lang = lines[i]!.slice(3)
+      const from = i + 1
+      while (lines[++i] !== '```') if (i >= lines.length) throw new Error('a code block is never closed')
+      out += highlight(lines.slice(from, i).join('\n'), lang)
       continue
     }
     if (!m) {

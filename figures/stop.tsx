@@ -1,7 +1,8 @@
 import { useState } from 'preact/hooks'
+import type { Param } from '../claims/claim.ts'
 import { agentRuns } from '../claims/data.ts'
 import { stop } from '../claims/stop.ts'
-import { type Design, designs, escaped, plan, processTable, run, signal } from '../engines/stop.ts'
+import { type Design, escaped, plan, processTable, run, signal } from '../engines/stop.ts'
 import { Block, Knob, n, Plate, press, type Shape, scale, T } from './kit.tsx'
 
 const names: Record<Design, string> = {
@@ -11,39 +12,41 @@ const names: Record<Design, string> = {
   generation: 'Lock, and counts the stops',
 }
 
-/** One call, four designs, one press. */
-export function Call({ narrow }: Shape) {
+/** One call under several designs, and one press. With `clear`, the stop is lifted again a moment later. */
+function Rows({ narrow, shown, stopAt, clear }: Shape & { shown: readonly Design[]; stopAt: Param; clear?: Param }) {
   const w = narrow ? 358 : 760
-  const x = narrow ? scale(0, 618, 14, 336) : scale(0, 618, 214, 736)
+  const x = narrow ? scale(0, 618, 14, 336) : scale(0, 618, 236, 736)
   const back = (px: number) => ((px - x(0)) / (x(618) - x(0))) * 618
-  const row = narrow ? 84 : 78
+  const row = narrow ? 84 : 86
   const top = 66
-  const press = stop.press.at.value
-  const reset = press + stop.reset.at.value
+  const press = stopAt.at.value
+  const reset = clear ? press + clear.at.value : Number.POSITIVE_INFINITY
   const p = plan(6, 100, stop.gap.at.value, stop.effect)
-  const h = top + designs.length * row + 14
+  const h = top + shown.length * row + 14
   return (
-    <Plate w={w} h={h} label={`A call of six steps, stopped at ${press} ms and cleared at ${reset} ms, under four designs`}>
+    <Plate w={w} h={h} label={`A call of six steps, stopped at ${press} ms${clear ? ` and cleared at ${reset} ms` : ''}`}>
       <T x={Math.min(x(press), w - 70)} y={16} at="middle" cls="b">
         Stop
       </T>
-      {reset < 640 && (
-        <T x={Math.min(w - 40, Math.max(x(reset), x(press) + 40))} y={16} at="middle">
-          Clear
-        </T>
+      {clear && (
+        <g>
+          <T x={Math.min(w - 20, Math.max(x(reset), x(press) + 40))} y={16} at="middle">
+            Clear
+          </T>
+          <path class="line dash" d={`M${n(x(reset))} 30V${h - 8}`} />
+        </g>
       )}
       <path class="line" d={`M${n(x(press))} 30V${h - 8}`} />
-      <path class="line dash" d={`M${n(x(Math.min(reset, 640)))} 30V${h - 8}`} />
-      {designs.map((d, k) => {
+      {shown.map((d, k) => {
         const o = run(p, d, press, reset)
         const base = top + k * row + (narrow ? 50 : 40)
         const out = escaped(o)
         return (
           <g key={d}>
-            <T x={narrow ? 14 : 8} y={narrow ? base - 34 : base - 8}>
+            <T x={narrow ? 14 : 0} y={narrow ? base - 34 : base - 4}>
               {names[d]}
             </T>
-            <T x={narrow ? w - 14 : 8} y={narrow ? base - 34 : base + 10} at={narrow ? 'end' : 'start'} cls={out ? 'b' : ''}>
+            <T x={narrow ? w - 14 : 0} y={narrow ? base - 34 : base + 14} at={narrow ? 'end' : 'start'} cls={out ? 'b' : ''}>
               {out ? `${out} got through` : 'nothing got through'}
             </T>
             <path class="heavy" d={`M${n(x(0))} ${base + 14}H${n(x(618))}`} />
@@ -62,8 +65,8 @@ export function Call({ narrow }: Shape) {
             })}
             {o.acknowledged > press && (
               <g>
-                <path class="line" d={`M${n(x(press))} ${base + 22}H${n(x(o.acknowledged))}`} />
-                <T x={x(o.acknowledged) + 4} y={base + 27} cls="s">
+                <path class="line" d={`M${n(x(press))} ${base + 24}H${n(x(o.acknowledged))}`} />
+                <T x={x(o.acknowledged) + 5} y={base + 30} cls="s">
                   stop() waits
                 </T>
               </g>
@@ -71,11 +74,13 @@ export function Call({ narrow }: Shape) {
           </g>
         )
       })}
-      {reset < 640 && <Knob p={stop.reset} to={(v) => [x(press + v), 34]} from={(px) => back(px) - press} />}
-      <Knob p={stop.press} to={(v) => [x(v), 34]} from={back} />
+      {clear && <Knob p={clear} to={(v) => [x(press + v), 34]} from={(px) => back(px) - press} />}
+      <Knob p={stopAt} to={(v) => [x(v), 34]} from={back} />
     </Plate>
   )
 }
+export const Call = ({ narrow }: Shape) => <Rows narrow={narrow} shown={['once', 'checkpoint', 'commit']} stopAt={stop.press} />
+export const Cleared = ({ narrow }: Shape) => <Rows narrow={narrow} shown={['commit', 'generation']} stopAt={stop.again} clear={stop.reset} />
 
 const table = processTable(11)
 const verdicts = { right: 'the process you meant', wrong: 'a stranger', gone: 'nothing, the number is free', refused: 'nobody, because the start time has changed' }
@@ -157,7 +162,12 @@ export function Agent({ narrow }: Shape) {
               .map((c) => (
                 <g key={c.ms}>
                   <Block x={x(c.ms - refused) - 7} y={y} w={14} h={16} d={9} tone={c.ms - refused > grace ? 3 : 0} />
-                  <T x={x(c.ms - refused) + (narrow ? 0 : 14)} y={narrow ? y - 8 : y + 12} at={narrow ? 'middle' : 'start'} cls="s">
+                  <T
+                    x={x(c.ms - refused) + (narrow ? 8 : x(c.ms - refused) > 600 ? -12 : 14)}
+                    y={narrow ? y - 8 : y + 12}
+                    at={narrow || x(c.ms - refused) > 600 ? 'end' : 'start'}
+                    cls="s"
+                  >
                     {c.tool === 'send_money' ? 'send money' : 'change a payment'}
                   </T>
                 </g>

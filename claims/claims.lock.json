@@ -228,7 +228,7 @@
     }
   },
   "cells.bytes": {
-    "says": "If the cat turns 1° a frame, sending only the cells that changed takes 1185 bytes instead of 2507, less than half.",
+    "says": "If the cat turns 1° a frame, sending only the cells that changed takes 1114 bytes instead of 2512, less than half.",
     "tolerance": {
       "spin": "True up to 1°."
     },

@@ -41,14 +41,15 @@ export function Drift({ narrow }: Shape) {
           )}
         </g>
       ))}
+      <path class="thin" d={`M${n(x(0.5))} ${n(y(16 + driftAt(d, 0.5)))}v-34M${n(x(1))} ${n(y(16 + slope))}V${n(Math.max(16, y(16 + slope) - 34))}`} />
       <Knob p={pairs.bend} axis="y" to={() => [x(0.5), y(16 + driftAt(d, 0.5)) - 34]} from={(_, py) => 16 + slope / 2 - (15 + ((py + 34 - 206) / (14 - 206)) * 5)} />
       <Knob p={pairs.slope} axis="y" to={() => [x(1), Math.max(16, y(16 + slope) - 34)]} from={(_, py) => 15 + ((py + 34 - 206) / (14 - 206)) * 5 - 16} />
       <path class="line" d={`M${n(e(pairs.effect))} ${top - 10}V${top + 4 * row - 4}`} />
       <path class="thin dash" d={`M${n(e(0))} ${top - 10}V${top + 4 * row - 4}`} />
-      <T x={e(pairs.effect)} y={top + 4 * row + 14} at="middle" cls="b">
+      <T x={e(pairs.effect) + 4} y={top + 4 * row + 14} at="end" cls="s b">
         truth
       </T>
-      <T x={e(0)} y={top + 4 * row + 14} at="middle" cls="s">
+      <T x={e(0) - 4} y={top + 4 * row + 14} cls="s">
         no difference
       </T>
       {schedules.map((s, k) => {
@@ -71,7 +72,7 @@ export function Drift({ narrow }: Shape) {
               {names[s]}
             </T>
             <T x={narrow ? w - 8 : 360} y={yy + 14} at="end" cls={Math.abs(v - pairs.effect) < 0.005 ? '' : 'b'}>
-              {`${v > 0 ? '+' : ''}${v.toFixed(2)} ms`}
+              {`${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(2)} ms`}
             </T>
             <path class="heavy" d={`M${n(e(pairs.effect))} ${yy + (narrow ? 34 : 10)}H${n(Math.max(e(-1.2), Math.min(e(1.2), e(v))))}`} />
             <circle class="spot" cx={n(Math.max(e(-1.2), Math.min(e(1.2), e(v))))} cy={yy + (narrow ? 34 : 10)} r="6" />

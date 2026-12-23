@@ -27,9 +27,9 @@ export function Queue({ narrow, cover = false }: Shape & { cover?: boolean }) {
   const cy0 = base + (narrow ? 210 : 220)
   const cy1 = base + 62
   const x = scale(0.3, 0.98, narrow ? 34 : 50, narrow ? 340 : w - 30)
-  const y = scale(0, 25, cy0, cy1)
-  const wait = Math.min(25, kingman(load, cv, cv))
-  const curve = Array.from({ length: 69 }, (_, i) => 0.3 + i * 0.01).map((v) => [x(v), Math.max(cy1 - 8, y(kingman(v, cv, cv)))] as const)
+  const y = scale(0, 50, cy0, cy1)
+  const wait = Math.min(50, kingman(load, cv, cv))
+  const curve = Array.from({ length: 69 }, (_, i) => 0.3 + i * 0.01).flatMap((v) => (kingman(v, cv, cv) <= 50 ? [[x(v), y(kingman(v, cv, cv))] as const] : []))
   const h = cover ? base + (narrow ? 34 : 40) : cy0 + 40
   return (
     <div ref={ref}>
@@ -58,7 +58,7 @@ export function Queue({ narrow, cover = false }: Shape & { cover?: boolean }) {
         {!cover && (
           <g>
             <path class="line" d={`M${x(0.3)} ${cy1 - 6}V${cy0}H${x(0.98)}`} />
-            {[5, 10, 20].map((v) => (
+            {[10, 25, 50].map((v) => (
               <g key={v}>
                 <path class="thin" d={`M${x(0.3)} ${n(y(v))}H${x(0.98)}`} />
                 <T x={x(0.3) - 6} y={y(v) + 4} at="end" cls="s">
@@ -66,12 +66,12 @@ export function Queue({ narrow, cover = false }: Shape & { cover?: boolean }) {
                 </T>
               </g>
             ))}
-            <T x={x(0.3) + 8} y={cy1 + 4} cls="s">
+            <T x={x(0.3) + 8} y={cy1 + 18} cls="s">
               average wait, in jobs
             </T>
             <path class="heavy" d={path(curve)} />
             <path class="line dash" d={`M${n(x(load))} ${cy0}V${n(y(wait))}`} />
-            <Knob p={queue.load} axis="xy" to={(v) => [x(v), y(Math.min(25, kingman(v, cv, cv)))]} from={(px) => 0.3 + ((px - x(0.3)) / (x(0.98) - x(0.3))) * 0.68} />
+            <Knob p={queue.load} axis="xy" to={(v) => [x(v), y(Math.min(50, kingman(v, cv, cv)))]} from={(px) => 0.3 + ((px - x(0.3)) / (x(0.98) - x(0.3))) * 0.68} />
             <T x={x(0.3)} y={cy0 + 24} cls="s">
               busy 30% of the time
             </T>

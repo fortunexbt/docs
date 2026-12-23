@@ -22,7 +22,7 @@ Such functions are easy to combine. The distance to a sphere is one line. The di
 Here $a$ and $b$ are the two distances and $k$ is how soft the joint is. When the surfaces are further apart than $k$ the second term is zero and you get the plain minimum back.
 ::
 
-To draw her, scatter eight thousand points over the fur once. For each picture turn the points, drop them on a grid, keep the nearest one in each square, and light it by how squarely it faces the lamp. That's a few hundred thousand multiplications, which a computer from the nineties could manage.
+To draw her, scatter eight thousand points over the fur once. For each picture turn the points, drop them on a grid, keep the front ones in each square, and light them by how squarely they face the lamp. That's a few hundred thousand multiplications, which a computer from the nineties could manage.
 
 ## More dots per character
 

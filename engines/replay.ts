@@ -73,7 +73,8 @@ export type Setup = {
   seconds?: number
   seed?: number
 }
-export type Flight = { points: { x: number; y: number }[] /** One fingerprint per tenth of a second. */; prints: number[] }
+/** Points and fingerprints come every tenth of a second. `trail` has four places for each of them, for drawing. */
+export type Flight = { points: { x: number; y: number }[]; trail: { x: number; y: number }[]; prints: number[] }
 
 const float = new Float64Array(5)
 const bytes = new Uint8Array(float.buffer)
@@ -104,8 +105,10 @@ export function fly(inputs: readonly Input[], o: Setup): Flight {
   let gust = 0
   let nextGust = 0
   const points = [{ x: s.x, y: s.y }]
+  const trail = [{ x: s.x, y: s.y }]
   const prints = [fingerprint(s)]
   const sample = (time: number) => {
+    while (trail.length <= seconds * 40 && time >= trail.length / 40 - 1e-9) trail.push({ x: s.x, y: s.y })
     while (points.length <= seconds * 10 && time >= points.length / 10 - 1e-9) {
       points.push({ x: s.x, y: s.y })
       prints.push(fingerprint(s))
@@ -134,7 +137,7 @@ export function fly(inputs: readonly Input[], o: Setup): Flight {
       sample(clock)
     }
   }
-  return { points, prints }
+  return { points, trail, prints }
 }
 
 /** The first tenth of a second at which two recordings differ in any bit, by bisection, or -1. */
