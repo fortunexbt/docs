@@ -1,6 +1,7 @@
 /**
  * Which projects exist. fortunexbt.com publishes its own list at /llms.txt, so that file decides, and this
- * writes the part the manual needs to data/projects.json. `--check` compares without writing.
+ * writes the part the manual needs to data/projects.json. `--check` compares without writing. A project without
+ * public code gets no page here, because the manual only claims what a reader can run.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 
@@ -37,7 +38,7 @@ if (import.meta.main) {
   if (found.length < 5) throw new Error('fortunexbt.com/llms.txt no longer lists projects the way this expects')
   if (process.argv.includes('--check')) {
     const [here, there] = [projects().map((p) => p.slug), found.map((p) => p.slug)]
-    const missing = there.filter((s) => !here.includes(s))
+    const missing = found.filter((p) => !here.includes(p.slug) && p.links.some((l) => l.url.startsWith('https://github.com/'))).map((p) => p.slug)
     const gone = here.filter((s) => !there.includes(s))
     for (const s of missing) console.error(`  ${s} is on fortunexbt.com and not in the manual`)
     for (const s of gone) console.error(`  ${s} is in the manual and no longer on fortunexbt.com`)
