@@ -38,6 +38,8 @@ There is also [a page for each project](https://fortunexbt-docs.vercel.app/proje
 
 The Federalist Papers, frame times, tables and tool-call records used in the figures are in `data/vendor`. [SOURCES.json](data/vendor/SOURCES.json) gives the origin, licence, date and SHA-256 of each file, and `scripts/vendor.ts` fetches them again.
 
+If the manual is useful to you, you can [support this project](https://fortunexbt.com/support).
+
 ## Licence
 
 The text, drawings and code are under the [MIT licence](LICENSE). The fonts are under the SIL Open Font License, and the files in `data/vendor` keep their own licences.
