@@ -1390,6 +1390,17 @@ footer {
   }
 }
 
+@media (max-width: 370px) {
+  .bar {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+  .bar a,
+  .bar button {
+    font-size: 13px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
