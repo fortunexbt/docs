@@ -119,7 +119,7 @@ ${renderToString(<Defs />)}
 ${o.main}
 </main>
 ${o.at ? `<nav class="turn" aria-label="Previous and next chapter">${before ? `<a rel="prev" href="/${before.slug}">${mark(before.no)}${esc(before.title)}</a>` : '<span></span>'}${after ? `<a rel="next" href="/${after.slug}">${mark(after.no)}${esc(after.title)}</a>` : `<a rel="next" href="/checks">How this book checks itself</a>`}</nav>` : ''}
-<footer><p>Written and drawn by <a href="https://fortunexbt.com">fortunexbt</a>. The <a href="https://github.com/fortunexbt/docs">text, engines and tests</a> are public under the MIT licence.</p><p><a href="/checks">How this book checks itself</a></p></footer>
+<footer><p>Written and drawn by <a href="https://fortunexbt.com">fortunexbt</a>. The <a href="https://github.com/fortunexbt/docs">text, engines and tests</a> are public under the MIT licence.</p><p><a href="/checks">How this book checks itself</a></p><p><a href="https://fortunexbt.com/support">Support this project</a></p></footer>
 <dialog class="search" aria-label="Search"><form method="dialog"><input type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false"><button>Close</button></form><ol></ol></dialog>
 </body>
 </html>
